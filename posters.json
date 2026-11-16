@@ -11506,7 +11506,7 @@
    "tmdb": 1743999
   },
   "t26_neverman": {
-   "poster": null,
+   "poster": "https://image.tmdb.org/t/p/w500/sQM8CI2JVa5hdEATM0crSwqVDBa.jpg",
    "imdb": "tt33475868",
    "tmdb": 1743993
   },
@@ -14076,6 +14076,6 @@
    "tmdb": 1164147
   }
  },
- "generated": "2026-11-10T02:01:25.278Z",
+ "generated": "2026-11-16T13:38:53.392Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
