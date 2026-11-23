@@ -12936,9 +12936,9 @@
    "tmdb": 1114899
   },
   "c23_caligulatheult": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/hfGmH6zVEiskpafrNav3dSosbfq.jpg",
+   "imdb": "tt29703523",
+   "tmdb": 1834835
   },
   "c23_recordofatenem": {
    "poster": "https://image.tmdb.org/t/p/w500/pW03IO67OM7ndr0PT026acxLOBk.jpg",
@@ -14076,6 +14076,6 @@
    "tmdb": 1164147
   }
  },
- "generated": "2026-11-16T13:38:53.392Z",
+ "generated": "2026-11-23T15:58:01.043Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
