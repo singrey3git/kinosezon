@@ -7992,8 +7992,8 @@
   },
   "vn_rai": {
    "poster": null,
-   "imdb": "tt43706270",
-   "tmdb": 1736528
+   "imdb": "tt3109094",
+   "tmdb": 1529839
   },
   "vn_qaddafi": {
    "poster": null,
@@ -13431,9 +13431,9 @@
    "tmdb": 976854
   },
   "t23_solo": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": 1450958
+   "poster": "https://image.tmdb.org/t/p/w500/wJFUZckjAy1CnzSYTB4I9CFwIMd.jpg",
+   "imdb": "tt27715185",
+   "tmdb": 952200
   },
   "t23_thankyouforcom": {
    "poster": "https://image.tmdb.org/t/p/w500/f6XB8v38Y49ts4bklaHuCHuJKCf.jpg",
@@ -14076,6 +14076,6 @@
    "tmdb": 1164147
   }
  },
- "generated": "2026-11-23T15:58:01.043Z",
+ "generated": "2026-11-30T16:55:07.773Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
