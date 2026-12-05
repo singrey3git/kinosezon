@@ -43,8 +43,12 @@ function seasonHTML(s) {
       for (const [gname, list] of e.progs || []) {
         const w = list[0]; if (w) li.push(`<b>${esc(gname)} — ${esc(w[0])}</b>: ${filmHTML(s.films, w[2], w[3])}`);
       }
-    } else if (e.upcoming || !(e.cats || []).length) {
+    } else if (!(e.cats || []).length) {
       li.push(`Церемония — ${esc(span(m))}${e.noms ? `, номинанты будут объявлены ${esc(e.noms)}` : ""}.`);
+    } else if (!e.cats.some(([, l]) => l.some(x => x[2]))) {
+      li.push(`Церемония — ${esc(span(m))}. Номинанты${e.noms ? ` (объявлены ${esc(e.noms)})` : ""}:`);
+      for (const [cat, list] of e.cats.slice(0, 6))
+        li.push(`<b>${esc(cat)}</b>: ${list.map(w => filmHTML(s.films, w[0], w[1])).join("; ")}`);
     } else {
       for (const [cat, list] of e.cats) {
         const wins = list.filter(x => x[2]);
