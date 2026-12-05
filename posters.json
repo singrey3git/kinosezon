@@ -11151,7 +11151,7 @@
    "tmdb": 1400181
   },
   "t26_motion": {
-   "poster": null,
+   "poster": "https://image.tmdb.org/t/p/w500/r3TBTqziQGyJmCFzXrD86RfcJKh.jpg",
    "imdb": "tt43696890",
    "tmdb": 1735917
   },
@@ -14074,8 +14074,138 @@
    "poster": "https://image.tmdb.org/t/p/w500/mWi6Xmt2jozHvTujFYqxAvnEWl5.jpg",
    "imdb": "tt28624863",
    "tmdb": 1164147
+  },
+  "x27_projecthailmary": {
+   "poster": "https://image.tmdb.org/t/p/w500/lGNWODvZnfiocvegYSw1bYnm6pt.jpg",
+   "imdb": "tt12042730",
+   "tmdb": 687163
+  },
+  "x27_youcanseeeveryth": {
+   "poster": "https://image.tmdb.org/t/p/w500/lt2LLAckcThQnXrdPmjquiBsX9o.jpg",
+   "imdb": "tt45368240",
+   "tmdb": 1765072
+  },
+  "x27_disclosureday": {
+   "poster": "https://image.tmdb.org/t/p/w500/rwsWNNJKqLdN0ymCPx1yJagMVi.jpg",
+   "imdb": "tt15047880",
+   "tmdb": 1275779
+  },
+  "x27_obsession": {
+   "poster": "https://image.tmdb.org/t/p/w500/cdRHtfzxbpjxD5yOyFrRummb0yO.jpg",
+   "imdb": "tt37287335",
+   "tmdb": 1339713
+  },
+  "x27_artificial": {
+   "poster": "https://image.tmdb.org/t/p/w500/i7m7HDccJ9WXIxriUA23BRuC27o.jpg",
+   "imdb": "tt37171180",
+   "tmdb": 1492198
+  },
+  "x27_coyotevsacme": {
+   "poster": "https://image.tmdb.org/t/p/w500/bPHQz2Sk661U3rMcT9EUpb3QKSv.jpg",
+   "imdb": "tt1756855",
+   "tmdb": 1204680
+  },
+  "x27_hoppers": {
+   "poster": "https://image.tmdb.org/t/p/w500/4eqr5LZH122BiU9hboXHZxX8bBl.jpg",
+   "imdb": "tt26443616",
+   "tmdb": 1327819
+  },
+  "x27_wildwood": {
+   "poster": "https://image.tmdb.org/t/p/w500/rTE8GWxbhVwF74YJfTCcOQaGaO4.jpg",
+   "imdb": "tt2056785",
+   "tmdb": 791523
+  },
+  "x27_thesheepdetectiv": {
+   "poster": "https://image.tmdb.org/t/p/w500/cArYRS41NKc8kEJXrGZBWCmUmBG.jpg",
+   "imdb": "tt32565993",
+   "tmdb": 1301421
+  },
+  "x27_behemoth": {
+   "poster": "https://image.tmdb.org/t/p/w500/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+   "imdb": "tt36415529",
+   "tmdb": 1452168
+  },
+  "x27_michael": {
+   "poster": "https://image.tmdb.org/t/p/w500/AsPFMI3PhgCsraMq7RmMJwFQh2b.jpg",
+   "imdb": "tt11378946",
+   "tmdb": 936075
+  },
+  "x27_backrooms": {
+   "poster": "https://image.tmdb.org/t/p/w500/oBY8IQb9NpzbkCo0xzpz7Q1DCu.jpg",
+   "imdb": "tt26657236",
+   "tmdb": 1083381
+  },
+  "x27_raygunn": {
+   "poster": "https://image.tmdb.org/t/p/w500/5xZWG7HdgxI8EAABKQHZtGeG7Ea.jpg",
+   "imdb": "tt18270542",
+   "tmdb": 940009
+  },
+  "x27_dunepartthree": {
+   "poster": "https://image.tmdb.org/t/p/w500/zbMASwT2PKpudXBRc2LExAQHASw.jpg",
+   "imdb": "tt31378509",
+   "tmdb": 1170608
+  },
+  "x27_28yearslatertheb": {
+   "poster": "https://image.tmdb.org/t/p/w500/lCel0uHnVgCGihg4xrWSPzOMnV4.jpg",
+   "imdb": "tt32141377",
+   "tmdb": 1272837
+  },
+  "x27_godzillaminuszer": {
+   "poster": "https://image.tmdb.org/t/p/w500/hSuXLuBpR96TjX9KZcAi6dLbVla.jpg",
+   "imdb": "tt34384661",
+   "tmdb": 1381071
+  },
+  "x27_powerballad": {
+   "poster": "https://image.tmdb.org/t/p/w500/fa4EdkINTMRJXWNsEcs24t4D1QN.jpg",
+   "imdb": "tt32267691",
+   "tmdb": 1284016
+  },
+  "x27_theodyssey": {
+   "poster": "https://image.tmdb.org/t/p/w500/n7NR7SH7CyiiF70yN96r3d1jWr0.jpg",
+   "imdb": "tt33764258",
+   "tmdb": 1368337
+  },
+  "x27_digger": {
+   "poster": "https://image.tmdb.org/t/p/w500/biovC0fjDUUSGJiR4joGaGERUS3.jpg",
+   "imdb": "tt31450459",
+   "tmdb": 1248832
+  },
+  "x27_thefurthermisadv": {
+   "poster": "https://image.tmdb.org/t/p/w500/mPX4RtwNOuf3Bhce77ApxOWhYKn.jpg",
+   "imdb": "tt36408401",
+   "tmdb": 1457866
+  },
+  "x27_spidermanbrandne": {
+   "poster": "https://image.tmdb.org/t/p/w500/gNBiOPEbEPGPTfTIyGDvNQ50m0V.jpg",
+   "imdb": "tt22084616",
+   "tmdb": 969681
+  },
+  "x27_tuner": {
+   "poster": "https://image.tmdb.org/t/p/w500/7oNxg17JawXBMdkuSo7hpThhTZF.jpg",
+   "imdb": "tt33296751",
+   "tmdb": 1340206
+  },
+  "x27_iloveboosters": {
+   "poster": "https://image.tmdb.org/t/p/w500/nbzefqvwn0xDpO0a8gZfPabR2Ee.jpg",
+   "imdb": "tt30827810",
+   "tmdb": 1227877
+  },
+  "x27_thefurious": {
+   "poster": "https://image.tmdb.org/t/p/w500/bVeGiwpYRIwSxBDREyOWjzcxN0r.jpg",
+   "imdb": "tt33311069",
+   "tmdb": 1280738
+  },
+  "x27_toystory5": {
+   "poster": "https://image.tmdb.org/t/p/w500/oPshT72tJbKpvUTRNNSDMoivSL1.jpg",
+   "imdb": "tt29355505",
+   "tmdb": 1084244
+  },
+  "x27_wutheringheights": {
+   "poster": "https://image.tmdb.org/t/p/w500/nJ6fFUwfS3XP64DNTZpIQ02ilpM.jpg",
+   "imdb": "tt32897959",
+   "tmdb": 1316092
   }
  },
- "generated": "2026-11-30T16:55:07.773Z",
+ "generated": "2026-12-05T01:55:24.528Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
