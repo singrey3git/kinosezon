@@ -736,7 +736,7 @@ const span=e=>e.start===e.end?fmtDay(D(e.start))+" "+D(e.start).getUTCFullYear()
 let T0, T1, UMAX, Y0;                             // шкала сезона: январь года фестивалей → март года премий (≈449°)
 function setTimeBase(y){ Y0=y; T0=Date.UTC(y,0,1); T1=Date.UTC(y+1,3,1); UMAX=(T1-T0)/864e5/365*360; }
 function initialSeason(){
-  const h=decodeURIComponent(location.hash.slice(1)); if(SEASONS.some(x=>x.id===h)) return h;
+  const h=decodeURIComponent(location.hash.slice(1)).split("/")[0]; if(SEASONS.some(x=>x.id===h)) return h;
   try{ const st=JSON.parse(localStorage.getItem("season25")||"{}"); if(SEASONS.some(x=>x.id===st.season)) return st.season; }catch(e){}
   return DEFAULT_SEASON;
 }
@@ -1438,6 +1438,10 @@ function renderFestTable(){
 /* ===================== ОБЩИЙ РЕНДЕР ===================== */
 let mode="events", view="overview";
 try{ const s=JSON.parse(localStorage.getItem("season25")||"{}"); if(["events","films","table"].includes(s.mode)) mode=s.mode; if(s.view && (s.view==="overview"||EV[s.view])) view=s.view; }catch(e){}
+/* прямая ссылка на событие: kinosezon.org/#2026-27/globes — сезон и событие сразу открыты */
+{ const ev=decodeURIComponent(location.hash.slice(1)).split("/")[1]; if(ev && EV[ev]){ mode="events"; view=ev; } }
+/* адрес страницы повторяет, что открыто: #сезон или #сезон/событие — им можно поделиться */
+function syncHash(){ const h="#"+S.id+(mode==="events"&&view!=="overview"&&EV[view]?"/"+view:""); if(location.hash!==h) try{ history.replaceState(null,"",h); }catch(e){} }
 function save(){ try{localStorage.setItem("season25",JSON.stringify({mode,view,season:S.id}))}catch(e){} }
 function render(){
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
@@ -1672,7 +1676,9 @@ document.addEventListener("mouseover",e=>{ const t=e.target.closest&&e.target.cl
   tipEl.style.left=x+"px"; tipEl.style.top=y+"px"; });
 addEventListener("scroll",()=>{ tipEl.hidden=true; },{passive:true});
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const o=e.target.closest&&e.target.closest(".lnk[data-open]"); if(o) openFilm(o.dataset.open); } });
-window.addEventListener("hashchange",()=>{ const h=decodeURIComponent(location.hash.slice(1)); if(SEASONS.some(x=>x.id===h)) switchSeason(h); });
+window.addEventListener("hashchange",()=>{ const [h,ev]=decodeURIComponent(location.hash.slice(1)).split("/");
+  if(SEASONS.some(x=>x.id===h)) switchSeason(h);
+  if(ev && EV[ev]){ mode="events"; view=ev; render(); document.getElementById("showcase")?.scrollIntoView({behavior:"smooth",block:"start"}); } });
 
 /* ===================== ЗАПУСК ===================== */
 seasonHeader(); buildWheel(); render(); layoutWheel();
@@ -1713,7 +1719,7 @@ function floatHeads(){
 }
 addEventListener("scroll",()=>document.querySelectorAll(".thf").forEach(b=>b._place&&b._place()),{passive:true});
 addEventListener("resize",()=>document.querySelectorAll(".thf").forEach(b=>{b._size();b._place();}));
-{ const _render=render; render=function(){ _render.apply(this,arguments); floatHeads(); }; }
+{ const _render=render; render=function(){ _render.apply(this,arguments); floatHeads(); syncHash(); }; }
 
 /* ===================== ОТЗЫВ =====================
    Сообщения уходят через Web3Forms (web3forms.com) на почту автора. Ключ публичный по устройству сервиса:
