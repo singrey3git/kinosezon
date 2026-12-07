@@ -1240,7 +1240,6 @@ function renderAward(e){
       <div class="cs-card"><span>Победитель</span><b>${esc(dShort(e.start))}</b></div></div></div>`).join("")}
   </section>`;
   return `<section class="event" style="--ec:var(${e.c})">
-    ${noWin(e)?`<p class="tbl-note"><b>Номинанты объявлены${e.noms?` ${esc(e.noms)}`:""}.</b> Победителей назовут ${esc(fmtDay(D(e.start)))} ${D(e.start).getUTCFullYear()} — тогда здесь появятся отметки «Победитель».</p>`:""}
     ${e.cats.map(([cat,list])=>`<div class="cat"><h3>${esc(cat)}</h3><div class="cat-row"><div class="cat-in${list.length>=4?" many":""}">
       ${list.map(([fid,who,win])=>{const f=film(fid);
         return win ? `<button class="win" data-open="${fid}"><div class="pw">${poster(f,{ev:e.id})}${pathStrip(fid)}</div><div><span class="lab">Победитель</span><div class="t">${esc(f.ru)}</div><div class="who">${esc(who||f.dir)}</div></div></button>`
