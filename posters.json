@@ -14204,8 +14204,13 @@
    "poster": "https://image.tmdb.org/t/p/w500/nJ6fFUwfS3XP64DNTZpIQ02ilpM.jpg",
    "imdb": "tt32897959",
    "tmdb": 1316092
+  },
+  "x27_thedrama": {
+   "poster": "https://image.tmdb.org/t/p/w500/mayjUmmXGM1n5E5AJnOfylig10W.jpg",
+   "imdb": "tt33071426",
+   "tmdb": 1325734
   }
  },
- "generated": "2026-12-07T16:59:22.370Z",
+ "generated": "2026-12-07T21:19:25.495Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
