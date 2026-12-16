@@ -1,0 +1,60 @@
+/* Списки критиков: лучшие фильмы года. Год → сезон (фестивали этого года, премии следующего).
+   Фильм: [русское, оригинальное, международное или "", режиссёр] — сверяется с данными сезона по названию.
+   Раздел-черновик: kinosezon.org/#spiski */
+const CRITICS=[
+ { year:2025, season:"2025-26", lists:[
+   { critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
+     src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
+     films:[
+      ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
+      ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
+      ["Звук падения","In die Sonne schauen","Sound of Falling","Маша Шилински"],
+      ["Если бы у меня были ноги, я бы тебя пнула","If I Had Legs I'd Kick You","","Мэри Бронштейн"],
+      ["Да","Ken","Yes","Надав Лапид"],
+      ["Грешники","Sinners","","Райан Куглер"],
+      ["Два прокурора","Two Prosecutors","","Сергей Лозница"],
+      ["Микки 17","Mickey 17","","Пон Чжун Хо"],
+      ["Тихий друг","Stille Freundin","Silent Friend","Ильдико Эньеди"],
+      ["Отец мать сестра брат","Father Mother Sister Brother","","Джим Джармуш"]]},
+   { critic:"Зинаида Пронченко", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
+     src:"https://daily.afisha.ru/cinema/30885-luchshie-filmy-2025-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
+     note:"В публикации без номеров — порядок как в статье.",
+     films:[
+      ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
+      ["Грешники","Sinners","","Райан Куглер"],
+      ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
+      ["Незнакомец из Большой арки","L'Inconnu de la Grande Arche","The Great Arch","Стефан Демустье"],
+      ["После охоты","After the Hunt","","Лука Гуаданьино"],
+      ["Метод исключения","Eojjeolsugaeopda","No Other Choice","Пак Чхан Ук"],
+      ["Прости, детка","Sorry, Baby","","Ева Виктор"],
+      ["Голубая луна","Blue Moon","","Ричард Линклейтер"],
+      ["Секретный агент","O Agente Secreto","The Secret Agent","Клебер Мендонса Филью"],
+      ["Микки 17","Mickey 17","","Пон Чжун Хо"]]}]},
+ { year:2024, season:"2024-25", lists:[
+   { critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"23 декабря 2024", ranked:false,
+     src:"https://meduza.io/slides/10-luchshih-filmov-2024-goda-po-versii-kinokritika-meduzy-antona-dolina", srcName:"Meduza",
+     note:"В этом году список в алфавитном порядке, без мест.",
+     films:[
+      ["Апрель","April","","Деа Кулумбегашвили"],
+      ["Битлджус Битлджус","Beetlejuice Beetlejuice","","Тим Бёртон"],
+      ["Вермильо","Vermiglio","","Маура Дельперо"],
+      ["Виды доброты","Kinds of Kindness","","Йоргос Лантимос"],
+      ["Всё, что нам кажется светом","All We Imagine as Light","","Паял Кападиа"],
+      ["Мастер и Маргарита","Мастер и Маргарита","The Master and Margarita","Михаил Локшин"],
+      ["Новый год, который так и не наступил","Anul Nou care n-a fost","The New Year That Never Came","Богдан Мурешану"],
+      ["Носферату","Nosferatu","","Роберт Эггерс"],
+      ["Саван","The Shrouds","","Дэвид Кроненберг"],
+      ["Субстанция","The Substance","","Корали Фаржа"]]},
+   { critic:"Зинаида Пронченко", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"30 декабря 2024", ranked:false,
+     src:"https://daily.afisha.ru/cinema/28387-luchshie-filmy-2024-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
+     quote:"«Что касается десятки лучших фильмов, увы, я полюбила в 2024-м лишь восемь»",
+     films:[
+      ["Бруталист","The Brutalist","","Брэди Корбет"],
+      ["Эмилия Перес","Emilia Pérez","","Жак Одиар"],
+      ["Битлджус Битлджус","Beetlejuice Beetlejuice","","Тим Бёртон"],
+      ["Милосердие","Miséricorde","Misericordia","Ален Гироди"],
+      ["Саван","The Shrouds","","Дэвид Кроненберг"],
+      ["Рифеншталь","Riefenstahl","","Андрес Файель"],
+      ["Присяжный номер два","Juror #2","","Клинт Иствуд"],
+      ["Гранд-тур","Grand Tour","","Мигел Гомиш"]]}]},
+];

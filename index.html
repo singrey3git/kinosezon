@@ -343,6 +343,20 @@ dialog{border:0;padding:0;border-radius:10px;background:var(--surface);color:var
 dialog::backdrop{background:rgba(10,12,16,.6)}
 /* отзыв: кнопка в правом нижнем углу и короткая форма */
 .cat h3 .sl-n{font:600 12px var(--f-mono);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* списки критиков: слева критик, справа горизонтальный ряд фильмов — как категории премий */
+body.lists .wheel-box{display:none}
+.crit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:6px 0 4px}
+.crit-head h2{font:700 30px/1.05 var(--f-display);text-transform:uppercase;margin:0}
+.crit-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:640px}
+.crit{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.crit-who{display:flex;flex-direction:column;gap:4px}
+.crit-who img{width:120px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--nobe)}
+.crit-who b{font:600 19px/1.1 var(--f-display);text-transform:uppercase;margin-top:6px}
+.crit-who span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.crit-who a{font:500 11.5px var(--f-mono);color:var(--accent);text-decoration:none;margin-top:4px}
+.crit-who a:hover{text-decoration:underline}
+.crit .both{font:600 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.crit{grid-template-columns:1fr}.crit-who{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.crit-who img{width:64px}.crit-who b{margin:0}}
 footer .ft-x{font-size:12px;color:var(--muted);opacity:.75;margin-top:10px}footer .ft-x a{color:inherit}
 .fb-btn{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:999px;font:500 13px var(--f-body);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .2s,color .2s,border-color .2s,transform .2s}
 .fb-btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -610,7 +624,7 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
   <footer>
     <div><h4>Откуда данные</h4><p>Награды фестивалей сверены с официальными списками победителей: <a href="https://www.festival-cannes.com" target="_blank" rel="noopener">Канны</a>, <a href="https://www.berlinale.de" target="_blank" rel="noopener">Берлинале</a>, <a href="https://www.labiennale.org/en/cinema" target="_blank" rel="noopener">Венеция</a>, <a href="https://www.sundance.org" target="_blank" rel="noopener">Сандэнс</a>; Торонто — по объявлению TIFF. Призы независимых секций и жюри — Кинопоиск, выборочно сверены с Cineuropa.</p>
       <p>Составы конкурсов и программ — английская Википедия. Премии — Кинопоиск и Википедия, все категории для кино; Critics’ Choice — Boston Globe. Последняя сверка — ноябрь 2026.</p>
-      <p class="ft-x"><a href="spiski.html">Списки критиков</a> · черновик</p></div>
+      <p class="ft-x"><a href="#spiski" data-lists>Списки критиков</a> · черновик</p></div>
     <div><h4>Названия и картинки</h4><p>Русские названия — как на Кинопоиске; если русского нет, оставлено оригинальное.</p>
       <p>Постеры фильмов — TMDB, запасные — Кинопоиск, Википедия и Викиданные. Постеры событий и фото статуэток встроены в страницу. Ссылки в карточке фильма — Кинопоиск, Letterboxd, IMDb.</p></div>
   </footer>
@@ -633,6 +647,7 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
 
 <script>const SEASONS=[];</script>
 <script src="data/2023-24.js"></script>
+<script src="data/critics.js"></script>
 <script src="data/2024-25.js"></script>
 <script src="data/2025-26.js"></script>
 <script src="data/2026-27.js"></script>
@@ -740,7 +755,8 @@ const span=e=>e.start===e.end?fmtDay(D(e.start))+" "+D(e.start).getUTCFullYear()
 let T0, T1, UMAX, Y0;                             // шкала сезона: январь года фестивалей → март года премий (≈449°)
 function setTimeBase(y){ Y0=y; T0=Date.UTC(y,0,1); T1=Date.UTC(y+1,3,1); UMAX=(T1-T0)/864e5/365*360; }
 function initialSeason(){
-  const h=decodeURIComponent(location.hash.slice(1)).split("/")[0]; if(SEASONS.some(x=>x.id===h)) return h;
+  const [h,y]=decodeURIComponent(location.hash.slice(1)).split("/"); if(SEASONS.some(x=>x.id===h)) return h;
+  if(h==="spiski" && typeof CRITICS!=="undefined"){ const c=CRITICS.find(v=>String(v.year)===y)||CRITICS[0]; if(c) return c.season; }
   try{ const st=JSON.parse(localStorage.getItem("season25")||"{}"); if(SEASONS.some(x=>x.id===st.season)) return st.season; }catch(e){}
   return DEFAULT_SEASON;
 }
@@ -1448,14 +1464,49 @@ function renderFestTable(){
 let mode="events", view="overview";
 try{ const s=JSON.parse(localStorage.getItem("season25")||"{}"); if(["events","films","table"].includes(s.mode)) mode=s.mode; if(s.view && (s.view==="overview"||EV[s.view])) view=s.view; }catch(e){}
 /* прямая ссылка на событие: kinosezon.org/#2026-27/globes — сезон и событие сразу открыты */
-{ const ev=decodeURIComponent(location.hash.slice(1)).split("/")[1]; if(ev && EV[ev]){ mode="events"; view=ev; } }
+{ const [h,ev]=decodeURIComponent(location.hash.slice(1)).split("/"); if(ev && EV[ev]){ mode="events"; view=ev; } if(h==="spiski"){ mode="lists"; } }
 /* адрес страницы повторяет, что открыто: #сезон или #сезон/событие — им можно поделиться */
-function syncHash(){ const h="#"+S.id+(mode==="events"&&view!=="overview"&&EV[view]?"/"+view:""); if(location.hash!==h) try{ history.replaceState(null,"",h); }catch(e){} }
-function save(){ try{localStorage.setItem("season25",JSON.stringify({mode,view,season:S.id}))}catch(e){} }
+function syncHash(){ const h=mode==="lists"?"#spiski/"+(crYear()?.year||""):"#"+S.id+(mode==="events"&&view!=="overview"&&EV[view]?"/"+view:""); if(location.hash!==h) try{ history.replaceState(null,"",h); }catch(e){} }
+function save(){ if(mode==="lists") return; try{localStorage.setItem("season25",JSON.stringify({mode,view,season:S.id}))}catch(e){} }
+/* ===================== СПИСКИ КРИТИКОВ (черновой раздел, вход — ссылка в подвале) ===================== */
+let lmode=null;   // режим, из которого пришли в списки
+const crYear=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.season===S.id);
+const nrm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/ё/g,"е").replace(/[^a-z0-9а-я]/g,"");
+function crFilm(r){
+  const keys=[r[1],r[2],r[0]].filter(Boolean).map(nrm);
+  for(const [id,f] of Object.entries(S.films)) if([f[1],f[2],f[0]].some(x=>x&&keys.includes(nrm(x)))) return id;
+  const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[r[0],r[1],r[2]||"",r[3]]; return id;
+}
+function renderLists(){
+  const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
+  const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
+  const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:""} года</h2>
+    <p>Личные десятки кинокритиков. Под постером — путь фильма по сезону ${esc(S.title)}: фестивали ${S.y0} года и премии ${S.y0+1}-го.</p></div>${bar}</div>`;
+  if(!Y) return `<section class="event">${head}<p class="tbl-note">Для сезона ${esc(S.title)} списков пока нет — выберите год выше.</p></section>`;
+  const cnt={}; Y.lists.forEach(L=>L.films.forEach(r=>{ const k=nrm(r[1]); cnt[k]=(cnt[k]||0)+1; }));
+  return `<section class="event" style="--ec:var(--e-oscar)">${head}
+    ${Y.lists.map(L=>`<div class="cat"><div class="crit">
+      <div class="crit-who"><img src="${esc(L.photo)}" alt="${esc(L.critic)}" loading="lazy"><b>${esc(L.critic)}</b><span>${esc(L.who)}</span>
+        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}
+        <a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(L.srcName)}, ${esc(L.date)} ↗</a></div>
+      <div class="cat-row"><div class="cat-in many">
+        ${L.films.map((r,i)=>{ const fid=crFilm(r), f={...film(fid), ru:r[0]};   // название — как у критика
+          return `<button class="nom" data-open="${fid}">${poster(f)}${pathStrip(fid)}<span class="t">${L.ranked?`${i+1}. `:""}${esc(r[0])}</span><span class="who">${esc(r[3]||f.dir)}</span>${cnt[nrm(r[1])]>1?`<span class="both">у обоих</span>`:""}</button>`; }).join("")}
+      </div></div></div></div>`).join("")}
+  </section>`;
+}
+function openLists(season){
+  if(mode!=="lists") lmode=mode;
+  const go=season&&season!==S.id; mode="lists"; document.body.classList.add("lists");
+  if(go) switchSeason(season); else render();
+  scrollTo({top:0,behavior:"smooth"});
+}
 function render(){
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
   const app=document.getElementById("app");
-  if(mode==="films") app.innerHTML=renderFilms();
+  document.body.classList.toggle("lists", mode==="lists");
+  if(mode==="lists") app.innerHTML=renderLists();
+  else if(mode==="films") app.innerHTML=renderFilms();
   else if(mode==="table") app.innerHTML= ttype==="fests" ? renderFestTable() : ttype==="years" ? renderYearTable() : renderTable();
   else if(view==="overview") app.innerHTML=renderOverview();
   else { const e=EV[view]; app.innerHTML = e.kind==="fest" ? renderFest(e) : renderAward(e); }
@@ -1466,6 +1517,7 @@ function render(){
     const idx=v=>v==="overview"?-1:EV[v].i;
     softIn(app, 14*(Math.sign(idx(view)-idx(rView))||1), 440, 0.15);
   }
+  if(rMode==="lists" && mode!=="lists") requestAnimationFrame(()=>layoutWheel());   // спираль была скрыта — пересчитать
   rView=view; rMode=mode; rSeason=S.id;
   updateWheel(); paintAll(); paintTrophies(); save();
 }
@@ -1513,6 +1565,8 @@ document.addEventListener("click",e=>{
   const v=e.target.closest("[data-ev]");
   if(v && v.dataset.ev && EV[v.dataset.ev]){ mode="events"; view=v.dataset.ev; render(); if(dlg.open) dlg.close();
     if(!v.classList.contains("wnode")) document.querySelector(".wheel-box").scrollIntoView({block:"start"}); return; }
+  const cy=e.target.closest("[data-cry]"); if(cy){ openLists(cy.dataset.cry); return; }
+  const lk=e.target.closest("[data-lists]"); if(lk){ e.preventDefault(); openLists((typeof CRITICS!=="undefined"&&CRITICS[0])?CRITICS[0].season:null); return; }
   const m=e.target.closest("[data-mode]"); if(m){ mode=m.dataset.mode; if(mode==="events" && m.getAttribute("aria-pressed")==="true") view="overview"; render(); return; }
   const ff=e.target.closest("[data-ff]"); if(ff){fstate.filter=ff.dataset.ff; render(); return;}
   const tg=e.target.closest("[data-tg]"); if(tg){tgroup=tg.dataset.tg; render(); return;}
@@ -1687,7 +1741,8 @@ addEventListener("scroll",()=>{ tipEl.hidden=true; },{passive:true});
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const o=e.target.closest&&e.target.closest(".lnk[data-open]"); if(o) openFilm(o.dataset.open); } });
 window.addEventListener("hashchange",()=>{ const [h,ev]=decodeURIComponent(location.hash.slice(1)).split("/");
   if(SEASONS.some(x=>x.id===h)) switchSeason(h);
-  if(ev && EV[ev]){ mode="events"; view=ev; render(); document.getElementById("showcase")?.scrollIntoView({behavior:"smooth",block:"start"}); } });
+  if(ev && EV[ev]){ mode="events"; view=ev; render(); document.getElementById("showcase")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+  if(h==="spiski" && typeof CRITICS!=="undefined"){ const c=CRITICS.find(v=>String(v.year)===ev)||CRITICS[0]; openLists(c.season); } });
 
 /* ===================== ЗАПУСК ===================== */
 seasonHeader(); buildWheel(); render(); layoutWheel();
