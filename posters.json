@@ -14209,8 +14209,303 @@
    "poster": "https://image.tmdb.org/t/p/w500/mayjUmmXGM1n5E5AJnOfylig10W.jpg",
    "imdb": "tt33071426",
    "tmdb": 1325734
+  },
+  "x27_adultsupervision": {
+   "poster": "https://image.tmdb.org/t/p/w500/rSFW2RYZxToyyTZ75vyKDY74Fl7.jpg",
+   "imdb": "tt36462731",
+   "tmdb": 1461432
+  },
+  "x27_onceuponatimeint": {
+   "poster": "https://image.tmdb.org/t/p/w500/wf8VxGfBzra5USxuAx71WFhbhTv.jpg",
+   "imdb": "tt34386754",
+   "tmdb": 1391021
+  },
+  "x27_askejean": {
+   "poster": "https://image.tmdb.org/t/p/w500/yFZ40JJcjJM7u5tfZFFb9lrF6Yt.jpg",
+   "imdb": "tt38037335",
+   "tmdb": 1535470
+  },
+  "x27_14th": {
+   "poster": "https://image.tmdb.org/t/p/w500/r40Ez6NORhNfjzcnsbpb1xDycuF.jpg",
+   "imdb": "tt43682722",
+   "tmdb": 1732479
+  },
+  "x27_afoxunderapinkmo": {
+   "poster": "https://image.tmdb.org/t/p/w500/cYRuTi9HRr1nGuC2cIG0IMaaddk.jpg",
+   "imdb": "tt18163224",
+   "tmdb": 951018
+  },
+  "x27_remake": {
+   "poster": "https://image.tmdb.org/t/p/w500/zcN0Sv43IKkp5jrr0kNgqSkkpOk.jpg",
+   "imdb": "tt37660544",
+   "tmdb": 1329909
+  },
+  "x27_thebride": {
+   "poster": "https://image.tmdb.org/t/p/w500/rlDfJgiAflgvDF2Zers1t8cHurB.jpg",
+   "imdb": "tt30851137",
+   "tmdb": 1159831
+  },
+  "x27_werwulf": {
+   "poster": "https://image.tmdb.org/t/p/w500/5zxAS6X4KOLJeSK12ObPATo2dww.jpg",
+   "imdb": "tt35514120",
+   "tmdb": 1421903
+  },
+  "x27_byanymeans": {
+   "poster": "https://image.tmdb.org/t/p/w500/1RGRJtOTPNjgkcs8UJjaaYDdySd.jpg",
+   "imdb": "tt34379051",
+   "tmdb": 1380417
+  },
+  "x27_stealthisstorypl": {
+   "poster": "https://image.tmdb.org/t/p/w500/d7SqbT4URKiw1zmmZBSy0aTzD50.jpg",
+   "imdb": "tt36748956",
+   "tmdb": 1492865
+  },
+  "x27_theeyesofghana": {
+   "poster": "https://image.tmdb.org/t/p/w500/xDHvu4ILIe40OZ8d2kqMA1Gn568.jpg",
+   "imdb": "tt37815334",
+   "tmdb": 1525208
+  },
+  "x27_greggallmanthemu": {
+   "poster": "https://image.tmdb.org/t/p/w500/ayshNAjQqvWVv15THBiA74S9LL2.jpg",
+   "imdb": "tt40210973",
+   "tmdb": 1679751
+  },
+  "x27_thehungergamessu": {
+   "poster": "https://image.tmdb.org/t/p/w500/tD4kBIthK1NFxesGT5Pj42fM5u5.jpg",
+   "imdb": "tt32558705",
+   "tmdb": 1300968
+  },
+  "x27_ebenezer": {
+   "poster": "https://image.tmdb.org/t/p/w500/c2DrrPdjVsB2wSHYLJIA6M1pvej.jpg",
+   "imdb": "tt38773219",
+   "tmdb": 1567605
+  },
+  "x27_lindaperryletitd": {
+   "poster": "https://image.tmdb.org/t/p/w500/tUAZDo7F7YprRnjTmaDzosxqe4F.jpg",
+   "imdb": "tt29267789",
+   "tmdb": 1276220
+  },
+  "x27_maseratithebroth": {
+   "poster": "https://image.tmdb.org/t/p/w500/qjYCJJj3DIn2WlZb9AzRE0hUE1H.jpg",
+   "imdb": "tt27052307",
+   "tmdb": 1096831
+  },
+  "x27_thebendintherive": {
+   "poster": "https://image.tmdb.org/t/p/w500/wjdsle7hI2dw0Z7yAump1I19E3i.jpg",
+   "imdb": "tt37969239",
+   "tmdb": 1532787
+  },
+  "x27_starwarsthemanda": {
+   "poster": "https://image.tmdb.org/t/p/w500/tNap97mpnj63cQ5dXnCDYWKdUbi.jpg",
+   "imdb": "tt30825738",
+   "tmdb": 1228710
+  },
+  "x27_becausetodayissa": {
+   "poster": "https://image.tmdb.org/t/p/w500/eLMlWlvZq6WY1yUg0wwJJJaTGhf.jpg",
+   "imdb": "tt36061600",
+   "tmdb": 1516110
+  },
+  "x27_thedevilwearspra": {
+   "poster": "https://image.tmdb.org/t/p/w500/rszWffz3SMz42OLvA6ks1pizRRY.jpg",
+   "imdb": "tt33612209",
+   "tmdb": 1314481
+  },
+  "x27_daughtersofthela": {
+   "poster": "https://image.tmdb.org/t/p/w500/4kTbjjEDYlXIsu9MG1Nfl7uqlQm.jpg",
+   "imdb": "tt41857868",
+   "tmdb": 1660299
+  },
+  "x27_theend": {
+   "poster": "https://image.tmdb.org/t/p/w500/e2aQxwYXqJe4Zf89UdIjDzmDa5O.jpg",
+   "imdb": "tt15551346",
+   "tmdb": 881366
+  },
+  "x27_dansemacabre": {
+   "poster": "https://image.tmdb.org/t/p/w500/mC3NKKYyhvZbXboglYYJmXwZVGb.jpg",
+   "imdb": "tt41835120",
+   "tmdb": 1660295
+  },
+  "x27_18months": {
+   "poster": "https://image.tmdb.org/t/p/w500/nDxEYvnzDDsCGnICUdg5L3ptThA.jpg",
+   "imdb": "tt44066646",
+   "tmdb": 1515713
+  },
+  "x27_heartofthebeast": {
+   "poster": "https://image.tmdb.org/t/p/w500/wCG46u8xNG86WFKVyk6yGGeJYzG.jpg",
+   "imdb": "tt7526136",
+   "tmdb": 1263337
+  },
+  "x27_gauze": {
+   "poster": "https://image.tmdb.org/t/p/w500/rqcxMolLtQhxvGjbpGsO0VBxpHY.jpg",
+   "imdb": "tt38651969",
+   "tmdb": 1576988
+  },
+  "x27_godisshy": {
+   "poster": "https://image.tmdb.org/t/p/w500/9TcNiAZoVHVtvUhlAHJ1kObsqaB.jpg",
+   "imdb": "tt37675860",
+   "tmdb": 1470480
+  },
+  "x27_apart": {
+   "poster": "https://image.tmdb.org/t/p/w500/gHNc2ZndfT4PMCiyXYLLrOTw8SS.jpg",
+   "imdb": "tt42040365",
+   "tmdb": 1700758
+  },
+  "x27_please": {
+   "poster": "https://image.tmdb.org/t/p/w500/Shw3N68WNNO7ySEjGiLTtLwjRJ.jpg",
+   "imdb": "tt43437558",
+   "tmdb": 1660526
+  },
+  "x27_theundyingpainof": {
+   "poster": "https://image.tmdb.org/t/p/w500/hWAvmnR1BXVdVM4s0vEXJKWdKM0.jpg",
+   "imdb": "tt34189828",
+   "tmdb": 1491953
+  },
+  "x27_alliesinexile": {
+   "poster": "https://image.tmdb.org/t/p/w500/uxR0AZdvRXNL2OfSv9mbadXP2LP.jpg",
+   "imdb": "tt39371860",
+   "tmdb": 1599915
+  },
+  "x27_aderailment": {
+   "poster": "https://image.tmdb.org/t/p/w500/2aQu39YkhqElvMpEz1oBK4bjVVz.jpg",
+   "imdb": "tt39368618",
+   "tmdb": 1616409
+  },
+  "x27_thehotline": {
+   "poster": "https://image.tmdb.org/t/p/w500/qTgC6JjpEkaWFYR3dSMBxSITGJD.jpg",
+   "imdb": "tt39640040",
+   "tmdb": 1627922
+  },
+  "x27_freejoanlittle": {
+   "poster": "https://image.tmdb.org/t/p/w500/iSKNM9XKMZ1qBmzhqppZM8FsEFa.jpg",
+   "imdb": "tt38637592",
+   "tmdb": 1559835
+  },
+  "x27_whentheseawascal": {
+   "poster": "https://image.tmdb.org/t/p/w500/hdZkrhsZaYGxJ75mIw0ERCIYjpF.jpg",
+   "imdb": "tt43665999",
+   "tmdb": 1714924
+  },
+  "x27_pigeons": {
+   "poster": "https://image.tmdb.org/t/p/w500/xG2Lw9UbJH9irw0usHMHcBULnTm.jpg",
+   "imdb": "tt39395792",
+   "tmdb": 1688198
+  },
+  "x27_anopenfield": {
+   "poster": "https://image.tmdb.org/t/p/w500/r8tKHGq3Vh2cl52vDeqdTt9SSqK.jpg",
+   "imdb": "tt38492571",
+   "tmdb": 1567975
+  },
+  "x27_amonthinminnesot": {
+   "poster": "https://image.tmdb.org/t/p/w500/sAQGFCP8IcJ0Hdt6h3EomBcSvEd.jpg",
+   "imdb": "tt46003096",
+   "tmdb": 1770988
+  },
+  "x27_somekindofrefuge": {
+   "poster": "https://image.tmdb.org/t/p/w500/5FKrOOeqwTdfaOVRKMIl476WNVU.jpg",
+   "imdb": "tt39184533",
+   "tmdb": 1614234
+  },
+  "x27_thetuners": {
+   "poster": "https://image.tmdb.org/t/p/w500/60NtvUwoR3vBA0bZK1Oxfui1iaw.jpg",
+   "imdb": "tt46653696",
+   "tmdb": 1651169
+  },
+  "x27_outpostsnothingh": {
+   "poster": "https://image.tmdb.org/t/p/w500/3iPHZQMbCQQptuMBMebfwu6MH7p.jpg",
+   "imdb": "tt46066344",
+   "tmdb": 1774513
+  },
+  "x27_theyrehere": {
+   "poster": "https://image.tmdb.org/t/p/w500/3E9fkvQkWhWPcSTCds1cGg96wt9.jpg",
+   "imdb": "tt43704183",
+   "tmdb": 1736525
+  },
+  "x27_onelastorder": {
+   "poster": "https://image.tmdb.org/t/p/w500/ept9ZKHko1JbYPHEUxMK9cf6tzy.jpg",
+   "imdb": "tt39646510",
+   "tmdb": 1655112
+  },
+  "x27_agnes": {
+   "poster": "https://image.tmdb.org/t/p/w500/bzbufTueURHQrX5RvElc7vgRfNL.jpg",
+   "imdb": "tt11348542",
+   "tmdb": 804755
+  },
+  "x27_agapito": {
+   "poster": "https://image.tmdb.org/t/p/w500/4ZAdYXEbO7B3QhTYnznBDxnIUgZ.jpg",
+   "imdb": "tt36724191",
+   "tmdb": 1471256
+  },
+  "x27_saba": {
+   "poster": "https://image.tmdb.org/t/p/w500/umjU6KiIU4aOkEtG2GjXXAobwKj.jpg",
+   "imdb": "tt41857869",
+   "tmdb": 1700766
+  },
+  "x27_callback": {
+   "poster": "https://image.tmdb.org/t/p/w500/cgkYJaUxSCW4VBsajhISJkfRjIm.jpg",
+   "imdb": "tt39192415",
+   "tmdb": 1598866
+  },
+  "x27_afamilywoman": {
+   "poster": "https://image.tmdb.org/t/p/w500/1arSbJuDRuIZ03GKDq2Qs2jQvdr.jpg",
+   "imdb": "tt51238281",
+   "tmdb": 1738589
+  },
+  "x27_watercooler": {
+   "poster": "https://image.tmdb.org/t/p/w500/qA8GJ2TDA0shf6yYsj5GjoGZSrM.jpg",
+   "imdb": "tt48604736",
+   "tmdb": 1691055
+  },
+  "x27_coyotes": {
+   "poster": "https://image.tmdb.org/t/p/w500/qXmGN0JbOOpDjQGQtXcAEufP4m5.jpg",
+   "imdb": "tt35822429",
+   "tmdb": 1516313
+  },
+  "x27_listen": {
+   "poster": "https://image.tmdb.org/t/p/w500/hzZ2DHXqCOFs0ezUKYscxA2DNNE.jpg",
+   "imdb": "tt39110874",
+   "tmdb": 1703223
+  },
+  "x27_fleshimpact": {
+   "poster": "https://image.tmdb.org/t/p/w500/jndRfy9eQ235lZfE1pVBS5uD874.jpg",
+   "imdb": "tt43679761",
+   "tmdb": 1731500
+  },
+  "x27_getarhero": {
+   "poster": "https://image.tmdb.org/t/p/w500/9mhX9gwQzLOu0RIBT82qHznWMh5.jpg",
+   "imdb": "tt42068663",
+   "tmdb": 1702555
+  },
+  "x27_iwillbealright": {
+   "poster": "https://image.tmdb.org/t/p/w500/y9fK0GRrgDJSevJxd9Qi8nw5hlw.jpg",
+   "imdb": "tt43645176",
+   "tmdb": 1749615
+  },
+  "x27_closeyoureyeshin": {
+   "poster": "https://image.tmdb.org/t/p/w500/ojLanoU1BaK6eK5E5mrurnwiWfX.jpg",
+   "imdb": "tt38091246",
+   "tmdb": 1533380
+  },
+  "x27_kiloranbay": {
+   "poster": "https://image.tmdb.org/t/p/w500/deBNC4AYcIWn5PDOzQIyE3YDQEY.jpg",
+   "imdb": "tt39981306",
+   "tmdb": 1637858
+  },
+  "x27_thedragonletter": {
+   "poster": "https://image.tmdb.org/t/p/w500/zYCw3VSxLCR1foyx4LDBoNIjJXj.jpg",
+   "imdb": "tt43697321",
+   "tmdb": 1747879
+  },
+  "x27_wewerehere": {
+   "poster": "https://image.tmdb.org/t/p/w500/2bZSQPV4El4IU3OilRbNfpN7tjo.jpg",
+   "imdb": "tt39370613",
+   "tmdb": 1529360
+  },
+  "x27_trio": {
+   "poster": "https://image.tmdb.org/t/p/w500/4GO3lgDMIvlNgUKpgAnnuCht89v.jpg",
+   "imdb": "tt50192082",
+   "tmdb": 1699782
   }
  },
- "generated": "2026-12-14T22:37:46.872Z",
+ "generated": "2026-12-16T12:50:25.581Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
