@@ -45,6 +45,8 @@ function seasonHTML(s) {
       }
     } else if (!(e.cats || []).length) {
       li.push(`Церемония — ${esc(span(m))}${e.noms ? `, номинанты будут объявлены ${esc(e.noms)}` : ""}.`);
+      if (e.short) for (const [cat, list] of e.short.slice(0, 4))
+        li.push(`<b>Шорт-лист (${esc(e.shortDate || "")}) — ${esc(cat)}</b>: ${list.map(w => filmHTML(s.films, w[0], w[1])).join("; ")}`);
     } else if (!e.cats.some(([, l]) => l.some(x => x[2]))) {
       li.push(`Церемония — ${esc(span(m))}. Номинанты${e.noms ? ` (объявлены ${esc(e.noms)})` : ""}:`);
       for (const [cat, list] of e.cats.slice(0, 6))
