@@ -343,6 +343,7 @@ dialog{border:0;padding:0;border-radius:10px;background:var(--surface);color:var
 dialog::backdrop{background:rgba(10,12,16,.6)}
 /* отзыв: кнопка в правом нижнем углу и короткая форма */
 .cat h3 .sl-n{font:600 12px var(--f-mono);color:var(--muted);margin-left:6px;vertical-align:middle}
+footer .ft-x{font-size:12px;color:var(--muted);opacity:.75;margin-top:10px}footer .ft-x a{color:inherit}
 .fb-btn{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:999px;font:500 13px var(--f-body);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .2s,color .2s,border-color .2s,transform .2s}
 .fb-btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat}
 .fb-btn:hover,.fb-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
@@ -608,7 +609,8 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
 
   <footer>
     <div><h4>Откуда данные</h4><p>Награды фестивалей сверены с официальными списками победителей: <a href="https://www.festival-cannes.com" target="_blank" rel="noopener">Канны</a>, <a href="https://www.berlinale.de" target="_blank" rel="noopener">Берлинале</a>, <a href="https://www.labiennale.org/en/cinema" target="_blank" rel="noopener">Венеция</a>, <a href="https://www.sundance.org" target="_blank" rel="noopener">Сандэнс</a>; Торонто — по объявлению TIFF. Призы независимых секций и жюри — Кинопоиск, выборочно сверены с Cineuropa.</p>
-      <p>Составы конкурсов и программ — английская Википедия. Премии — Кинопоиск и Википедия, все категории для кино; Critics’ Choice — Boston Globe. Последняя сверка — ноябрь 2026.</p></div>
+      <p>Составы конкурсов и программ — английская Википедия. Премии — Кинопоиск и Википедия, все категории для кино; Critics’ Choice — Boston Globe. Последняя сверка — ноябрь 2026.</p>
+      <p class="ft-x"><a href="spiski.html">Списки критиков</a> · черновик</p></div>
     <div><h4>Названия и картинки</h4><p>Русские названия — как на Кинопоиске; если русского нет, оставлено оригинальное.</p>
       <p>Постеры фильмов — TMDB, запасные — Кинопоиск, Википедия и Викиданные. Постеры событий и фото статуэток встроены в страницу. Ссылки в карточке фильма — Кинопоиск, Letterboxd, IMDb.</p></div>
   </footer>

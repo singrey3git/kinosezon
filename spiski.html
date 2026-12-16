@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Списки критиков — Мировой киносезон</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Лучшие фильмы года по версии кинокритиков — и путь каждого фильма через фестивали и премии сезона. Черновой раздел.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eceef1; --surface:#ffffff; --fg:#13161b; --muted:#5a6370; --line:#d2d7de; --accent:#1b4fd8; --nobe:#e2e2e2;
+  --e-sundance:#ED6F2D; --e-berlin:#EC6270; --e-cannes:#806BBD; --e-venice:#6597CE; --e-toronto:#E0CB2E;
+  --e-critics:#0B2270; --e-globes:#393835; --e-bafta:#411D7B; --e-actors:#193F3F; --e-oscar:#7E5224;
+  --f-display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1216; --surface:#171b21; --fg:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#8eaaff; --nobe:#3a3a3a;
+  --e-sundance:#F2894F; --e-berlin:#F07C90; --e-cannes:#9C8BD8; --e-venice:#86B3E6; --e-toronto:#F2E150;
+  --e-critics:#6A7FE6; --e-globes:#B8B2A6; --e-bafta:#C07CEB; --e-actors:#4E9A8A; --e-oscar:#C9955A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --surface:#171b21; --fg:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#8eaaff; --nobe:#3a3a3a;
+  --e-sundance:#F2894F; --e-berlin:#F07C90; --e-cannes:#9C8BD8; --e-venice:#86B3E6; --e-toronto:#F2E150;
+  --e-critics:#6A7FE6; --e-globes:#B8B2A6; --e-bafta:#C07CEB; --e-actors:#4E9A8A; --e-oscar:#C9955A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:22px 16px 64px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:14px}
+.kicker{display:block;font:600 13px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.kicker a{text-decoration:none}.kicker a:hover{color:var(--fg)}
+h1{font:700 clamp(30px,5vw,48px)/1.05 var(--f-display);text-transform:uppercase;margin:6px 0 6px}
+.lede{margin:0;color:var(--muted);max-width:640px}
+.draft{display:inline-block;font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:var(--fg);font:500 14px var(--f-body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg small{display:block;font:500 10px var(--f-mono);letter-spacing:.06em;opacity:.7}
+.yearnote{margin:18px 0 6px;color:var(--muted);font-size:14px}
+.yearnote a{color:var(--accent)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px;margin-top:14px}
+.critic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.critic h2{font:600 24px/1.1 var(--f-display);text-transform:uppercase;margin:0}
+.critic .who{color:var(--muted);font-size:13px;margin:4px 0 0}
+.critic .src{font:500 12px var(--f-mono);color:var(--muted);margin:8px 0 0}
+.critic .src a{color:var(--accent);text-decoration:none}.critic .src a:hover{text-decoration:underline}
+.critic .quote{margin:10px 0 0;font-size:14px;font-style:italic;color:var(--muted)}
+ol{list-style:none;margin:12px 0 0;padding:0}
+li.f{display:grid;grid-template-columns:28px 54px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.n{font:700 22px/1 var(--f-display);color:var(--muted);padding-top:2px;text-align:right}
+.n.dot{font-size:18px}
+.ps{width:54px;aspect-ratio:2/3;border-radius:4px;background:var(--nobe) center/cover no-repeat;display:block}
+.t{font-weight:600;line-height:1.25}
+.both{font:600 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--fg);color:var(--bg);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.o{color:var(--muted);font-size:13px}
+.path{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.ev{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;border:1px solid var(--line);border-radius:999px;padding:2px 8px 2px 6px}
+.ev i{width:9px;height:9px;border-radius:2px;background:var(--ec);flex:none;opacity:.55}
+.ev.w{border-color:var(--ec)}.ev.w i{opacity:1}
+.ev b{font-weight:600}
+.none{font-size:12px;color:var(--muted);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:13px;color:var(--muted)}
+.legend .ev{font-size:12px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="kicker"><a href="./">Мировой киносезон</a> · списки критиков <span class="draft">черновик</span></span>
+      <h1>Лучшие фильмы года</h1>
+      <p class="lede">Личные десятки кинокритиков — и путь каждого фильма через фестивали и премии сезона: где показали впервые, что получил, докуда дошёл.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Год" id="years"></div>
+  </header>
+  <p class="yearnote" id="yearnote"></p>
+  <div class="legend" id="legend"></div>
+  <div class="lists" id="lists"></div>
+  <footer>
+    Списки — по публикациям, ссылки у каждого списка. Путь фильма — данные «Мирового киносезона»: фестивали года и премии следующего.
+    Фильм без пути не проходил через пять фестивалей и пять премий сезона (или ещё не добавлен).
+    <a href="./">← На главную</a>
+  </footer>
+</div>
+
+<script>const SEASONS=[];</script>
+<script src="data/2024-25.js"></script>
+<script src="data/2025-26.js"></script>
+<script>
+/* ===== Списки. «orig» — оригинальное название для сверки с данными сезона ===== */
+const YEARS=[
+ { year:2025, season:"2025-26", lists:[
+   { critic:"Антон Долин", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
+     src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
+     films:[
+      ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
+      ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
+      ["Звук падения","In die Sonne schauen","Sound of Falling","Маша Шилински"],
+      ["Если бы у меня были ноги, я бы тебя пнула","If I Had Legs I'd Kick You","","Мэри Бронштейн"],
+      ["Да","Ken","Yes","Надав Лапид"],
+      ["Грешники","Sinners","","Райан Куглер"],
+      ["Два прокурора","Two Prosecutors","","Сергей Лозница"],
+      ["Микки 17","Mickey 17","","Пон Чжун Хо"],
+      ["Тихий друг","Stille Freundin","Silent Friend","Ильдико Эньеди"],
+      ["Отец мать сестра брат","Father Mother Sister Brother","","Джим Джармуш"]]},
+   { critic:"Зинаида Пронченко", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
+     src:"https://daily.afisha.ru/cinema/30885-luchshie-filmy-2025-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
+     note:"В публикации без номеров — порядок как в статье.",
+     films:[
+      ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
+      ["Грешники","Sinners","","Райан Куглер"],
+      ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
+      ["Незнакомец из Большой арки","L'Inconnu de la Grande Arche","The Great Arch","Стефан Демустье"],
+      ["После охоты","After the Hunt","","Лука Гуаданьино"],
+      ["Метод исключения","Eojjeolsugaeopda","No Other Choice","Пак Чхан Ук"],
+      ["Прости, детка","Sorry, Baby","","Ева Виктор"],
+      ["Голубая луна","Blue Moon","","Ричард Линклейтер"],
+      ["Секретный агент","O Agente Secreto","The Secret Agent","Клебер Мендонса Филью"],
+      ["Микки 17","Mickey 17","","Пон Чжун Хо"]]}]},
+ { year:2024, season:"2024-25", lists:[
+   { critic:"Антон Долин", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"23 декабря 2024", ranked:false,
+     src:"https://meduza.io/slides/10-luchshih-filmov-2024-goda-po-versii-kinokritika-meduzy-antona-dolina", srcName:"Meduza",
+     note:"В этом году список в алфавитном порядке, без мест.",
+     films:[
+      ["Апрель","April","","Деа Кулумбегашвили"],
+      ["Битлджус Битлджус","Beetlejuice Beetlejuice","","Тим Бёртон"],
+      ["Вермильо","Vermiglio","","Маура Дельперо"],
+      ["Виды доброты","Kinds of Kindness","","Йоргос Лантимос"],
+      ["Всё, что нам кажется светом","All We Imagine as Light","","Паял Кападиа"],
+      ["Мастер и Маргарита","Мастер и Маргарита","The Master and Margarita","Михаил Локшин"],
+      ["Новый год, который так и не наступил","Anul Nou care n-a fost","The New Year That Never Came","Богдан Мурешану"],
+      ["Носферату","Nosferatu","","Роберт Эггерс"],
+      ["Саван","The Shrouds","","Дэвид Кроненберг"],
+      ["Субстанция","The Substance","","Корали Фаржа"]]},
+   { critic:"Зинаида Пронченко", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"30 декабря 2024", ranked:false,
+     src:"https://daily.afisha.ru/cinema/28387-luchshie-filmy-2024-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
+     quote:"«Что касается десятки лучших фильмов, увы, я полюбила в 2024-м лишь восемь»",
+     films:[
+      ["Бруталист","The Brutalist","","Брэди Корбет"],
+      ["Эмилия Перес","Emilia Pérez","","Жак Одиар"],
+      ["Битлджус Битлджус","Beetlejuice Beetlejuice","","Тим Бёртон"],
+      ["Милосердие","Miséricorde","Misericordia","Ален Гироди"],
+      ["Саван","The Shrouds","","Дэвид Кроненберг"],
+      ["Рифеншталь","Riefenstahl","","Андрес Файель"],
+      ["Присяжный номер два","Juror #2","","Клинт Иствуд"],
+      ["Гранд-тур","Grand Tour","","Мигел Гомиш"]]}]},
+];
+
+/* ===== путь фильма по сезону — та же логика, что на главной ===== */
+const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/ё/g,"е").replace(/[^a-z0-9а-я]/g,"");
+function seasonPath(S){
+  const P={}, note=(f,ev,lvl,text)=>(P[f] ||= []).push({ev,lvl,text});
+  for(const e of S.events){
+    if(e.kind==="fest"){
+      note(e.top[2], e.id, 3, e.top[0]);
+      e.jury.forEach(a=>note(a[2], e.id, 2, a[0]));
+      e.comp.forEach(f=>{ if(f!==e.top[2] && !e.jury.some(a=>a[2]===f)) note(f, e.id, 1, e.compLabel||"основной конкурс"); });
+      e.progs.forEach(p=>p[1].forEach(a=>note(a[2], e.id, 2, a[0])));
+      (e.extra||[]).forEach(([t,ids])=>ids.forEach(f=>{ if(!(P[f]||[]).some(x=>x.ev===e.id)) note(f, e.id, 1, t); }));
+    } else {
+      (e.short||[]).forEach(([cat,list])=>list.forEach(([f])=>note(f, e.id, 1, "шорт-лист: "+cat)));
+      (e.cats||[]).forEach(([cat,list])=>list.forEach(([f,,win])=>note(f, e.id, win?2:1, (win?"победа: ":"номинация: ")+cat)));
+    }
+  }
+  return P;
+}
+function findFilm(S, r){
+  const keys=[r[1],r[2],r[0]].filter(Boolean).map(norm);
+  for(const [id,f] of Object.entries(S.films)) if([f[1],f[2],f[0]].some(x=>x&&keys.includes(norm(x)))) return id;
+  return null;
+}
+let POST={};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(y){
+  const Y=YEARS.find(x=>x.year===y), S=SEASONS.find(x=>x.id===Y.season);
+  const P=seasonPath(S), EV=Object.fromEntries(S.events.map((e,i)=>[e.id,{...e,i}]));
+  document.querySelectorAll("#years button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.y===y)));
+  document.getElementById("yearnote").innerHTML=`Фильмы ${y} года сверены с сезоном <a href="./#${S.id}">${esc(S.title)}</a>: фестивали ${y} года и премии ${y+1}-го. Отметка «у обоих» — фильм есть в обоих списках.`;
+  document.getElementById("legend").innerHTML=S.events.map(e=>`<span class="ev" style="--ec:var(${e.c})"><i></i>${esc(e.name)}</span>`).join("")+`<span>· рамка цвета события — приз или победа</span>`;
+  const seen={}; Y.lists.forEach(L=>new Set(L.films.map(r=>norm(r[1]))).forEach(k=>seen[k]=(seen[k]||0)+1));
+  document.getElementById("lists").innerHTML=Y.lists.map(L=>`<section class="critic">
+    <h2>${esc(L.critic)}</h2><p class="who">${esc(L.who)}</p>
+    ${L.quote?`<p class="quote">${esc(L.quote)}</p>`:""}
+    <ol>${L.films.map((r,i)=>{
+      const id=findFilm(S,r), path=(id&&P[id]||[]), evs=[...new Set(path.map(p=>p.ev))].sort((a,b)=>EV[a].i-EV[b].i);
+      const ps=id&&POST[id]?.poster;
+      return `<li class="f"><span class="n${L.ranked?"":" dot"}">${L.ranked?i+1:"·"}</span>
+        <span class="ps" ${ps?`style="background-image:url('${esc(ps)}')"`:""} role="img" aria-label="Постер: ${esc(r[0])}"></span>
+        <div><div class="t">${esc(r[0])}${seen[norm(r[1])]>1?`<span class="both">у обоих</span>`:""}</div>
+        <div class="o">${r[1]!==r[0]?esc(r[1])+" · ":""}${esc(r[3])}</div>
+        ${evs.length?`<div class="path">${evs.map(ev=>{ const ps=path.filter(p=>p.ev===ev).sort((a,b)=>b.lvl-a.lvl), top=ps[0];
+            return `<span class="ev${top.lvl>=2?" w":""}" style="--ec:var(${EV[ev].c})" title="${esc(ps.map(p=>p.text).join("; "))}"><i></i><b>${esc(EV[ev].name)}</b>${top.lvl>=2?" · "+esc(top.text.replace(/^победа: /,"")):""}</span>`}).join("")}</div>`
+          :`<div class="none">не проходил через фестивали и премии сезона</div>`}
+        </div></li>`;}).join("")}</ol>
+    <p class="src">${esc(L.date)} · <a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(L.srcName)} ↗</a></p>
+    ${L.note?`<p class="src">${esc(L.note)}</p>`:""}
+  </section>`).join("");
+  try{ history.replaceState(null,"","#"+y); }catch(e){}
+}
+document.getElementById("years").innerHTML=YEARS.map(Y=>`<button data-y="${Y.year}" aria-pressed="false">${Y.year}<small>сезон ${esc(SEASONS.find(s=>s.id===Y.season)?.title||"")}</small></button>`).join("");
+document.getElementById("years").addEventListener("click",e=>{ const b=e.target.closest("button[data-y]"); if(b) render(+b.dataset.y); });
+const start=+location.hash.slice(1)||YEARS[0].year;
+render(YEARS.some(y=>y.year===start)?start:YEARS[0].year);
+fetch("posters.json").then(r=>r.json()).then(j=>{ POST=j.films||{}; render(+document.querySelector('#years [aria-pressed="true"]').dataset.y); }).catch(()=>{});
+</script>
+</body>
+</html>
