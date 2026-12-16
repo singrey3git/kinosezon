@@ -1,7 +1,7 @@
 /* Списки критиков: лучшие фильмы года. Год → сезон (фестивали этого года, премии следующего).
    Фильм: [русское, оригинальное, международное или "", режиссёр] — сверяется с данными сезона по названию.
    Раздел-черновик: kinosezon.org/#spiski */
-const CRITICS=[
+var CRITICS=[
  { year:2025, season:"2025-26", lists:[
    { critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
      src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
@@ -18,7 +18,6 @@ const CRITICS=[
       ["Отец мать сестра брат","Father Mother Sister Brother","","Джим Джармуш"]]},
    { critic:"Зинаида Пронченко", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
      src:"https://daily.afisha.ru/cinema/30885-luchshie-filmy-2025-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
-     note:"В публикации без номеров — порядок как в статье.",
      films:[
       ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
       ["Грешники","Sinners","","Райан Куглер"],
@@ -48,7 +47,6 @@ const CRITICS=[
  { year:2024, season:"2024-25", lists:[
    { critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"23 декабря 2024", ranked:false,
      src:"https://meduza.io/slides/10-luchshih-filmov-2024-goda-po-versii-kinokritika-meduzy-antona-dolina", srcName:"Meduza",
-     note:"В этом году список в алфавитном порядке, без мест.",
      films:[
       ["Апрель","April","","Деа Кулумбегашвили"],
       ["Битлджус Битлджус","Beetlejuice Beetlejuice","","Тим Бёртон"],

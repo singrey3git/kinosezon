@@ -29,6 +29,19 @@ for (const f of fs.readdirSync(DATA).filter(f => f.endsWith(".js")).sort())
 const FILMS = {}, WIKI_T = {};
 for (const s of ctx.SEASONS) { Object.assign(FILMS, s.films || {}); Object.assign(WIKI_T, s.wikiT || {}); }
 console.log(`Сезонов: ${ctx.SEASONS.length} (${ctx.SEASONS.map(s => s.id).join(", ")})`);
+/* фильмы из списков критиков (data/critics.js), которых нет в данных сезона: id «cr_…» — так же, как на странице */
+const nrmC = x => String(x || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/[^a-z0-9а-я]/g, "");
+const CR_Y = {};
+for (const Y of ctx.CRITICS || []) {
+  const S = ctx.SEASONS.find(s => s.id === Y.season); if (!S) continue;
+  for (const L of Y.lists) for (const r of L.films) {
+    const keys = [r[1], r[2], r[0]].filter(Boolean).map(nrmC);
+    if (Object.values(S.films).some(f => [f[1], f[2], f[0]].some(x => x && keys.includes(nrmC(x))))) continue;
+    const id = "cr_" + nrmC(r[1]).slice(0, 20);
+    FILMS[id] ??= [r[0] || r[1], r[1], r[2] || "", r[3]]; CR_Y[id] ??= Y.year;
+  }
+}
+if (Object.keys(CR_Y).length) console.log(`Фильмов только из списков критиков: ${Object.keys(CR_Y).length}`);
 if (CHECK) { console.log(`Фильмов: ${Object.keys(FILMS).length}, статей Википедии: ${Object.keys(WIKI_T).length}`); process.exit(0); }
 
 const TOKEN = (process.env.TMDB_TOKEN || "").trim();
@@ -90,7 +103,7 @@ try {
 /* ---------- 2. TMDB ---------- */
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/[^a-z0-9а-я]+/g, " ").trim();
 // год сезона, в котором фильм впервые встречается (фестивали этого года)
-const FY = {}; for (const s of ctx.SEASONS) for (const id of Object.keys(s.films || {})) FY[id] ??= s.y0;
+const FY = {}; for (const s of ctx.SEASONS) for (const id of Object.keys(s.films || {})) FY[id] ??= s.y0; Object.assign(FY, CR_Y);
 const yearOf = d => +(String(d || "").slice(0, 4)) || 0;
 const recent = (d, f) => { const y = yearOf(d), y0 = FY[f.id] || 2025; return !y || (y >= y0 - 1 && y <= y0 + 1); };
 const dirs = f => String(f.dir || "").split(/,| и | & | and /).map(norm).filter(Boolean);
