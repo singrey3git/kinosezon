@@ -14541,16 +14541,16 @@
    "tmdb": 1301218
   },
   "cr_juror2": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/cIWEpM3bResuKNrEP10wxDbHRZ9.jpg",
+   "imdb": "tt27403986",
+   "tmdb": 1106739
   },
   "cr_мастеримаргарита": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/9ZubjDI5Z3om36eCI20OAUbaamn.jpg",
+   "imdb": "tt14536120",
+   "tmdb": 586353
   }
  },
- "generated": "2026-12-16T21:02:48.553Z",
+ "generated": "2026-12-16T21:03:44.658Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
