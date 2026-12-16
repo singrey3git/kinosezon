@@ -14504,8 +14504,53 @@
    "poster": "https://image.tmdb.org/t/p/w500/4GO3lgDMIvlNgUKpgAnnuCht89v.jpg",
    "imdb": "tt50192082",
    "tmdb": 1699782
+  },
+  "cr_caughtbythetides": {
+   "poster": "https://image.tmdb.org/t/p/w500/AiQNIF1siRv8cHGAPMfr7zey1Px.jpg",
+   "imdb": "tt27958252",
+   "tmdb": 1136837
+  },
+  "cr_eephus": {
+   "poster": "https://image.tmdb.org/t/p/w500/zDdzvIVGkAUfUMi7mJykgEu5ynu.jpg",
+   "imdb": "tt28332337",
+   "tmdb": 1226777
+  },
+  "cr_anofficerandaspy": {
+   "poster": "https://image.tmdb.org/t/p/w500/m1WiVpyL4GxSkLLFJLC5EyIag5x.jpg",
+   "imdb": "tt2398149",
+   "tmdb": 399121
+  },
+  "cr_killthejockey": {
+   "poster": "https://image.tmdb.org/t/p/w500/lDQYDhoScX4txsXacE4nG62pYdd.jpg",
+   "imdb": "tt28231777",
+   "tmdb": 1104937
+  },
+  "cr_oneofthemdays": {
+   "poster": "https://image.tmdb.org/t/p/w500/pO5Qzm5EHhKp1Uw9MUm3TBghip2.jpg",
+   "imdb": "tt32221196",
+   "tmdb": 1280672
+  },
+  "cr_afternoonsofsolitude": {
+   "poster": "https://image.tmdb.org/t/p/w500/uFM0LGWR6jtXuueDlAY2i9ZvlVW.jpg",
+   "imdb": "tt26245982",
+   "tmdb": 975324
+  },
+  "cr_7walkswithmarkbrown": {
+   "poster": "https://image.tmdb.org/t/p/w500/kN2zdpjUHynWjZVcgynG8j0odCg.jpg",
+   "imdb": "tt32874925",
+   "tmdb": 1301218
+  },
+  "cr_juror2": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_мастеримаргарита": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
   }
  },
- "generated": "2026-12-16T12:50:25.581Z",
+ "generated": "2026-12-16T21:02:48.553Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
