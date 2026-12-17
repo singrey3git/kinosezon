@@ -1485,9 +1485,18 @@ function save(){ if(mode==="lists") return; try{localStorage.setItem("season25",
 let lmode=null;   // режим, из которого пришли в списки
 const crYear=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.season===S.id);
 const nrm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/ё/g,"е").replace(/[^a-z0-9а-я]/g,"");
+/* Фильм — одна карточка на весь сайт. Сначала ищем в текущем сезоне, затем в соседних (ближние раньше).
+   В чужом сезоне совпадение по названию принимаем, только если режиссёр тот же (или его не с чем сравнить). */
+const dirToks=d=>String(d||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").split(/[^a-zа-яё]+/).filter(w=>w.length>=4);
+function dirOk(a,b){ const A=dirToks(a), B=dirToks(b); if(!A.length||!B.length) return true;
+  const lat=x=>x.some(w=>/[a-z]/.test(w)), cyr=x=>x.some(w=>/[а-яё]/.test(w));
+  if(lat(A)!==lat(B)||cyr(A)!==cyr(B)) return true;              // разные алфавиты — сравнить нельзя
+  return A.some(w=>B.includes(w)); }
 function crFilm(r){
-  const keys=[r[1],r[2],r[0]].filter(Boolean).map(nrm);
-  for(const [id,f] of Object.entries(S.films)) if([f[1],f[2],f[0]].some(x=>x&&keys.includes(nrm(x)))) return id;
+  const keys=[r[1],r[2],r[0]].filter(Boolean).map(nrm), hit=f=>[f[1],f[2],f[0]].some(x=>x&&keys.includes(nrm(x)));
+  for(const [id,f] of Object.entries(S.films)) if(hit(f)) return id;
+  for(const x of SEASONS.filter(x=>x!==S).sort((a,b)=>Math.abs(a.y0-S.y0)-Math.abs(b.y0-S.y0)))
+    for(const [id,f] of Object.entries(x.films)) if(hit(f) && dirOk(r[3],f[3])) return id;
   const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[r[0]||r[1],r[1],r[2]||"",r[3]]; return id;
 }
 function renderLists(){
@@ -1572,10 +1581,10 @@ function tripHTML(path, EVX){
     return `<li class="${top===3?"g":""}" style="--ec:var(${e.c})">${trophyHTML(eid)}
     <div><div class="e">${esc(e.name)} · ${esc(span(e))}</div>${ps.map(p=>`<div class="x${p.lvl>=2?" win":""}">${esc(p.text)}</div>`).join("")}</div></li>`}).join("")}</ul>`;
 }
-function otherSeasonsHTML(fid){
+function otherSeasonsHTML(fid, alone){
   return SEASONS.filter(x=>x!==S && x.films[fid]).map(x=>{ const o=seasonPath(x.id), p=(o.PATH[fid]||[]).slice().sort((a,b)=>o.EV[a.ev].i-o.EV[b.ev].i||b.lvl-a.lvl);
     if(!p.length) return "";
-    return `<p class="label" style="margin-top:18px">Также в сезоне ${esc(x.title)} <button class="ss-chip" data-season="${x.id}" style="margin-left:6px">перейти</button></p><div class="pal-${x.id}">${tripHTML(p,o.EV)}</div>`; }).join("");
+    return `<p class="label" style="margin-top:18px">${alone?"Путь по сезону":"Также в сезоне"} ${esc(x.title)} <button class="ss-chip" data-season="${x.id}" style="margin-left:6px">перейти</button></p><div class="pal-${x.id}">${tripHTML(p,o.EV)}</div>`; }).join("");
 }
 function openFilm(fid){
   const f=film(fid), path=(PATH[fid]||[]).slice().sort((a,b)=>EV[a.ev].i-EV[b.ev].i||b.lvl-a.lvl);
@@ -1585,8 +1594,7 @@ function openFilm(fid){
       <div class="links">${f.kp?`<a href="https://www.kinopoisk.ru/film/${f.kp}/" target="_blank" rel="noopener">Кинопоиск ↗</a>`:`<a href="https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(f.orig)}" target="_blank" rel="noopener">Кинопоиск ↗</a>`}
         <a href="https://letterboxd.com/search/films/${encodeURIComponent(f.en||f.orig)}/" target="_blank" rel="noopener">Letterboxd ↗</a>
         <a id="imdb-link" data-f="${f.id}" href="${imdbHref(f)}" target="_blank" rel="noopener">IMDb ↗</a></div>
-      <p class="label" style="margin-top:16px">Путь по сезону ${esc(S.title)}</p>
-      ${tripHTML(path,EV)}${otherSeasonsHTML(fid)}
+      ${path.length||!otherSeasonsHTML(fid)?`<p class="label" style="margin-top:16px">Путь по сезону ${esc(S.title)}</p>${tripHTML(path,EV)}`:""}${otherSeasonsHTML(fid,!path.length)}
     </div></div>`;
   document.getElementById("dlg-close").onclick=()=>dlg.close();
   if(!IMDB[fid]) resolveImdb(fid).then(id=>{ const a=document.getElementById("imdb-link"); if(id && a && a.dataset.f===fid) a.href=imdbHref(film(fid)); });

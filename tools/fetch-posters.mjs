@@ -32,11 +32,20 @@ console.log(`Сезонов: ${ctx.SEASONS.length} (${ctx.SEASONS.map(s => s.id)
 /* фильмы из списков критиков (data/critics.js), которых нет в данных сезона: id «cr_…» — так же, как на странице */
 const nrmC = x => String(x || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/[^a-z0-9а-я]/g, "");
 const CR_Y = {};
+const dirToks = d => String(d || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").split(/[^a-zа-яё]+/).filter(w => w.length >= 4);
+function dirOk(a, b) { const A = dirToks(a), B = dirToks(b); if (!A.length || !B.length) return true;
+  const lat = x => x.some(w => /[a-z]/.test(w)), cyr = x => x.some(w => /[а-яё]/.test(w));
+  if (lat(A) !== lat(B) || cyr(A) !== cyr(B)) return true;
+  return A.some(w => B.includes(w)); }
 for (const Y of ctx.CRITICS || []) {
   const S = ctx.SEASONS.find(s => s.id === Y.season); if (!S) continue;
   for (const L of Y.lists) for (const r of L.films) {
     const keys = [r[1], r[2], r[0]].filter(Boolean).map(nrmC);
-    if (Object.values(S.films).some(f => [f[1], f[2], f[0]].some(x => x && keys.includes(nrmC(x))))) continue;
+    const hit = f => [f[1], f[2], f[0]].some(x => x && keys.includes(nrmC(x)));
+    if (Object.values(S.films).some(hit)) continue;
+    // как на странице: фильм из соседнего сезона — та же карточка, если режиссёр совпадает (или сравнить нельзя)
+    const others = ctx.SEASONS.filter(x => x !== S).sort((a, b) => Math.abs(a.y0 - S.y0) - Math.abs(b.y0 - S.y0));
+    if (others.some(x => Object.values(x.films).some(f => hit(f) && dirOk(r[3], f[3])))) continue;
     const id = "cr_" + nrmC(r[1]).slice(0, 20);
     FILMS[id] ??= [r[0] || r[1], r[1], r[2] || "", r[3]]; CR_Y[id] ??= Y.year;
   }
