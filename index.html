@@ -1494,7 +1494,7 @@ function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
   const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
   const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:""} года</h2>
-    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. В длинных списках сразу видна первая десятка, остальное — прокруткой вправо. Под постером — путь фильма по сезону ${esc(S.title)}.</p></div>${bar}</div>`;
+    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}.</p></div>${bar}</div>`;
   if(!Y) return `<section class="event">${head}<p class="tbl-note">Для сезона ${esc(S.title)} списков пока нет — выберите год выше.</p></section>`;
   /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
@@ -1524,7 +1524,7 @@ function renderLists(){
       return `${g&&g!==grp(Y.lists[order[oi-1]])?`<p class="label crit-group">${esc(g)}</p>`:""}<div class="cat"><div class="crit">
       <div class="crit-who">${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.critic)}" loading="lazy">`:""}${L.logo?`<img class="crit-logo" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}" alt="${esc(L.critic)}" title="${esc(L.critic)}">`:`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}
         <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Источник: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
-        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}${sl.length>10?`<span class="crit-more">${sl.length} фильмов — листайте вправо →</span>`:""}</div>
+        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${plural(F[li].length,"фильм","фильма","фильмов")}</span></div>
       <div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
         ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
           return `<button class="nom" data-open="${fid}">${poster(f)}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
