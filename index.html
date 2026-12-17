@@ -425,7 +425,7 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
 .lg-toronto{background-image:url(img/logo/toronto.webp);--ar:1.944;background-color:#ffffff}
 .tr-critics{background-image:url(img/trophy/critics.webp)}
 .lg-critics{background-image:url(img/logo/critics.webp);--ar:1.775;background-color:#ffffff}
-.tr-globes{background-image:url(img/trophy/globes.webp)}
+.tr-globes{background-image:url(img/trophy/goldenglobe.webp)}
 .lg-globes{background-image:url(img/logo/globes.webp);--ar:2.288;background-color:#f6f6f6}
 .tr-bafta{background-image:url(img/trophy/bafta.webp)}
 .lg-bafta{background-image:url(img/logo/bafta.webp);--ar:3.117;background-color:#ffffff}
@@ -1188,6 +1188,14 @@ function stripHTML(fid, events, PX){
   return `<span class="path" role="img" aria-label="Путь фильма: ${esc(said||"нет данных")}">${parts.map(({e,ps,l})=>`<i class="${l?"l"+l:""}" style="--ec:var(${e.c})" data-tip="${esc(cubeTip(e))}"></i>`).join("")}</span>`;
 }
 const pathStrip=fid=>stripHTML(fid, EVENTS, PATH);
+/* полоска для фильма из другого сезона: его путь по родному сезону, в цветах того сезона */
+function homeStrip(fid){
+  if(S.films[fid]) return pathStrip(fid);
+  const x=SEASONS.filter(x=>x!==S && x.films[fid]).sort((a,b)=>Math.abs(a.y0-S.y0)-Math.abs(b.y0-S.y0))[0];
+  if(!x) return pathStrip(fid);
+  const o=seasonPath(x.id);
+  return stripHTML(fid, Object.values(o.EV).sort((a,b)=>a.i-b.i), o.PATH).replace('<span class="path"', `<span class="path pal-${x.id}" title="Путь по сезону ${esc(x.title)}"`);
+}
 function awardCard(a, evId){
   const f=film(a[2]);
   return `<button class="award" data-open="${f.id}"><span class="what">${esc(a[0])}</span>${poster(f,{ev:evId})}${pathStrip(f.id)}
@@ -1503,7 +1511,7 @@ function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
   const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
   const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:""} года</h2>
-    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}.</p></div>${bar}</div>`;
+    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}, а если фильм прошёл фестивали и премии раньше — по его сезону, в цветах того сезона.</p></div>${bar}</div>`;
   if(!Y) return `<section class="event">${head}<p class="tbl-note">Для сезона ${esc(S.title)} списков пока нет — выберите год выше.</p></section>`;
   /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
@@ -1536,7 +1544,7 @@ function renderLists(){
         ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${plural(F[li].length,"фильм","фильма","фильмов")}</span></div>
       <div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
         ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
-          return `<button class="nom" data-open="${fid}">${poster(f)}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
+          return `<button class="nom" data-open="${fid}">${poster(f)}${homeStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
       </div></div></div></div>`; }).join("")}
   </section>`;
 }
