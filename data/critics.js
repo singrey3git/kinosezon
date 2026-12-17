@@ -2,8 +2,8 @@
    Фильм: [русское, оригинальное, международное или "", режиссёр] — сверяется с данными сезона по названию.
    Раздел-черновик: kinosezon.org/#spiski */
 var CRITICS=[
- { year:2025, season:"2025-26", order:[0,1, 7,8,5, 9,10,6, 2,3,4,11], lists:[
-   { cols:[1,5,0,7,2,3,6,4,8,9], critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:98, logoH:20, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
+ { year:2025, season:"2025-26", order:[0,1,2,3,4,11, 9,10,6, 7,8,5], lists:[
+   { cols:[1,5,0,7,2,3,6,4,8,9], group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:98, logoH:20, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
      src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
      films:[
       ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
@@ -16,7 +16,7 @@ var CRITICS=[
       ["Микки 17","Mickey 17","","Пон Чжун Хо"],
       ["Тихий друг","Stille Freundin","Silent Friend","Ильдико Эньеди"],
       ["Отец мать сестра брат","Father Mother Sister Brother","","Джим Джармуш"]]},
-   { cols:[0,1,2,9,8,6,3,4,7,5], critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
+   { cols:[0,1,2,9,8,6,3,4,7,5], group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
      src:"https://daily.afisha.ru/cinema/30885-luchshie-filmy-2025-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
      films:[
       ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
@@ -55,7 +55,7 @@ var CRITICS=[
    { kind:"outlet", group:"Именные списки", critic:"The New Yorker", logo:"img/logos-media/newyorker.webp", logoW:92, logoH:22, person:"Джастин Чанг", photo:"img/critics/chang.webp", who:"кинокритик", date:"5 декабря 2025", src:"https://www.yearendlists.com/2025/justin-chang-the-best-films-of-2025", srcName:"Year-End Lists (оригинал — newyorker.com)",
      films:[["", "Sirât", "Sirat", "Oliver Laxe"], ["", "One Battle After Another", "", "Paul Thomas Anderson"], ["", "Caught by the Tides", "Feng liu yi dai", "Jia Zhangke"], ["", "Resurrection", "Kuang ye shi dai", "Bi Gan"], ["", "My Undesirable Friends: Part I — Last Air in Moscow", "", "Julia Loktev"], ["", "The Secret Agent", "O Agente Secreto", "Kleber Mendonça Filho"], ["", "Sound of Falling", "In die Sonne schauen", "Mascha Schilinski"], ["", "April", "Aprili", "Dea Kulumbegashvili"], ["", "On Becoming a Guinea Fowl", "", "Rungano Nyoni"], ["", "It Was Just an Accident", "Yek tasadef sadeh", "Jafar Panahi"], ["", "Cloud", "", "Kiyoshi Kurosawa"], ["", "Blue Moon", "", "Richard Linklater"], ["", "Who by Fire", "Comme le feu", "Philippe Lesage"], ["", "Marty Supreme", "", "Josh Safdie"], ["", "If I Had Legs I'd Kick You", "", "Mary Bronstein"], ["", "The Mastermind", "", "Kelly Reichardt"], ["", "No Other Choice", "Eojjeolsugaeopda", "Park Chan-wook"], ["", "Sorry, Baby", "", "Eva Victor"], ["", "Souleymane's Story", "L'Histoire de Souleymane", "Boris Lojkine"], ["", "Black Bag", "", "Steven Soderbergh"], ["", "Presence", "", "Steven Soderbergh"], ["", "Misericordia", "Miséricorde", "Alain Guiraudie"], ["", "Wake Up Dead Man: A Knives Out Mystery", "Wake Up Dead Man", "Rian Johnson"], ["", "Sinners", "", "Ryan Coogler"], ["", "Nouvelle Vague", "", "Richard Linklater"]]}]},
  { year:2024, season:"2024-25", lists:[
-   { critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:98, logoH:20, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"23 декабря 2024", ranked:false,
+   { group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:98, logoH:20, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"23 декабря 2024", ranked:false,
      src:"https://meduza.io/slides/10-luchshih-filmov-2024-goda-po-versii-kinokritika-meduzy-antona-dolina", srcName:"Meduza",
      films:[
       ["Апрель","April","","Деа Кулумбегашвили"],
@@ -68,7 +68,7 @@ var CRITICS=[
       ["Носферату","Nosferatu","","Роберт Эггерс"],
       ["Саван","The Shrouds","","Дэвид Кроненберг"],
       ["Субстанция","The Substance","","Корали Фаржа"]]},
-   { critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"30 декабря 2024", ranked:false,
+   { group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"30 декабря 2024", ranked:false,
      src:"https://daily.afisha.ru/cinema/28387-luchshie-filmy-2024-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
      quote:"«Что касается десятки лучших фильмов, увы, я полюбила в 2024-м лишь восемь»",
      films:[

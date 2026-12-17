@@ -363,6 +363,21 @@ body.lists .wrap{max-width:1480px}
 .crit-who span{font-size:11px;color:var(--muted);line-height:1.3}
 .crit-who b.outlet{font-size:17px;margin-top:0;text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
 .crit-group{margin:26px 0 -4px}
+.crit-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;user-select:none}
+.crit-grp>summary::-webkit-details-marker{display:none}
+.crit-grp>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}
+.crit-grp:not([open])>summary::before{transform:translateY(0) rotate(-45deg)}
+.crit-grp>summary small{font:500 10.5px var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:none}
+.crit-grp>summary:hover{color:var(--accent)}
+.crit-grp:not([open]){margin-bottom:8px}
+.crit-rowbox{position:relative;min-width:0}
+.crit-expand{position:absolute;right:6px;top:36%;transform:translateY(-50%);z-index:2;font:600 11.5px var(--f-mono);padding:8px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.crit-rowbox.scrolled .crit-expand,.crit-rowbox:focus-within .crit-expand{opacity:.92;pointer-events:auto}
+.crit-expand:hover{opacity:1;color:var(--accent)}
+.crit-expand .ce-less{display:none}
+.crit-rowbox.open .crit-expand{position:static;transform:none;opacity:.92;pointer-events:auto;margin:10px 0 0 auto;display:block}
+.crit-rowbox.open .crit-expand .ce-more{display:none}.crit-rowbox.open .crit-expand .ce-less{display:inline}
+.crit-rowbox.open .cat-in.long{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:18px}
 .crit-who a{font:500 10px var(--f-mono);color:var(--accent);text-decoration:none;margin-top:4px}
 .crit-who a:hover{text-decoration:underline}
 .crit-who img.crit-logo{display:block;margin:2px 0 2px;max-width:104px;height:auto}
@@ -1537,16 +1552,21 @@ function renderLists(){
     F[li].slice().sort((a,b)=>(gi[a.fid]??1e9)-(gi[b.fid]??1e9)).forEach(x=>{ const c=gi[x.fid]; if(c!==undefined&&c<n&&!out[c]) out[c]=x; else (c===undefined?rest:over).push(x); });
     rest.push(...over);   // в свободные места — сначала фильмы только этого списка, затем общие, которым не хватило своей колонки
     for(let i=0;i<n&&rest.length;i++) if(!out[i]) out[i]=rest.shift(); return out; };
-  return `<section class="event" style="--ec:var(--e-oscar)">${head}
-    ${order.map((li,oi)=>{ const L=Y.lists[li], grp=M=>M?(M.group||(M.kind==="outlet"?"Мировые издания":"")):"", g=grp(L), sl=slots(li);
-      return `${g&&g!==grp(Y.lists[order[oi-1]])?`<p class="label crit-group">${esc(g)}</p>`:""}<div class="cat"><div class="crit">
+  /* ряд одного списка */
+  const rowHTML=li=>{ const L=Y.lists[li], sl=slots(li);
+    return `<div class="cat"><div class="crit">
       <div class="crit-who${L.person?" named":""}">${L.logo?`<img class="crit-logo" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}" alt="${esc(L.outlet||L.critic)}" title="${esc(L.outlet||L.critic)}">`:L.person?"":`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.person||L.critic)}" loading="lazy">`:""}${L.person?`<b class="person">${esc(L.person)}</b>`:""}
         <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Источник: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
         ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${plural(F[li].length,"фильм","фильма","фильмов")}</span></div>
-      <div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
+      <div class="crit-rowbox"><div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
         ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
           return `<button class="nom" data-open="${fid}">${poster(f)}${homeStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
-      </div></div></div></div>`; }).join("")}
+      </div></div>${sl.length>10?`<button class="crit-expand" data-expand aria-expanded="false"><span class="ce-more">Все ${sl.length}</span><span class="ce-less">Свернуть</span></button>`:""}</div></div></div>`; };
+  /* группы рядов: «Именные списки», «Издания», «Сводные опросы» — сворачиваются по заголовку */
+  const grp=M=>M.group||(M.kind==="outlet"?"Мировые издания":""), blocks=[];
+  order.forEach(li=>{ const g=grp(Y.lists[li]); if(!blocks.length||blocks[blocks.length-1].g!==g) blocks.push({g,items:[]}); blocks[blocks.length-1].items.push(li); });
+  return `<section class="event" style="--ec:var(--e-oscar)">${head}
+    ${blocks.map(b=>b.g?`<details class="crit-grp" open><summary class="label crit-group">${esc(b.g)}<small>${plural(b.items.length,"список","списка","списков")}</small></summary>${b.items.map(rowHTML).join("")}</details>`:b.items.map(rowHTML).join("")).join("")}
   </section>`;
 }
 function openLists(season){
@@ -1612,6 +1632,12 @@ function openFilm(fid){
 }
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
+/* ---- длинные списки критиков: кнопка «Все N» появляется, когда ряд начали листать ---- */
+document.addEventListener("scroll",e=>{ const r=e.target; if(!(r instanceof Element)||!r.matches(".crit .cat-row")) return;
+  const box=r.closest(".crit-rowbox"); if(box&&r.scrollLeft>8) box.classList.add("scrolled"); },true);
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-expand]"); if(!b) return;
+  const box=b.closest(".crit-rowbox"), open=!box.classList.contains("open"); box.classList.toggle("open",open); b.setAttribute("aria-expanded",String(open));
+  const row=box.querySelector(".cat-row"); if(open) row.scrollLeft=0; else { box.classList.remove("scrolled"); box.closest(".cat").scrollIntoView({block:"nearest",behavior:"smooth"}); } });
 /* ---- клики ---- */
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(o){openFilm(o.dataset.open);return;}
