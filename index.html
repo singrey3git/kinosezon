@@ -1559,7 +1559,7 @@ function crIndex(){
 function critInHTML(fid, open){
   const hits=crIndex()[fid]; if(!hits) return "";
   return [...new Set(hits.map(h=>h.Y))].map(Y=>{
-    const chip=L=>`<button class="ci-chip${/guardian|bbc/.test(L.logo||"")?" ci-box":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список")}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</button>`;
+    const chip=L=>`<button class="ci-chip${/guardian|bbc|cahiers/.test(L.logo||"")?" ci-box":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список")}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</button>`;
     return `<details class="crit-in"${open?" open":""}><summary class="label">В списках лучших фильмов ${Y.year} года</summary>
       <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></details>`; }).join("");
 }
