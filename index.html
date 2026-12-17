@@ -355,6 +355,8 @@ body.lists .wrap{max-width:1480px}
 .crit .cat-in .nom .t{font-size:11.5px}.crit .cat-in .nom .who{font-size:11px}
 .crit .poster{--ts:11px!important;--tsl:22px!important;padding:6px}.crit .poster .pf{font-size:7.5px;letter-spacing:.1em}
 .crit .slot-empty{display:block}
+.crit .cat-in.long{grid-template-columns:repeat(var(--n),calc((100% - 90px) / 10))}
+.crit-more{font:500 10px var(--f-mono);color:var(--muted);margin-top:4px}
 .crit-who{display:flex;flex-direction:column;gap:4px}
 .crit-who img{width:84px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--nobe)}
 .crit-who b{font:600 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:4px}
@@ -1489,7 +1491,7 @@ function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
   const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
   const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:""} года</h2>
-    <p>Личные десятки кинокритиков и изданий, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}.</p></div>${bar}</div>`;
+    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. В длинных списках сразу видна первая десятка, остальное — прокруткой вправо. Под постером — путь фильма по сезону ${esc(S.title)}.</p></div>${bar}</div>`;
   if(!Y) return `<section class="event">${head}<p class="tbl-note">Для сезона ${esc(S.title)} списков пока нет — выберите год выше.</p></section>`;
   /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
@@ -1502,18 +1504,26 @@ function renderLists(){
     while(rest.length){ order.push(cur); rest=rest.filter(i=>i!==cur); if(!rest.length) break; const last=cur; cur=rest.slice().sort((a,b)=>jac(last,b)-jac(last,a))[0]; } }
   const first={}; order.forEach((li,oi)=>F[li].forEach((x,pi)=>{ first[x.fid]??=oi*100+pi; }));
   const G=Object.keys(cnt).filter(k=>cnt[k]>1).sort((a,b)=>cnt[b]-cnt[a]||first[a]-first[b]), gi=Object.fromEntries(G.map((k,i)=>[k,i]));
-  const slots=li=>{ if(Y.lists[li].cols) return Y.lists[li].cols.map(i=>i==null||i<0?null:F[li][i]); const n=Math.max(10,F[li].length), out=Array(n).fill(null), rest=[];
+  /* колонки ручной раскладки: фильм, который чаще всего стоит в колонке c */
+  const anchor={}; if(Y.order){ for(let c=0;c<10;c++){ const k={}; Y.lists.forEach((L,li)=>{ const i=L.cols?.[c]; if(i!=null&&i>=0){ const f=F[li][i].fid; k[f]=(k[f]||0)+1; } });
+    const best=Object.entries(k).sort((a,b)=>b[1]-a[1])[0]; if(best&&best[1]>1&&anchor[best[0]]===undefined) anchor[best[0]]=c; } }
+  const slots=li=>{ if(Y.lists[li].cols) return Y.lists[li].cols.map(i=>i==null||i<0?null:F[li][i]);
+    if(Y.order){ const top=F[li].slice(0,10), out=Array(Math.min(10,top.length)).fill(null), rest=[];   // первая десятка источника — под колонки раскладки, остальное — дальше вправо
+      top.forEach(x=>{ const c=anchor[x.fid]; if(c!==undefined&&c<out.length&&!out[c]) out[c]=x; else rest.push(x); });
+      for(let i=0;i<out.length&&rest.length;i++) if(!out[i]) out[i]=rest.shift(); return out.concat(F[li].slice(10)); }
+    const n=Math.max(10,F[li].length), out=Array(n).fill(null), rest=[];
     const over=[];
     F[li].slice().sort((a,b)=>(gi[a.fid]??1e9)-(gi[b.fid]??1e9)).forEach(x=>{ const c=gi[x.fid]; if(c!==undefined&&c<n&&!out[c]) out[c]=x; else (c===undefined?rest:over).push(x); });
     rest.push(...over);   // в свободные места — сначала фильмы только этого списка, затем общие, которым не хватило своей колонки
     for(let i=0;i<n&&rest.length;i++) if(!out[i]) out[i]=rest.shift(); return out; };
   return `<section class="event" style="--ec:var(--e-oscar)">${head}
-    ${order.map((li,oi)=>{ const L=Y.lists[li]; return `${L.kind==="outlet"&&Y.lists[order[oi-1]]?.kind!=="outlet"?`<p class="label crit-group">Мировые издания</p>`:""}<div class="cat"><div class="crit">
+    ${order.map((li,oi)=>{ const L=Y.lists[li], grp=M=>M?(M.group||(M.kind==="outlet"?"Мировые издания":"")):"", g=grp(L), sl=slots(li);
+      return `${g&&g!==grp(Y.lists[order[oi-1]])?`<p class="label crit-group">${esc(g)}</p>`:""}<div class="cat"><div class="crit">
       <div class="crit-who">${L.photo?`<img src="${esc(L.photo)}" alt="${esc(L.critic)}" loading="lazy">`:""}<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b><span>${esc(L.who)}</span>
         ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}
-        <a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(L.srcName)}, ${esc(L.date)} ↗</a></div>
-      <div class="cat-row"><div class="cat-in many">
-        ${slots(li).map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
+        <a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(L.srcName)}, ${esc(L.date)} ↗</a>${sl.length>10?`<span class="crit-more">${sl.length} фильмов — листайте вправо →</span>`:""}</div>
+      <div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
+        ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
           return `<button class="nom" data-open="${fid}">${poster(f)}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
       </div></div></div></div>`; }).join("")}
   </section>`;
