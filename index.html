@@ -363,13 +363,8 @@ body.lists .wrap{max-width:1480px}
 .crit-who span{font-size:11px;color:var(--muted);line-height:1.3}
 .crit-who b.outlet{font-size:17px;margin-top:0;text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
 .crit-group{margin:26px 0 -4px}
-.crit-in{margin-top:16px}
-.crit-in[open]{padding-bottom:4px}
-.crit-in>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
-.crit-in>summary::-webkit-details-marker{display:none}
-.crit-in>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-1px) rotate(-45deg);transition:transform .2s;flex:none}
-.crit-in[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
-.crit-in>summary:hover{color:var(--accent)}
+.crit-in{margin-top:18px}
+.crit-in>.label{margin:0}
 .card-l{min-width:0}
 .ci-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .ci-chip{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 15px;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;font:400 13px/1.15 var(--f-body);transition:border-color .15s,box-shadow .15s}
@@ -1570,8 +1565,8 @@ function critInHTML(fid, open){
     const chip=L=>L.person
       ? `<button class="ci-chip ci-named" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"><span class="ci-l">${lg(L,26)}</span><span class="ci-n">${esc(L.person)}</span></button>`
       : `<button class="ci-chip${L.logoBg?" ci-fill":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"${L.logoBg?` style="--cb:${L.logoBg}"`:""}>${lg(L,24)}</button>`;
-    return `<details class="crit-in"${open?" open":""}><summary class="label">В списках лучших фильмов ${Y.year} года</summary>
-      <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></details>`; }).join("");
+    return `<div class="crit-in"><p class="label">В списках лучших фильмов ${Y.year} года</p>
+      <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></div>`; }).join("");
 }
 crIndex();   // фильмы только из списков критиков должны быть в FILMS до загрузки постеров
 function renderLists(){
@@ -1685,12 +1680,13 @@ function openFilm(fid){
 }
 /* если путь длинный и под постером пусто — блок списков переезжает под постер */
 function placeCritIn(){
-  const body=document.getElementById("dlg-body"), ci=body.querySelector(".crit-in"), L=body.querySelector(".card-l"); if(!ci||!L) return;
+  const body=document.getElementById("dlg-body"), cis=[...body.querySelectorAll(".crit-in")], L=body.querySelector(".card-l"); if(!cis.length||!L) return;
   if(innerWidth<=560) return;
-  const R=L.nextElementSibling, home=ci.parentNode, was=ci.open;
-  L.appendChild(ci); ci.classList.add("under"); ci.open=true;              // пробуем под постером, раскрытым
-  const need=L.querySelector(".poster").getBoundingClientRect().height + ci.getBoundingClientRect().height + 18;
-  if(need > R.getBoundingClientRect().height - 8){ ci.classList.remove("under"); ci.open=was; home.appendChild(ci); }
+  const R=L.nextElementSibling, home=cis[0].parentNode, next=cis[cis.length-1].nextSibling;
+  cis.forEach(ci=>{ L.appendChild(ci); ci.classList.add("under"); });
+  const top=R.getBoundingClientRect().top, pH=L.querySelector(".poster").getBoundingClientRect().height,
+        rH=Math.max(0,...[...R.children].map(c=>c.getBoundingClientRect().bottom))-top;   // высота содержимого справа
+  if(rH < pH-40) cis.forEach(ci=>{ ci.classList.remove("under"); home.insertBefore(ci,next); });   // справа заметно короче постера — блок остаётся в конце
 }
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
