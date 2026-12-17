@@ -376,6 +376,11 @@ body.lists .wrap{max-width:1480px}
 .crit-in.under .ci-chips{gap:5px}
 .ci-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;color:var(--fg);font:400 12px/1 var(--f-body);min-height:26px}
 .ci-chip img{display:block;width:auto}
+.ci-chip{min-height:28px;box-sizing:border-box}
+.crit-in.under .ci-chip{font-size:11px;gap:5px;padding:4px 8px;max-width:100%}.crit-in.under .ci-chip span{white-space:nowrap}
+.crit-in.under .ci-chip.ci-box{padding:2px 7px}
+.ci-chip.ci-box{padding:2px 7px}
+.ci-chip.ci-box img{height:22px!important;border-radius:2px}
 .ci-chip b{font:700 12px Georgia,"Times New Roman",serif}
 .ci-chip:hover{border-color:var(--accent);color:var(--accent)}
 @keyframes crflash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
@@ -1554,7 +1559,7 @@ function crIndex(){
 function critInHTML(fid, open){
   const hits=crIndex()[fid]; if(!hits) return "";
   return [...new Set(hits.map(h=>h.Y))].map(Y=>{
-    const chip=L=>`<button class="ci-chip" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список")}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</button>`;
+    const chip=L=>`<button class="ci-chip${/guardian|bbc/.test(L.logo||"")?" ci-box":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список")}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</button>`;
     return `<details class="crit-in"${open?" open":""}><summary class="label">В списках лучших фильмов ${Y.year} года</summary>
       <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></details>`; }).join("");
 }
