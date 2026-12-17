@@ -370,19 +370,25 @@ body.lists .wrap{max-width:1480px}
 .crit-in>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-1px) rotate(-45deg);transition:transform .2s;flex:none}
 .crit-in[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
 .crit-in>summary:hover{color:var(--accent)}
-.ci-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .card-l{min-width:0}
-.crit-in.under{margin-top:18px}
-.crit-in.under .ci-chips{gap:5px}
-.ci-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;color:var(--fg);font:400 12px/1 var(--f-body);min-height:26px}
+.ci-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ci-chip{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 15px;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;font:400 13px/1.15 var(--f-body);transition:border-color .15s,box-shadow .15s}
 .ci-chip img{display:block;width:auto}
-.ci-chip{min-height:28px;box-sizing:border-box}
-.crit-in.under .ci-chip{font-size:11px;gap:5px;padding:4px 8px;max-width:100%}.crit-in.under .ci-chip span{white-space:nowrap}
-.crit-in.under .ci-chip.ci-box{padding:2px 7px}
-.ci-chip.ci-box{padding:2px 7px}
-.ci-chip.ci-box img{height:22px!important;border-radius:2px}
-.ci-chip b{font:700 12px Georgia,"Times New Roman",serif}
-.ci-chip:hover{border-color:var(--accent);color:var(--accent)}
+.ci-chip b{font:700 12.5px Georgia,"Times New Roman",serif}
+.ci-chip.ci-fill{background:var(--cb);border-color:var(--cb)}
+.ci-chip:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ci-chip.ci-named{flex:1 1 100%;justify-content:flex-start;padding:0;min-height:40px;height:auto}
+.ci-named .ci-l{flex:none;width:104px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);padding:6px 10px}
+.ci-named .ci-n{padding:6px 16px;text-align:left}
+.crit-in.under .ci-chips{gap:6px}
+.crit-in.under .ci-chip{height:32px;padding:0 11px}
+.crit-in.under .ci-chip:not(.ci-named) img{height:auto!important;max-height:18px;max-width:62px}
+.crit-in.under .ci-chip.ci-named{height:auto;min-height:36px;padding:0}
+.crit-in.under .ci-named .ci-l{width:78px;padding:5px 8px}
+.crit-in.under .ci-named .ci-l img{max-width:62px;height:auto!important;max-height:22px}
+.crit-in.under .ci-named .ci-n{padding:5px 11px;font-size:12px}
+.crit-who img.crit-logo.plate{padding:5px 8px;border-radius:4px;box-sizing:content-box}
+.crit-in.under{margin-top:18px}
 @keyframes crflash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
 .nom.flash .poster{animation:crflash 2.4s ease-out}
 .crit-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;user-select:none}
@@ -1559,7 +1565,11 @@ function crIndex(){
 function critInHTML(fid, open){
   const hits=crIndex()[fid]; if(!hits) return "";
   return [...new Set(hits.map(h=>h.Y))].map(Y=>{
-    const chip=L=>`<button class="ci-chip${/guardian|bbc|cahiers/.test(L.logo||"")?" ci-box":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список")}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</button>`;
+    const lg=(L,max)=>{ const asp=L.logoW/L.logoH, h=Math.min(max, Math.sqrt(1550/asp)), w=Math.min(96,h*asp); return L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${(w/asp).toFixed(1)}px">`:`<b>${esc(L.critic)}</b>`; };
+    const tip=L=>esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — открыть список");
+    const chip=L=>L.person
+      ? `<button class="ci-chip ci-named" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"><span class="ci-l">${lg(L,26)}</span><span class="ci-n">${esc(L.person)}</span></button>`
+      : `<button class="ci-chip${L.logoBg?" ci-fill":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"${L.logoBg?` style="--cb:${L.logoBg}"`:""}>${lg(L,24)}</button>`;
     return `<details class="crit-in"${open?" open":""}><summary class="label">В списках лучших фильмов ${Y.year} года</summary>
       <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></details>`; }).join("");
 }
@@ -1596,7 +1606,7 @@ function renderLists(){
   /* ряд одного списка */
   const rowHTML=li=>{ const L=Y.lists[li], sl=slots(li);
     return `<div class="cat" data-li="${li}"><div class="crit">
-      <div class="crit-who${L.person?" named":""}">${L.logo?`<img class="crit-logo" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}" alt="${esc(L.outlet||L.critic)}" title="${esc(L.outlet||L.critic)}">`:L.person?"":`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.person||L.critic)}" loading="lazy">`:""}${L.person?`<b class="person">${esc(L.person)}</b>`:""}
+      <div class="crit-who${L.person?" named":""}">${L.logo?`<img class="crit-logo${L.logoBg?" plate":""}" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}"${L.logoBg?` style="background:${L.logoBg}"`:""} alt="${esc(L.outlet||L.critic)}" title="${esc(L.outlet||L.critic)}">`:L.person?"":`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.person||L.critic)}" loading="lazy">`:""}${L.person?`<b class="person">${esc(L.person)}</b>`:""}
         <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Источник: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
         ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${plural(F[li].length,"фильм","фильма","фильмов")}</span></div>
       <div class="crit-rowbox"><div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
