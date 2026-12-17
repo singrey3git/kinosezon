@@ -358,15 +358,18 @@ body.lists .wrap{max-width:1480px}
 .crit .cat-in.long{grid-template-columns:repeat(var(--n),calc((100% - 90px) / 10))}
 .crit-more{font:500 10px var(--f-mono);color:var(--muted);margin-top:4px}
 .crit-who{display:flex;flex-direction:column;gap:4px}
-.crit-who img{width:84px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--nobe)}
+.crit-who img.crit-ph{width:84px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--nobe)}
 .crit-who b{font:600 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:4px}
 .crit-who span{font-size:11px;color:var(--muted);line-height:1.3}
 .crit-who b.outlet{font-size:17px;margin-top:0;text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
 .crit-group{margin:26px 0 -4px}
 .crit-who a{font:500 10px var(--f-mono);color:var(--accent);text-decoration:none;margin-top:4px}
 .crit-who a:hover{text-decoration:underline}
+.crit-who img.crit-logo{display:block;margin:2px 0 2px;max-width:104px;height:auto}
+.crit-who a.crit-src{font:inherit;font-size:11px;line-height:1.3;color:var(--muted);margin:0;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent);text-underline-offset:2px}
+.crit-who a.crit-src:hover{color:var(--accent);text-decoration-color:currentColor}
 .crit .both{font:600 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:640px){.crit{grid-template-columns:1fr}.crit-who{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.crit-who img{width:64px}.crit-who b{margin:0}}
+@media (max-width:640px){.crit{grid-template-columns:1fr}.crit-who{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.crit-who img.crit-ph{width:64px}.crit-who b{margin:0}}
 footer .ft-x{font-size:12px;color:var(--muted);opacity:.75;margin-top:10px}footer .ft-x a{color:inherit}
 .fb-btn{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:999px;font:500 13px var(--f-body);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .2s,color .2s,border-color .2s,transform .2s}
 .fb-btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1519,9 +1522,9 @@ function renderLists(){
   return `<section class="event" style="--ec:var(--e-oscar)">${head}
     ${order.map((li,oi)=>{ const L=Y.lists[li], grp=M=>M?(M.group||(M.kind==="outlet"?"Мировые издания":"")):"", g=grp(L), sl=slots(li);
       return `${g&&g!==grp(Y.lists[order[oi-1]])?`<p class="label crit-group">${esc(g)}</p>`:""}<div class="cat"><div class="crit">
-      <div class="crit-who">${L.photo?`<img src="${esc(L.photo)}" alt="${esc(L.critic)}" loading="lazy">`:""}<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b><span>${esc(L.who)}</span>
-        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}
-        <a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(L.srcName)}, ${esc(L.date)} ↗</a>${sl.length>10?`<span class="crit-more">${sl.length} фильмов — листайте вправо →</span>`:""}</div>
+      <div class="crit-who">${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.critic)}" loading="lazy">`:""}${L.logo?`<img class="crit-logo" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}" alt="${esc(L.critic)}" title="${esc(L.critic)}">`:`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}
+        <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Источник: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
+        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}${sl.length>10?`<span class="crit-more">${sl.length} фильмов — листайте вправо →</span>`:""}</div>
       <div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
         ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
           return `<button class="nom" data-open="${fid}">${poster(f)}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
