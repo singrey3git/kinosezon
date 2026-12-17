@@ -2,8 +2,8 @@
    Фильм: [русское, оригинальное, международное или "", режиссёр] — сверяется с данными сезона по названию.
    Раздел-черновик: kinosezon.org/#spiski */
 var CRITICS=[
- { year:2025, season:"2025-26", lists:[
-   { critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
+ { year:2025, season:"2025-26", order:[0,1,2,5,3,4,6], lists:[
+   { cols:[1,5,0,7,2,3,6,4,8,9], critic:"Антон Долин", photo:"img/critics/dolin.webp", who:"кинокритик «Медузы», телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
      src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
      films:[
       ["Простая случайность","Yek tasadef sadeh","It Was Just an Accident","Джафар Панахи"],
@@ -16,7 +16,7 @@ var CRITICS=[
       ["Микки 17","Mickey 17","","Пон Чжун Хо"],
       ["Тихий друг","Stille Freundin","Silent Friend","Ильдико Эньеди"],
       ["Отец мать сестра брат","Father Mother Sister Brother","","Джим Джармуш"]]},
-   { critic:"Зинаида Пронченко", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
+   { cols:[0,1,2,9,8,6,3,4,7,5], critic:"Зинаида Пронченко", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"январь 2026", ranked:false,
      src:"https://daily.afisha.ru/cinema/30885-luchshie-filmy-2025-goda-vybor-kinokritikov/", srcName:"Афиша Daily, опрос критиков",
      films:[
       ["Битва за битвой","One Battle After Another","","Пол Томас Андерсон"],
@@ -29,19 +29,19 @@ var CRITICS=[
       ["Голубая луна","Blue Moon","","Ричард Линклейтер"],
       ["Секретный агент","O Agente Secreto","The Secret Agent","Клебер Мендонса Филью"],
       ["Микки 17","Mickey 17","","Пон Чжун Хо"]]},
-   { kind:"outlet", critic:"The New York Times", who:"Манола Даргис, кинокритик", date:"19 декабря 2025", ranked:true,
+   { cols:[1,0,3,2,7,6,9,8,4,5], kind:"outlet", critic:"The New York Times", who:"Манола Даргис, кинокритик", date:"19 декабря 2025", ranked:true,
      src:"https://www.omanobserver.om/ampArticle/1181377", srcName:"перепечатка списка (оригинал — nytimes.com, по подписке)",
      films:[["","Sinners","","Ryan Coogler"],["","One Battle After Another","","Paul Thomas Anderson"],["","Marty Supreme","","Josh Safdie"],["","It Was Just an Accident","Yek tasadef sadeh","Jafar Panahi"],["","BLKNWS: Terms & Conditions","","Kahlil Joseph"],["","My Undesirable Friends: Part I — Last Air in Moscow","","Julia Loktev"],["","Sorry, Baby","","Eva Victor"],["","The Secret Agent","O Agente Secreto","Kleber Mendonça Filho"],["","Caught by the Tides","","Jia Zhangke"],["","The Mastermind","","Kelly Reichardt"]]},
-   { kind:"outlet", critic:"The New York Times", who:"Алисса Уилкинсон, кинокритик", date:"2 декабря 2025", ranked:true,
+   { cols:[0,7,1,3,4,5,6,8,9,2], kind:"outlet", critic:"The New York Times", who:"Алисса Уилкинсон, кинокритик", date:"2 декабря 2025", ranked:true,
      src:"https://www.yearendlists.com/2025/alissa-wilkinson-best-movies-of-2025", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
      films:[["","One Battle After Another","","Paul Thomas Anderson"],["","It Was Just an Accident","Yek tasadef sadeh","Jafar Panahi"],["","My Undesirable Friends: Part I — Last Air in Moscow","","Julia Loktev"],["","Marty Supreme","","Josh Safdie"],["","The Testament of Ann Lee","","Mona Fastvold"],["","Predators","","David Osit"],["","Put Your Soul on Your Hand and Walk","","Sepideh Farsi"],["","Sinners","","Ryan Coogler"],["","Eephus","","Carson Lund"],["","The Voice of Hind Rajab","","Kaouther Ben Hania"]]},
-   { kind:"outlet", critic:"Time", who:"Стефани Закарек, кинокритик", date:"3 декабря 2025", ranked:true,
+   { cols:[1,6,8,2,4,9,7,5,3,0], kind:"outlet", critic:"Time", who:"Стефани Закарек, кинокритик", date:"3 декабря 2025", ranked:true,
      src:"https://time.com/7333791/best-movies-2025/", srcName:"time.com",
      films:[["","Nouvelle Vague","","Richard Linklater"],["","An Officer and a Spy","J'accuse","Roman Polanski"],["","Blue Moon","","Richard Linklater"],["","Sentimental Value","Affeksjonsverdi","Joachim Trier"],["","Peter Hujar's Day","","Ira Sachs"],["","Roofman","","Derek Cianfrance"],["","Sinners","","Ryan Coogler"],["","The Mastermind","","Kelly Reichardt"],["","Kill the Jockey","El Jockey","Luis Ortega"],["","One of Them Days","","Lawrence Lamont"]]},
-   { kind:"outlet", critic:"IndieWire", who:"опрос 148 критиков", date:"15 декабря 2025", ranked:true,
+   { cols:[0,2,1,5,4,9,6,7,3,8], kind:"outlet", critic:"IndieWire", who:"опрос 148 критиков", date:"15 декабря 2025", ranked:true,
      src:"https://www.worldofreel.com/blog/2025/12/15/indiewire-critics-poll-topped-by-i-mean-do-i-even-need-to-say-it", srcName:"итоги опроса (World of Reel)",
      films:[["","One Battle After Another","","Paul Thomas Anderson"],["","It Was Just an Accident","Yek tasadef sadeh","Jafar Panahi"],["","Sinners","","Ryan Coogler"],["","Sentimental Value","Affeksjonsverdi","Joachim Trier"],["","The Secret Agent","O Agente Secreto","Kleber Mendonça Filho"],["","Marty Supreme","","Josh Safdie"],["","Train Dreams","","Clint Bentley"],["","Sirât","Sirat","Oliver Laxe"],["","Hamnet","","Chloé Zhao"],["","Sorry, Baby","","Eva Victor"]]},
-   { kind:"outlet", critic:"Cahiers du cinéma", who:"редакция журнала", date:"29 ноября 2025", ranked:true,
+   { cols:[1,0,4,2,3,6,8,5,9,7], kind:"outlet", critic:"Cahiers du cinéma", who:"редакция журнала", date:"29 ноября 2025", ranked:true,
      src:"https://www.yearendlists.com/2025/cahiers-du-cinema-top-10-films-of-2025", srcName:"Year-End Lists",
      films:[["","Afternoons of Solitude","Tardes de soledad","Albert Serra"],["","One Battle After Another","","Paul Thomas Anderson"],["","Yes","Ken","Nadav Lapid"],["","The Secret Agent","O Agente Secreto","Kleber Mendonça Filho"],["","I Only Rest in the Storm","O Riso e a Faca","Pedro Pinho"],["","L'Aventura","","Sophie Letourneur"],["","7 Walks with Mark Brown","","Pierre Creton, Vincent Barré"],["","Nouvelle Vague","","Richard Linklater"],["","Drifting Laurent","Laurent dans le vent","Anton Balekdjian, Léo Couture, Mattéo Eustachon"],["","Miroirs No. 3","","Christian Petzold"]]}]},
  { year:2024, season:"2024-25", lists:[

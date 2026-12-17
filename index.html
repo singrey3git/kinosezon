@@ -1495,13 +1495,14 @@ function renderLists(){
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
   F.forEach(l=>new Set(l.map(x=>x.fid)).forEach(k=>cnt[k]=(cnt[k]||0)+1));
   const jac=(a,b)=>{ const A=new Set(F[a].map(x=>x.fid)), B=new Set(F[b].map(x=>x.fid)); let n=0; A.forEach(k=>B.has(k)&&n++); return n/(A.size+B.size-n||1); };
-  const order=[]; for(const kind of ["critic","outlet"]){
+  /* ручная раскладка (Y.order, L.cols) — если задана, иначе автоматическая */
+  const order=Y.order?Y.order.slice():[]; if(!Y.order) for(const kind of ["critic","outlet"]){
     let rest=Y.lists.map((L,i)=>i).filter(i=>(Y.lists[i].kind||"critic")===kind); if(!rest.length) continue;
     let cur=rest.slice().sort((a,b)=>rest.reduce((s,j)=>s+jac(b,j),0)-rest.reduce((s,j)=>s+jac(a,j),0))[0];
     while(rest.length){ order.push(cur); rest=rest.filter(i=>i!==cur); if(!rest.length) break; const last=cur; cur=rest.slice().sort((a,b)=>jac(last,b)-jac(last,a))[0]; } }
   const first={}; order.forEach((li,oi)=>F[li].forEach((x,pi)=>{ first[x.fid]??=oi*100+pi; }));
   const G=Object.keys(cnt).filter(k=>cnt[k]>1).sort((a,b)=>cnt[b]-cnt[a]||first[a]-first[b]), gi=Object.fromEntries(G.map((k,i)=>[k,i]));
-  const slots=li=>{ const n=Math.max(10,F[li].length), out=Array(n).fill(null), rest=[];
+  const slots=li=>{ if(Y.lists[li].cols) return Y.lists[li].cols.map(i=>i==null||i<0?null:F[li][i]); const n=Math.max(10,F[li].length), out=Array(n).fill(null), rest=[];
     const over=[];
     F[li].slice().sort((a,b)=>(gi[a.fid]??1e9)-(gi[b.fid]??1e9)).forEach(x=>{ const c=gi[x.fid]; if(c!==undefined&&c<n&&!out[c]) out[c]=x; else (c===undefined?rest:over).push(x); });
     rest.push(...over);   // в свободные места — сначала фильмы только этого списка, затем общие, которым не хватило своей колонки
