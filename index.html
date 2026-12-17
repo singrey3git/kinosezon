@@ -363,6 +363,24 @@ body.lists .wrap{max-width:1480px}
 .crit-who span{font-size:11px;color:var(--muted);line-height:1.3}
 .crit-who b.outlet{font-size:17px;margin-top:0;text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
 .crit-group{margin:26px 0 -4px}
+.crit-in{margin-top:16px}
+.crit-in[open]{padding-bottom:4px}
+.crit-in>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.crit-in>summary::-webkit-details-marker{display:none}
+.crit-in>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-1px) rotate(-45deg);transition:transform .2s;flex:none}
+.crit-in[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
+.crit-in>summary small{font:600 11px var(--f-mono);color:var(--fg);letter-spacing:.04em}
+.crit-in>summary:hover{color:var(--accent)}
+.ci-grp{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:start;margin-top:12px}
+.ci-g{font:500 10.5px/1.5 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:5px}
+.ci-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ci-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);font-size:12px;line-height:1;min-height:26px}
+.ci-chip img{display:block;width:auto}
+.ci-chip b{font:700 12px Georgia,"Times New Roman",serif}
+.ci-chip:hover{border-color:var(--accent);color:var(--accent)}
+.ci-all{margin-top:12px;background:none;border:0;padding:0;font:500 11.5px var(--f-mono);color:var(--accent);cursor:pointer}
+.ci-all:hover{text-decoration:underline}
+@media (max-width:640px){.ci-grp{grid-template-columns:1fr;gap:6px}}
 .crit-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;user-select:none}
 .crit-grp>summary.label{margin-bottom:6px}
 .crit-grp>summary::-webkit-details-marker{display:none}
@@ -1517,13 +1535,34 @@ function dirOk(a,b){ const A=dirToks(a), B=dirToks(b); if(!A.length||!B.length) 
   const lat=x=>x.some(w=>/[a-z]/.test(w)), cyr=x=>x.some(w=>/[а-яё]/.test(w));
   if(lat(A)!==lat(B)||cyr(A)!==cyr(B)) return true;              // разные алфавиты — сравнить нельзя
   return A.some(w=>B.includes(w)); }
-function crFilm(r){
+function crFilm(r, SS=S){
   const keys=[r[1],r[2],r[0]].filter(Boolean).map(nrm), hit=f=>[f[1],f[2],f[0]].some(x=>x&&keys.includes(nrm(x)));
-  for(const [id,f] of Object.entries(S.films)) if(hit(f)) return id;
-  for(const x of SEASONS.filter(x=>x!==S).sort((a,b)=>Math.abs(a.y0-S.y0)-Math.abs(b.y0-S.y0)))
+  for(const [id,f] of Object.entries(SS.films)) if(hit(f)) return id;
+  for(const x of SEASONS.filter(x=>x!==SS).sort((a,b)=>Math.abs(a.y0-SS.y0)-Math.abs(b.y0-SS.y0)))
     for(const [id,f] of Object.entries(x.films)) if(hit(f) && dirOk(r[3],f[3])) return id;
   const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[r[0]||r[1],r[1],r[2]||"",r[3]]; return id;
 }
+/* в каких списках года стоит фильм: fid → [{Y, L}] (считается один раз) */
+let CR_IDX=null;
+function crIndex(){
+  if(CR_IDX) return CR_IDX; CR_IDX={};
+  (typeof CRITICS!=="undefined"?CRITICS:[]).forEach(Y=>{ const SS=SEASONS.find(x=>x.id===Y.season)||S;
+    (Y.order||Y.lists.map((_,i)=>i)).forEach(li=>{ const L=Y.lists[li];
+      new Set(L.films.map(r=>crFilm(r,SS))).forEach(fid=>(CR_IDX[fid] ||= []).push({Y,L})); }); });
+  return CR_IDX;
+}
+/* блок карточки фильма: «В списках лучших фильмов года» — свёрнут, раскрывается по клику */
+function critInHTML(fid, open){
+  const hits=crIndex()[fid]; if(!hits) return "";
+  const years=[...new Set(hits.map(h=>h.Y))];
+  return years.map(Y=>{ const hs=hits.filter(h=>h.Y===Y), groups=[];
+    hs.forEach(({L})=>{ const g=L.group||"Списки"; let b=groups.find(x=>x.g===g); if(!b) groups.push(b={g,ls:[]}); b.ls.push(L); });
+    const chip=L=>`<a class="ci-chip" href="${esc(L.src)}" target="_blank" rel="noopener" title="${esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — "+L.who)}">${L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${Math.min(16,Math.round(L.logoH*0.6))}px">`:`<b>${esc(L.critic)}</b>`}${L.person?`<span>${esc(L.person)}</span>`:""}</a>`;
+    return `<details class="crit-in"${open?" open":""}><summary class="label">В списках лучших фильмов ${Y.year} года <small>${hs.length} из ${Y.lists.length}</small></summary>
+      ${groups.map(b=>`<div class="ci-grp"><span class="ci-g">${esc(b.g)}</span><div class="ci-chips">${b.ls.map(chip).join("")}</div></div>`).join("")}
+      <button class="ci-all" data-cry="${Y.season}">Все списки ${Y.year} года →</button></details>`; }).join("");
+}
+crIndex();   // фильмы только из списков критиков должны быть в FILMS до загрузки постеров
 function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
   const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
@@ -1624,7 +1663,8 @@ function openFilm(fid){
       <div class="links">${f.kp?`<a href="https://www.kinopoisk.ru/film/${f.kp}/" target="_blank" rel="noopener">Кинопоиск ↗</a>`:`<a href="https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(f.orig)}" target="_blank" rel="noopener">Кинопоиск ↗</a>`}
         <a href="https://letterboxd.com/search/films/${encodeURIComponent(f.en||f.orig)}/" target="_blank" rel="noopener">Letterboxd ↗</a>
         <a id="imdb-link" data-f="${f.id}" href="${imdbHref(f)}" target="_blank" rel="noopener">IMDb ↗</a></div>
-      ${path.length||!otherSeasonsHTML(fid)?`<p class="label" style="margin-top:16px">Путь по сезону ${esc(S.title)}</p>${tripHTML(path,EV)}`:""}${otherSeasonsHTML(fid,!path.length)}
+      ${critInHTML(fid, !path.length && !otherSeasonsHTML(fid))}
+      ${path.length||(!otherSeasonsHTML(fid)&&!crIndex()[fid])?`<p class="label" style="margin-top:16px">Путь по сезону ${esc(S.title)}</p>${tripHTML(path,EV)}`:""}${otherSeasonsHTML(fid,!path.length)}
     </div></div>`;
   document.getElementById("dlg-close").onclick=()=>dlg.close();
   if(!IMDB[fid]) resolveImdb(fid).then(id=>{ const a=document.getElementById("imdb-link"); if(id && a && a.dataset.f===fid) a.href=imdbHref(film(fid)); });
@@ -1646,7 +1686,7 @@ document.addEventListener("click",e=>{
   const v=e.target.closest("[data-ev]");
   if(v && v.dataset.ev && EV[v.dataset.ev]){ mode="events"; view=v.dataset.ev; render(); if(dlg.open) dlg.close();
     if(!v.classList.contains("wnode")) document.querySelector(".wheel-box").scrollIntoView({block:"start"}); return; }
-  const cy=e.target.closest("[data-cry]"); if(cy){ openLists(cy.dataset.cry); return; }
+  const cy=e.target.closest("[data-cry]"); if(cy){ if(dlg.open) dlg.close(); openLists(cy.dataset.cry); return; }
   const lk=e.target.closest("[data-lists]"); if(lk){ e.preventDefault(); openLists((typeof CRITICS!=="undefined"&&CRITICS[0])?CRITICS[0].season:null); return; }
   const m=e.target.closest("[data-mode]"); if(m){ mode=m.dataset.mode; if(mode==="events" && m.getAttribute("aria-pressed")==="true") view="overview"; render(); return; }
   const ff=e.target.closest("[data-ff]"); if(ff){fstate.filter=ff.dataset.ff; render(); return;}
