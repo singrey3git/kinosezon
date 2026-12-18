@@ -15,3 +15,14 @@ html.tv dialog{max-height:calc(100vh - 56px)}
 html.tv .tv-hint{position:fixed;right:24px;bottom:18px;z-index:50;font:500 12px var(--f-mono);color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:6px 10px;border-radius:6px;pointer-events:none}
 html.tv #dlg .links{display:none}                    /* Кинопоиск, Letterboxd, IMDb — в приложении некуда перейти */
 html.tv a.crit-src{pointer-events:none;text-decoration:none!important;color:var(--muted)!important}
+html.tv .tv-watch{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+html.tv .tv-watch .label{margin:0 0 8px}
+html.tv .tv-watch .label small{font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+html.tv .tvw-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+html.tv .tvw-row b{min-width:118px;font-size:14px}
+html.tv .tvw-row button{font:500 13px var(--f-body);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+html.tv .tvw-row button.done{border-color:#2e8b57;color:#2e8b57}
+html.tv .tvw-row button.fail{border-color:#c0392b;color:#c0392b}
+html.tv .tvw-row.off b{color:var(--muted)}
+html.tv .tvw-no{font-size:12px;color:var(--muted)}
+html.tv .tvw-st{margin:8px 0 0;font-size:13px;color:var(--muted)}

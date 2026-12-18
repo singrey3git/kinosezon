@@ -1,6 +1,12 @@
 package org.kinosezon.tv;
 
 import android.app.Activity;
+import android.app.SearchManager;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.webkit.JavascriptInterface;
+import org.json.JSONObject;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -29,7 +35,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(15, 18, 22));
+        web.setBackgroundColor(Color.rgb(236, 238, 241));
         web.setFocusable(true);
         web.setFocusableInTouchMode(true);
 
@@ -42,6 +48,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUserAgentString(s.getUserAgentString() + " KinosezonTV/1");
 
+        web.addJavascriptInterface(new Bridge(), "KinosezonTV");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
@@ -100,6 +107,50 @@ public class MainActivity extends Activity {
             lastBackAt = now;
             Toast.makeText(this, "Нажмите «Назад» ещё раз, чтобы выйти", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    /* Мост для сайта: открыть другое приложение на проекторе (Netflix, Prime Video и т. п.).
+       Какие адреса пробовать, решает сайт — их можно менять без переустановки приложения. */
+    class Bridge {
+        @JavascriptInterface
+        public boolean installed(String pkg) {
+            try { getPackageManager().getPackageInfo(pkg, 0); return true; }
+            catch (PackageManager.NameNotFoundException e) { return false; }
+        }
+
+        /** {"pkg":..., "action":..., "data":..., "query":...} → "ok" | "no-activity" | "error: …" */
+        @JavascriptInterface
+        public String open(String json) {
+            try {
+                JSONObject o = new JSONObject(json);
+                Intent i = new Intent(o.optString("action", Intent.ACTION_VIEW));
+                String data = o.optString("data", "");
+                if (!data.isEmpty()) i.setData(Uri.parse(data));
+                String pkg = o.optString("pkg", "");
+                if (!pkg.isEmpty()) i.setPackage(pkg);
+                String q = o.optString("query", "");
+                if (!q.isEmpty()) { i.putExtra(SearchManager.QUERY, q); i.putExtra("query", q); }
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (i.resolveActivity(getPackageManager()) == null) return "no-activity";
+                startActivity(i);
+                return "ok";
+            } catch (ActivityNotFoundException e) {
+                return "no-activity";
+            } catch (Exception e) {
+                return "error: " + e.getMessage();
+            }
+        }
+
+        /** Просто запустить приложение (его главный экран). */
+        @JavascriptInterface
+        public String launch(String pkg) {
+            PackageManager pm = getPackageManager();
+            Intent i = pm.getLeanbackLaunchIntentForPackage(pkg);
+            if (i == null) i = pm.getLaunchIntentForPackage(pkg);
+            if (i == null) return "not-installed";
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try { startActivity(i); return "ok"; } catch (Exception e) { return "error: " + e.getMessage(); }
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }

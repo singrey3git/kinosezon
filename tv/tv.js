@@ -147,3 +147,63 @@
 
   addEventListener("load", () => setTimeout(() => go(firstInView()), 300));
 })();
+
+/* ===== «Где смотреть» в карточке фильма (только в приложении для проектора) =====
+   Пробная версия: у каждого сервиса несколько способов открыть поиск по английскому названию.
+   Способы описаны здесь, на сайте, — их можно менять без переустановки приложения. */
+(function () {
+  "use strict";
+  const B = window.KinosezonTV;                    // мост из Android-приложения (в браузере его нет)
+  const enc = encodeURIComponent;
+  const SERVICES = t => [
+    { name: "Netflix", pkgs: ["com.netflix.ninja"], tries: [
+      { label: "поиск 1", data: "https://www.netflix.com/search?q=" + enc(t) },
+      { label: "поиск 2", data: "nflx://www.netflix.com/search?q=" + enc(t) } ] },
+    { name: "Prime Video", pkgs: ["com.amazon.amazonvideo.livingroom"], tries: [
+      { label: "поиск 1", data: "https://app.primevideo.com/search?phrase=" + enc(t) },
+      { label: "поиск 2", data: "https://www.primevideo.com/search/ref=atv_sr_sug?phrase=" + enc(t) },
+      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
+    { name: "HBO Max", pkgs: ["com.wbd.stream", "com.hbo.hbonow"], tries: [
+      { label: "поиск 1", data: "https://play.hbomax.com/search?q=" + enc(t) },
+      { label: "поиск 2", data: "https://play.max.com/search?q=" + enc(t) },
+      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
+    { name: "Disney+", pkgs: ["com.disney.disneyplus"], tries: [
+      { label: "поиск 1", data: "https://www.disneyplus.com/search?q=" + enc(t) },
+      { label: "поиск 2", data: "https://www.disneyplus.com/search/" + enc(t) },
+      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
+    { name: "Поиск Google TV", pkgs: [""], noLaunch: true, tries: [
+      { label: "способ 1", action: "android.search.action.GLOBAL_SEARCH", query: t },
+      { label: "способ 2", action: "android.intent.action.SEARCH", pkg: "com.google.android.katniss", query: t },
+      { label: "способ 3", action: "android.intent.action.WEB_SEARCH", query: t } ] }
+  ];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  window.tvFilm = function (f) {
+    const body = document.getElementById("dlg-body"); if (!body || !f) return;
+    const title = (f.en || f.orig || f.ru || "").trim(); if (!title) return;
+    const list = SERVICES(title).map(s => {
+      const pkg = B ? (s.pkgs.find(p => !p || B.installed(p)) ?? null) : s.pkgs[0];
+      return { ...s, pkg };
+    });
+    const box = document.createElement("div"); box.className = "tv-watch";
+    box.innerHTML = `<p class="label">Где смотреть · поиск «${esc(title)}» <small>пробная версия</small></p>` +
+      list.map((s, si) => `<div class="tvw-row${s.pkg === null ? " off" : ""}"><b>${esc(s.name)}</b>` +
+        (s.pkg === null ? `<span class="tvw-no">не установлено</span>` :
+          s.tries.map((t, ti) => `<button data-tvw="${si}|${ti}">${esc(t.label)}</button>`).join("") +
+          (s.noLaunch ? "" : `<button data-tvw="${si}|L">просто открыть</button>`)) + `</div>`).join("") +
+      `<p class="tvw-st" aria-live="polite">Нажмите кнопку — здесь будет видно, что сработало.</p>`;
+    const anchor = body.querySelector(".links");
+    (anchor ? anchor.parentNode.insertBefore(box, anchor.nextSibling) : body.appendChild(box));
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-tvw]"); if (!b) return;
+      const [si, ti] = b.dataset.tvw.split("|"), s = list[+si], st = box.querySelector(".tvw-st");
+      if (!B) { st.textContent = "Кнопки работают только в приложении на проекторе."; return; }
+      let res;
+      if (ti === "L") res = B.launch(s.pkg);
+      else { const t = s.tries[+ti]; res = B.open(JSON.stringify({ pkg: t.pkg !== undefined ? t.pkg : s.pkg, action: t.action || "android.intent.action.VIEW", data: t.data || "", query: t.query || "" })); }
+      const text = { ok: "передано в приложение", "no-activity": "приложение не принимает такой способ", "not-installed": "приложение не установлено" }[res] || res;
+      st.textContent = `${s.name}, ${ti === "L" ? "просто открыть" : s.tries[+ti].label}: ${text}.`;
+      b.classList.add(res === "ok" ? "done" : "fail");
+    });
+  };
+})();
