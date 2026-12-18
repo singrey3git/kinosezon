@@ -26,3 +26,7 @@ html.tv .tvw-row button.fail{border-color:#c0392b;color:#c0392b}
 html.tv .tvw-row.off b{color:var(--muted)}
 html.tv .tvw-no{font-size:12px;color:var(--muted)}
 html.tv .tvw-st{margin:8px 0 0;font-size:13px;color:var(--muted)}
+html.tv .tvw-warn{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#fdecea;color:#8a1c12;font-size:15px;font-weight:600}
+html.tv .tvw-ok{margin:0 0 8px;font-size:12px;color:#2e8b57}
+html.tv .tvw-st{font-size:15px!important;color:var(--fg)!important;font-weight:500}
+html.tv .tvw-st.err{color:#c0392b!important}

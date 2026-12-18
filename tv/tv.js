@@ -186,7 +186,10 @@
       return { ...s, pkg };
     });
     const box = document.createElement("div"); box.className = "tv-watch";
+    const ua = (navigator.userAgent.match(/KinosezonTV\/[\w.]+/) || ["браузер"])[0];
     box.innerHTML = `<p class="label">Где смотреть · поиск «${esc(title)}» <small>пробная версия</small></p>` +
+      (B ? `<p class="tvw-ok">Связь с приложениями есть (${esc(ua)})</p>`
+         : `<p class="tvw-warn">Связи с приложениями нет: на проекторе старая версия «Киносезона» (${esc(ua)}). Удалите приложение и поставьте заново из Downloader: kinosezon.org/tv.apk</p>`) +
       list.map((s, si) => `<div class="tvw-row${s.pkg === null ? " off" : ""}"><b>${esc(s.name)}</b>` +
         (s.pkg === null ? `<span class="tvw-no">не установлено</span>` :
           s.tries.map((t, ti) => `<button data-tvw="${si}|${ti}">${esc(t.label)}</button>`).join("") +
@@ -194,7 +197,7 @@
       `<p class="tvw-st" aria-live="polite">Нажмите кнопку — здесь будет видно, что сработало.</p>`;
     const anchor = body.querySelector(".links");
     (anchor ? anchor.parentNode.insertBefore(box, anchor.nextSibling) : body.appendChild(box));
-    box.addEventListener("click", e => {
+    box.addEventListener("click", e => { try {
       const b = e.target.closest("[data-tvw]"); if (!b) return;
       const [si, ti] = b.dataset.tvw.split("|"), s = list[+si], st = box.querySelector(".tvw-st");
       if (!B) { st.textContent = "Кнопки работают только в приложении на проекторе."; return; }
@@ -204,6 +207,6 @@
       const text = { ok: "передано в приложение", "no-activity": "приложение не принимает такой способ", "not-installed": "приложение не установлено" }[res] || res;
       st.textContent = `${s.name}, ${ti === "L" ? "просто открыть" : s.tries[+ti].label}: ${text}.`;
       b.classList.add(res === "ok" ? "done" : "fail");
-    });
+    } catch (err) { const st = box.querySelector(".tvw-st"); st.textContent = "Ошибка: " + err.message; st.classList.add("err"); } });
   };
 })();
