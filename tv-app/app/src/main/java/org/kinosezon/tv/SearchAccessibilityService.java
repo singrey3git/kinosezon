@@ -44,7 +44,12 @@ public class SearchAccessibilityService extends AccessibilityService {
             Bundle args = new Bundle();
             args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, request.query);
             input.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
-            if (input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) SearchRequest.clear(this);
+            if (input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
+                if ("com.streamflixreborn.streamflix".equals(request.packageName)) {
+                    input.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER);
+                }
+                SearchRequest.clear(this);
+            }
             return;
         }
         long now = System.currentTimeMillis();
