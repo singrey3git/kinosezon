@@ -155,27 +155,37 @@
   "use strict";
   const B = window.KinosezonTV;                    // мост из Android-приложения (в браузере его нет)
   const enc = encodeURIComponent;
-  const SERVICES = t => [
-    { name: "Netflix", pkgs: ["com.netflix.ninja"], tries: [
-      { label: "поиск 1", data: "https://www.netflix.com/search?q=" + enc(t) },
-      { label: "поиск 2", data: "nflx://www.netflix.com/search?q=" + enc(t) } ] },
-    { name: "Prime Video", pkgs: ["com.amazon.amazonvideo.livingroom"], tries: [
-      { label: "поиск 1", data: "https://app.primevideo.com/search?phrase=" + enc(t) },
-      { label: "поиск 2", data: "https://www.primevideo.com/search/ref=atv_sr_sug?phrase=" + enc(t) },
-      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
-    { name: "HBO Max", pkgs: ["com.wbd.stream", "com.hbo.hbonow"], tries: [
-      { label: "поиск 1", data: "https://play.hbomax.com/search?q=" + enc(t) },
-      { label: "поиск 2", data: "https://play.max.com/search?q=" + enc(t) },
-      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
-    { name: "Disney+", pkgs: ["com.disney.disneyplus"], tries: [
-      { label: "поиск 1", data: "https://www.disneyplus.com/search?q=" + enc(t) },
-      { label: "поиск 2", data: "https://www.disneyplus.com/search/" + enc(t) },
-      { label: "поиск 3", action: "android.intent.action.SEARCH", query: t } ] },
-    { name: "Поиск Google TV", pkgs: [""], noLaunch: true, tries: [
-      { label: "способ 1", action: "android.search.action.GLOBAL_SEARCH", query: t },
-      { label: "способ 2", action: "android.intent.action.SEARCH", pkg: "com.google.android.katniss", query: t },
-      { label: "способ 3", action: "android.intent.action.WEB_SEARCH", query: t } ] }
-  ];
+  
+const SERVICES = t => [
+  {
+    name: "HDrezka TV",
+    pkgs: ["ru.astroapps.hdrezka"],
+    tries: [
+      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
+      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t },
+      { label: "ссылка", data: "https://hdrezka.ag/search/?do=search&subaction=search&q=" + enc(t) }
+    ]
+  },
+  {
+    name: "Streamflix",
+    pkgs: ["com.streamflixreborn.streamflix"],
+    tries: [
+      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
+      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t },
+      { label: "схема", data: "streamflix://search?query=" + enc(t) }
+    ]
+  },
+  {
+    name: "LazyMedia Deluxe",
+    pkgs: ["com.lazycatsoftware.lmd"],
+    tries: [
+      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
+      { label: "GMS SEARCH", action: "com.google.android.gms.actions.SEARCH_ACTION", query: t },
+      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t }
+    ]
+  }
+];
+
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   window.tvFilm = function (f) {
