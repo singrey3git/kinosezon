@@ -148,74 +148,58 @@
   addEventListener("load", () => setTimeout(() => go(firstInView()), 300));
 })();
 
-/* ===== «Где смотреть» в карточке фильма (только в приложении для проектора) =====
-   Пробная версия: у каждого сервиса несколько способов открыть поиск по английскому названию.
-   Способы описаны здесь, на сайте, — их можно менять без переустановки приложения. */
+/* ===== «Где смотреть» в карточке фильма (только в приложении для проектора) ===== */
 (function () {
   "use strict";
   const B = window.KinosezonTV;                    // мост из Android-приложения (в браузере его нет)
-  const enc = encodeURIComponent;
-  
-const SERVICES = t => [
-  {
-    name: "HDrezka TV",
-    pkgs: ["ru.astroapps.hdrezka"],
-    tries: [
-      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
-      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t },
-      { label: "ссылка", data: "https://hdrezka.ag/search/?do=search&subaction=search&q=" + enc(t) }
-    ]
-  },
-  {
-    name: "Streamflix",
-    pkgs: ["com.streamflixreborn.streamflix"],
-    tries: [
-      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
-      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t },
-      { label: "схема", data: "streamflix://search?query=" + enc(t) }
-    ]
-  },
-  {
-    name: "LazyMedia Deluxe",
-    pkgs: ["com.lazycatsoftware.lmd"],
-    tries: [
-      { label: "SEARCH", action: "android.intent.action.SEARCH", query: t },
-      { label: "GMS SEARCH", action: "com.google.android.gms.actions.SEARCH_ACTION", query: t },
-      { label: "GLOBAL", action: "android.search.action.GLOBAL_SEARCH", query: t }
-    ]
-  }
-];
+  const SERVICES = [
+    { name: "HDrezka TV", pkg: "ru.astroapps.hdrezka" },
+    { name: "Streamflix", pkg: "com.streamflixreborn.streamflix" },
+    { name: "LazyMedia Deluxe", pkg: "com.lazycatsoftware.lmd" }
+  ];
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   window.tvFilm = function (f) {
     const body = document.getElementById("dlg-body"); if (!body || !f) return;
     const title = (f.en || f.orig || f.ru || "").trim(); if (!title) return;
-    const list = SERVICES(title).map(s => {
-      const pkg = B ? (s.pkgs.find(p => !p || B.installed(p)) ?? null) : s.pkgs[0];
-      return { ...s, pkg };
-    });
+    const list = SERVICES.map(s => ({ ...s, installed: !B || B.installed(s.pkg) }));
+    const modernApp = B && typeof B.search === "function" && typeof B.accessibilityEnabled === "function";
+    const accessibilityOn = modernApp && B.accessibilityEnabled();
     const box = document.createElement("div"); box.className = "tv-watch";
     const ua = (navigator.userAgent.match(/KinosezonTV\/[\w.]+/) || ["браузер"])[0];
-    box.innerHTML = `<p class="label">Где смотреть · поиск «${esc(title)}» <small>пробная версия</small></p>` +
+    box.innerHTML = `<p class="label">Где смотреть · поиск «${esc(title)}»</p>` +
       (B ? `<p class="tvw-ok">Связь с приложениями есть (${esc(ua)})</p>`
          : `<p class="tvw-warn">Связи с приложениями нет: на проекторе старая версия «Киносезона» (${esc(ua)}). Удалите приложение и поставьте заново из Downloader: kinosezon.org/tv.apk</p>`) +
-      list.map((s, si) => `<div class="tvw-row${s.pkg === null ? " off" : ""}"><b>${esc(s.name)}</b>` +
-        (s.pkg === null ? `<span class="tvw-no">не установлено</span>` :
-          s.tries.map((t, ti) => `<button data-tvw="${si}|${ti}">${esc(t.label)}</button>`).join("") +
-          (s.noLaunch ? "" : `<button data-tvw="${si}|L">просто открыть</button>`)) + `</div>`).join("") +
-      `<p class="tvw-st" aria-live="polite">Нажмите кнопку — здесь будет видно, что сработало.</p>`;
+      (B && !modernApp ? `<p class="tvw-warn">Для автоматического поиска нужно установить новую версию приложения.</p>` : "") +
+      (modernApp && !accessibilityOn ? `<p class="tvw-warn">Автопоиск пока выключен. Один раз разрешите «Киносезону» управление экраном.</p><button data-tvw-settings>Включить автопоиск</button>` : "") +
+      list.map((s, si) => `<div class="tvw-row${!s.installed ? " off" : ""}"><b>${esc(s.name)}</b>` +
+        (!s.installed ? `<span class="tvw-no">не установлено</span>` :
+          `<button data-tvw="${si}|S"${accessibilityOn ? "" : " disabled"}>найти</button>` +
+          `<button data-tvw="${si}|L">просто открыть</button>`) + `</div>`).join("") +
+      `<p class="tvw-st" aria-live="polite">${accessibilityOn ? "Выберите приложение." : "После включения автопоиска вернитесь в «Киносезон»."}</p>`;
     const anchor = body.querySelector(".links");
     (anchor ? anchor.parentNode.insertBefore(box, anchor.nextSibling) : body.appendChild(box));
     box.addEventListener("click", e => { try {
+      const settings = e.target.closest("[data-tvw-settings]");
+      if (settings) {
+        const st = box.querySelector(".tvw-st");
+        const res = modernApp ? B.openAccessibilitySettings() : "old-app";
+        st.textContent = res === "ok" ? "В списке служб выберите «Киносезон» и включите разрешение." : "Не удалось открыть настройки: " + res;
+        return;
+      }
       const b = e.target.closest("[data-tvw]"); if (!b) return;
       const [si, ti] = b.dataset.tvw.split("|"), s = list[+si], st = box.querySelector(".tvw-st");
       if (!B) { st.textContent = "Кнопки работают только в приложении на проекторе."; return; }
-      let res;
-      if (ti === "L") res = B.launch(s.pkg);
-      else { const t = s.tries[+ti]; res = B.open(JSON.stringify({ pkg: t.pkg !== undefined ? t.pkg : s.pkg, action: t.action || "android.intent.action.VIEW", data: t.data || "", query: t.query || "" })); }
-      const text = { ok: "передано в приложение", "no-activity": "приложение не принимает такой способ", "not-installed": "приложение не установлено" }[res] || res;
-      st.textContent = `${s.name}, ${ti === "L" ? "просто открыть" : s.tries[+ti].label}: ${text}.`;
+      const res = ti === "L" ? B.launch(s.pkg) : (modernApp ? B.search(s.pkg, title) : "old-app");
+      const text = {
+        ok: ti === "L" ? "приложение открыто" : "приложение открывается; поиск и название будут введены автоматически",
+        "not-installed": "приложение не установлено",
+        "accessibility-off": "сначала включите автопоиск",
+        "old-app": "нужно установить новую версию «Киносезона»",
+        "bad-request": "не удалось передать название фильма"
+      }[res] || res;
+      st.textContent = `${s.name}: ${text}.`;
       b.classList.add(res === "ok" ? "done" : "fail");
     } catch (err) { const st = box.querySelector(".tvw-st"); st.textContent = "Ошибка: " + err.message; st.classList.add("err"); } });
   };
