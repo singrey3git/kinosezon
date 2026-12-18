@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Киносезон</string>
+    <string name="search_accessibility_description">Открывает поиск в выбранном видеосервисе и вводит название фильма</string>
 </resources>
