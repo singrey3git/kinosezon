@@ -3,8 +3,10 @@ package org.kinosezon.tv;
 import android.app.Activity;
 import android.app.SearchManager;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import org.json.JSONObject;
 import android.graphics.Color;
@@ -150,6 +152,45 @@ public class MainActivity extends Activity {
             if (i == null) return "not-installed";
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try { startActivity(i); return "ok"; } catch (Exception e) { return "error: " + e.getMessage(); }
+        }
+
+        /** Включена ли служба, которая нажимает поиск и вводит название. */
+        @JavascriptInterface
+        public boolean accessibilityEnabled() {
+            String enabled = Settings.Secure.getString(
+                getContentResolver(),
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+            );
+            if (enabled == null) return false;
+            String component = new ComponentName(
+                MainActivity.this,
+                SearchAccessibilityService.class
+            ).flattenToString();
+            return enabled.toLowerCase().contains(component.toLowerCase());
+        }
+
+        /** Открыть системный экран, где пользователь включает службу «Киносезона». */
+        @JavascriptInterface
+        public String openAccessibilitySettings() {
+            try {
+                Intent i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                return "ok";
+            } catch (Exception e) {
+                return "error: " + e.getMessage();
+            }
+        }
+
+        /** Запомнить запрос, открыть приложение и передать работу Accessibility-службе. */
+        @JavascriptInterface
+        public String search(String pkg, String query) {
+            if (!accessibilityEnabled()) return "accessibility-off";
+            if (pkg == null || pkg.isEmpty() || query == null || query.trim().isEmpty()) return "bad-request";
+            SearchRequest.save(MainActivity.this, pkg, query.trim());
+            String result = launch(pkg);
+            if (!"ok".equals(result)) SearchRequest.clear(MainActivity.this);
+            return result;
         }
     }
 
