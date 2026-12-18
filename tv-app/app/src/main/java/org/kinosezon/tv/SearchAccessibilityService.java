@@ -45,7 +45,8 @@ public class SearchAccessibilityService extends AccessibilityService {
             args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, request.query);
             input.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
             if (input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
-                if ("com.streamflixreborn.streamflix".equals(request.packageName)) {
+                if ("com.streamflixreborn.streamflix".equals(request.packageName)
+                        || "ru.astroapps.hdrezka".equals(request.packageName)) {
                     input.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.getId());
                 }
                 SearchRequest.clear(this);
