@@ -1,0 +1,17 @@
+/* TV-режим: проектор/телевизор, управление пультом. Подключается только при html.tv */
+html.tv{scroll-behavior:smooth}
+html.tv body{padding:28px 48px 60px}                 /* поля от краёв: проектор может обрезать кадр */
+html.tv *:focus{outline:none}
+html.tv :focus-visible,html.tv :focus{outline:4px solid var(--accent)!important;outline-offset:4px;border-radius:6px;position:relative;z-index:3}
+html.tv .nom:focus,html.tv .film:focus{outline:none!important}
+html.tv .nom:focus .poster,html.tv .film:focus .poster{outline:4px solid var(--accent);outline-offset:3px;transform:scale(1.05);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .15s}
+html.tv .nom .poster,html.tv .film .poster{transition:transform .15s}
+html.tv .nom:focus .t,html.tv .film:focus .t,html.tv .film:focus b{color:var(--accent)}
+html.tv summary:focus,html.tv .ci-chip:focus{outline-offset:2px}
+html.tv .fb-btn{display:none!important}               /* отзыв с пульта не написать */
+html.tv .crit-rowbox:focus-within .crit-expand{opacity:.92;pointer-events:auto}
+html.tv .crit-expand:focus{opacity:1}
+html.tv dialog{max-height:calc(100vh - 56px)}
+html.tv .tv-hint{position:fixed;right:24px;bottom:18px;z-index:50;font:500 12px var(--f-mono);color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:6px 10px;border-radius:6px;pointer-events:none}
+html.tv #dlg .links{display:none}                    /* Кинопоиск, Letterboxd, IMDb — в приложении некуда перейти */
+html.tv a.crit-src{pointer-events:none;text-decoration:none!important;color:var(--muted)!important}

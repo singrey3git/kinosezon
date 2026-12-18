@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def ksFile = System.getenv("KS_STORE")
+
+android {
+    namespace 'org.kinosezon.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'org.kinosezon.tv'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv("KS_VERSION_CODE") ?: "1") as int
+        versionName "1.0." + (System.getenv("KS_VERSION_CODE") ?: "1")
+    }
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv("KS_PASS")
+                keyAlias "kinosezon"
+                keyPassword System.getenv("KS_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

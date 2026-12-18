@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* TV-режим (приложение для Google TV или ?tv=1): макет 1280 px, управление пультом */
+(function(){ if(!(/KinosezonTV/.test(navigator.userAgent)||/[?&]tv=1/.test(location.search))) return;
+  document.documentElement.classList.add("tv");
+  var v=document.querySelector('meta[name="viewport"]'); if(/KinosezonTV/.test(navigator.userAgent)&&v) v.setAttribute("content","width=1280");
+  document.write('<link rel="stylesheet" href="tv/tv.css"><script src="tv/tv.js" defer><\/script>'); })();</script>
 <title>Мировой киносезон — победители кинофестивалей и премий 2023–2027</title>
 <meta name="description" content="Пять фестивалей. Пять премий. Сотни историй. Проследите путь фильмов от первых фестивальных показов до главных кинопремий: Сандэнс, Берлинале, Канны, Венеция, Торонто и «Оскар». Сезоны 2023/24, 2024/25, 2025/26 и 2026/27.">
 <link rel="canonical" href="https://kinosezon.org/">
