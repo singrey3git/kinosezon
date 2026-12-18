@@ -9,7 +9,7 @@ android {
         applicationId 'org.kinosezon.tv'
         minSdk 24
         targetSdk 34
-        versionCode (System.getenv("KS_VERSION_CODE") ?: "1") as int
+        versionCode Integer.parseInt(System.getenv("KS_VERSION_CODE") ?: "1")
         versionName "1.0." + (System.getenv("KS_VERSION_CODE") ?: "1")
     }
     signingConfigs {
