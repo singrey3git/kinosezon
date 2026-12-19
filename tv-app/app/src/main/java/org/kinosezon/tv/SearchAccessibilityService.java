@@ -55,7 +55,8 @@ public class SearchAccessibilityService extends AccessibilityService {
             input.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
             if (input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
                 if ("com.streamflixreborn.streamflix".equals(request.packageName)
-                        || "ru.astroapps.hdrezka".equals(request.packageName)) {
+                        || "ru.astroapps.hdrezka".equals(request.packageName)
+                        || "com.lazycatsoftware.lmd".equals(request.packageName)) {
                     input.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.getId());
                 }
                 SearchRequest.clear(this);
