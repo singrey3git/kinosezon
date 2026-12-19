@@ -21,18 +21,25 @@ import java.util.Locale;
 public class SearchAccessibilityService extends AccessibilityService {
     private static final long REQUEST_LIFETIME_MS = 60_000;
     private static final long SEARCH_CLICK_PAUSE_MS = 1_500;
+    private static final String PRIME_VIDEO_PACKAGE = "com.amazon.amazonvideo.livingroom";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private long lastSearchClickAt;
+    private long lastKinosesonLaunchAt;
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
+        CharSequence eventPackage = event.getPackageName();
+        if (eventPackage != null && PRIME_VIDEO_PACKAGE.contentEquals(eventPackage)) {
+            openKinoseson();
+            return;
+        }
+
         SearchRequest request = SearchRequest.load(this);
         if (request == null || request.isExpired(REQUEST_LIFETIME_MS)) {
             SearchRequest.clear(this);
             return;
         }
-        CharSequence eventPackage = event.getPackageName();
         if (eventPackage == null || !request.packageName.contentEquals(eventPackage)) return;
         handler.removeCallbacksAndMessages(null);
         handler.postDelayed(() -> automate(request), 350);
@@ -137,16 +144,20 @@ public class SearchAccessibilityService extends AccessibilityService {
         return null;
     }
 
+    private void openKinoseson() {
+        long now = System.currentTimeMillis();
+        if (now - lastKinosesonLaunchAt < 1_500) return;
+        lastKinosesonLaunchAt = now;
+        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (launch == null) return;
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(launch);
+    }
+
     @Override
     protected boolean onKeyEvent(KeyEvent event) {
         if (event.getKeyCode() != KeyEvent.KEYCODE_F5) return super.onKeyEvent(event);
-        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-            Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-            if (launch != null) {
-                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(launch);
-            }
-        }
+        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) openKinoseson();
         return true;
     }
 
