@@ -843,8 +843,9 @@ const mStart=k=>Date.UTC(Y0+Math.floor(k/12),k%12,1);
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const clamp01=t=>Math.max(0,Math.min(1,t));
 const lerp=(a,b,t)=>a+(b-a)*t;
-let wmode="line";   // новичкам — линия: она понятнее спирали; выбор посетителя запоминается
-try{ const w=localStorage.getItem("season25-wmode"); if(w==="line"||w==="ring") wmode=w; }catch(e){}
+let wmode="line";   // по умолчанию всегда линия; кольцо — только пока посетитель сам его выбрал и не ушёл в другой раздел или сезон
+try{ localStorage.removeItem("season25-wmode"); }catch(e){}
+let wKey="";
 let wm = wmode==="line"?1:0, wanim=0, G=null;
 const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* мягкие переходы: еле заметный сдвиг и проявление */
@@ -1251,6 +1252,7 @@ function updateWheel(){
   wheel.querySelectorAll(".cnode").forEach(n=>n.setAttribute("aria-current",String(mode==="lists")));
   setCenterOld(); setShowcase();
   const slot=mode+"|"+(mode==="events"?view:""), kind=slotKind();
+  { const key=S.id+"|"+slot; if(wKey && key!==wKey && wmode==="ring"){ wmode="line"; OFF=[]; } wKey=key; }
   if(slot!==lastSlot){
     const prev=lastKind; lastSlot=slot; lastKind=kind;
     if(kind==="none" && prev && prev!=="none" && G && G.side){ leaveTween(); return; }
@@ -1261,7 +1263,7 @@ function updateWheel(){
 }
 document.querySelectorAll("[data-wmode]").forEach(b=>b.addEventListener("click",()=>{
   if(wmode===b.dataset.wmode) return;
-  wmode=b.dataset.wmode; try{localStorage.setItem("season25-wmode",wmode)}catch(e){}
+  wmode=b.dataset.wmode;
   OFF=[];
   layoutWheel(); animateWheel(targetM());
 }));
