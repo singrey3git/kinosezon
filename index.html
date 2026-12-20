@@ -514,7 +514,8 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
 .wheel-main.line{grid-template-columns:1fr}.wheel-main.line:not(.has-stage) .showcase{display:none}
 .wheel-main.has-stage:not(.line){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .wheel-main.no-side{grid-template-columns:1fr}.wheel-main.no-side .showcase{display:none}
-.wheel-box.forced .seg{display:none}
+.wheel-box .wheel-bar .seg{transition:opacity .3s,visibility .3s}
+.wheel-box.forced .seg{visibility:hidden;opacity:0;pointer-events:none}
 .wheel-main.abs{display:block;position:relative}
 .wheel-main.abs .wheel-scroll{position:absolute;left:0;top:0;width:100%}
 .wheel-main.abs .showcase,.wheel-main.abs.line .showcase{position:absolute;inset:0;display:block;border:0;padding:0;min-height:0;pointer-events:none}
@@ -1234,8 +1235,7 @@ function layoutWheel(){
   frame(wm);
   document.getElementById("w-ring").setAttribute("aria-pressed",String(wmode==="ring"));
   document.getElementById("w-line").setAttribute("aria-pressed",String(wmode==="line"));
-  document.getElementById("wheel-hint").textContent = mode!=="events" ? `Сезон на одной линии: январь ${Y0} → март ${Y0+1}. Нажми на событие, чтобы открыть его`
-    : wmode==="ring"
+  document.getElementById("wheel-hint").textContent = wmode==="ring" && mode==="events"
     ? `Спираль времени: январь ${Y0} в центре → март ${Y0+1} снаружи. Зима сверху, лето снизу. Значок можно оттянуть. Начало и конец ленты ведут в соседние сезоны`
     : `Лента сезона: январь ${Y0} → март ${Y0+1}. Нажмите на значок события, чтобы открыть его. Начало и конец ленты ведут в соседние сезоны`;
 }
@@ -1635,8 +1635,8 @@ crIndex();   // фильмы только из списков критиков �
 function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
   const bar="";
-  const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:Y0} года</h2>
-    <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}, а если фильм прошёл фестивали и премии раньше — по его сезону, в цветах того сезона.</p></div>${bar}</div>`;
+  const head=`<div class="crit-head"><div><span class="label">Списки критиков</span><h2>Лучшие фильмы ${Y?Y.year:Y0} года</h2>
+    <p>Итоги года по версии самых известных кинокритиков, влиятельных мировых изданий и больших опросов критиков.</p></div>${bar}</div>`;
   if(!Y) return `<section class="event">${head}<p class="tbl-note">Годовые списки критиков за ${Y0} год выходят в декабре — тогда они появятся здесь.</p></section>`;
   /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
