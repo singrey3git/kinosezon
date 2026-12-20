@@ -14666,9 +14666,9 @@
    "tmdb": 1277783
   },
   "cr_thefabelmans": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/6ekL3C96djCeJXWthlK3sUR2EfW.jpg",
+   "imdb": "tt14208870",
+   "tmdb": 804095
   },
   "cr_showingup": {
    "poster": "https://image.tmdb.org/t/p/w500/Ab2nYUnNf0aitUlMCKRSfCKaMEl.jpg",
@@ -14701,9 +14701,9 @@
    "tmdb": 749136
   },
   "cr_mmxx": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/noXUQ6ZCrIokWRRz1evNbeL7rkw.jpg",
+   "imdb": "tt20603054",
+   "tmdb": 985895
   },
   "cr_trenquelauquen": {
    "poster": "https://image.tmdb.org/t/p/w500/iET3xOZdDAicLiqHY0K4I8arJ0R.jpg",
@@ -14831,9 +14831,9 @@
    "tmdb": 1004642
   },
   "cr_thefuturetense": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/w5I7GY8NzZnWwYVbDO7dB8XBaMA.jpg",
+   "imdb": "tt22023550",
+   "tmdb": 1019425
   },
   "cr_motherandson": {
    "poster": "https://image.tmdb.org/t/p/w500/nuQiqxJE6xwqAtJ62pGlMJmaqIL.jpg",
@@ -14881,6 +14881,6 @@
    "tmdb": 962566
   }
  },
- "generated": "2026-12-20T13:59:29.590Z",
+ "generated": "2026-12-20T14:00:38.058Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
