@@ -358,8 +358,11 @@ dialog::backdrop{background:rgba(10,12,16,.6)}
 /* отзыв: кнопка в правом нижнем углу и короткая форма */
 .cat h3 .sl-n{font:600 12px var(--f-mono);color:var(--muted);margin-left:6px;vertical-align:middle}
 /* списки критиков: слева критик, справа горизонтальный ряд фильмов — как категории премий */
-body.lists .wheel-box{display:none}
 body.lists .wrap{max-width:1480px}
+.wrap{transition:max-width .6s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.wrap{transition:none}}
+.cnode[aria-current="true"] polygon{stroke-width:4.5}
+.cnode[aria-current="true"] .ctri{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--fg) 55%,transparent))}
 .crit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:6px 0 4px}
 .crit-head h2{font:700 30px/1.05 var(--f-display);text-transform:uppercase;margin:0}
 .crit-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:640px}
@@ -896,7 +899,7 @@ function critNodeHTML(){
 }
 function critGeo(m){
   const g=G, u=uOf(Date.UTC(Y0,11,16)), l=local(u,m), rp=g.ringPt(u), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
-  const lift=g.ns*1.35, ring=[rp[0]+ux*lift, rp[1]+uy*lift], line=[g.lineX(u), g.ay-lift-8], o=OFF.crit||[0,0];
+  const lift=g.ns*1.35, ring=[rp[0]+ux*lift, rp[1]+uy*lift], line=[g.lineX(u), g.ay-g.ns*1.05-4], o=OFF.crit||[0,0];
   return {x:lerp(ring[0],line[0],l)+o[0], y:lerp(ring[1],line[1],l)+o[1], ux, uy, l};
 }
 function placeCritNode(m){
@@ -1245,6 +1248,7 @@ function animateWheel(target){
 }
 function updateWheel(){
   wheel.querySelectorAll(".wnode").forEach(n=>n.setAttribute("aria-current",String(mode==="events" && view===n.dataset.ev)));
+  wheel.querySelectorAll(".cnode").forEach(n=>n.setAttribute("aria-current",String(mode==="lists")));
   setCenterOld(); setShowcase();
   const slot=mode+"|"+(mode==="events"?view:""), kind=slotKind();
   if(slot!==lastSlot){
