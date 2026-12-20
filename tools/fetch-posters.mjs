@@ -202,6 +202,8 @@ async function one(id) {
   res[id] = { poster: d?.poster || prev.poster || null, imdb: d?.imdb || w.imdb || prev.imdb || null, tmdb: d?.tmdb || prev.tmdb || null };
   if (d?.ru || prev.ru) res[id].ru = d?.ru || prev.ru;   // русское название из TMDB — подсказка для новых сезонов
   if (prev.kp) res[id].kp = prev.kp;
+  if (prev.posterEn) res[id].posterEn = prev.posterEn;
+  if (prev.enT) res[id].enT = prev.enT;
 }
 const queue = [...todo]; let done = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
@@ -223,6 +225,25 @@ try {
   }
   console.log(`Номер Кинопоиска найден у ${need.filter(id => res[id].kp).length} из ${need.length} фильмов без него`);
 } catch (e) { console.warn("Викиданные (Кинопоиск) недоступны:", e.message); }
+
+/* ---------- 2в. Английская версия сайта: англоязычный постер и английское название из TMDB ---------- */
+{
+  const needEn = ids.filter(id => res[id]?.tmdb && (ALL || !("posterEn" in res[id])));
+  console.log(`Английские постеры: нужно проверить ${needEn.length}`);
+  const q = [...needEn];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (q.length) {
+      const id = q.shift();
+      try {
+        const m = await tmdb(`/movie/${res[id].tmdb}`, { language: "en-US" });
+        if (!m) continue;
+        res[id].posterEn = m.poster_path ? "https://image.tmdb.org/t/p/w500" + m.poster_path : null;
+        if (m.title) res[id].enT = m.title;
+      } catch (e) { console.warn(`  en ${id}: ${e.message}`); }
+    }
+  }));
+  console.log(`Английский постер есть у ${ids.filter(id => res[id]?.posterEn).length}`);
+}
 
 /* ---------- 3. Запись ---------- */
 for (const id of Object.keys(res)) if (!FILMS[id]) delete res[id];
