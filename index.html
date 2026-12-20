@@ -118,6 +118,10 @@ h1 .kicker{display:block;font:600 clamp(12px,1.4vw,14px)/1.2 var(--f-mono);lette
   border:3px solid var(--ec);background:var(--surface);border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;z-index:2;
   transition:box-shadow .2s}
 .wnode.k-fest{border-radius:30%}
+.cnode{position:absolute;width:var(--ns);height:var(--ns);margin:calc(var(--ns) / -2) 0 0 calc(var(--ns) / -2);border:3px solid var(--fg);background:var(--surface);
+  border-radius:6px;display:grid;place-items:center;color:var(--fg);z-index:2;text-decoration:none;transition:box-shadow .2s}
+.cnode:hover,.cnode:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg);outline:none}
+.cnode.soon{opacity:.55;border-style:dashed}
 .wnode.soon{opacity:.55;border-style:dashed}
 .tile .soon-card{aspect-ratio:2/3;border-radius:4px;border:2px dashed color-mix(in srgb,var(--ec) 60%,var(--line));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted)}
 .tile .soon-card .trophy{width:48%;height:auto;aspect-ratio:3/4;border-radius:8px;opacity:.75}
@@ -873,12 +877,32 @@ function seasonJump(dir){
     b.onfinish=()=>{ wscroll.classList.remove("jumping"); jumping=false; };
   };
 }
+/* списки критиков на ленте: декабрь — водораздел между фестивалями и премиями */
+const MON_GEN={"января":0,"февраля":1,"марта":2,"апреля":3,"мая":4,"июня":5,"июля":6,"августа":7,"сентября":8,"октября":9,"ноября":10,"декабря":11};
+const critOfY0=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.year===Y0);
+function critDays(){ const Y=critOfY0(); if(!Y) return [];
+  return Y.lists.map(L=>{ const m=/^(\d{1,2}) (\S+) (\d{4})/.exec(L.date||""); return m&&MON_GEN[m[2]]!=null ? Date.UTC(+m[3],MON_GEN[m[2]],+m[1],12) : null; }).filter(Boolean); }
+function critNodeHTML(){
+  const Y=critOfY0(), icon=`<svg viewBox="0 0 24 24" width="52%" height="52%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`;
+  const lab=`<span class="wlabel">Списки критиков<small>${Y?plural(Y.lists.length,"список","списка","списков"):"в декабре "+Y0}</small></span>`;
+  return Y ? `<a class="cnode" href="#spiski/${Y.year}" aria-label="Лучшие фильмы ${Y.year} года: списки критиков">${icon}${lab}</a>`
+           : `<span class="cnode soon" title="Списки ${Y0} года появятся в декабре">${icon}${lab}</span>`;
+}
+function placeCritNode(m){
+  const n=wheel.querySelector(".cnode"); if(!n||!G) return;
+  const g=G, u=uOf(Date.UTC(Y0,11,15)), l=local(u,m), rp=g.ringPt(u), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
+  const ring=rp, line=g.linePt(u), x=lerp(ring[0],line[0],l), y=lerp(ring[1],line[1],l);
+  n.style.left=x+"px"; n.style.top=y+"px";
+  const lab=n.querySelector(".wlabel"), lw=lab.offsetWidth||70, lh=lab.offsetHeight||26;
+  const dr=g.ns/2+7+(Math.abs(ux)*lw+Math.abs(uy)*lh)/2, dl=g.ns/2+7+lh/2;
+  lab.style.setProperty("--lx",lerp(ux*dr,0,l).toFixed(1)+"px"); lab.style.setProperty("--ly",lerp(uy*dr,-dl,l).toFixed(1)+"px");
+}
 function buildWheel(){
   wheel.innerHTML = `<svg class="decor" id="wsvg" aria-hidden="true"><g id="wx-ring"></g><g id="wx-line"></g><g id="wspiral"></g></svg>
     <div class="wcenter" id="wcenter"></div>
     <button class="season-hot" data-hot="-1" aria-label="Предыдущий сезон"></button><button class="season-hot" data-hot="1" aria-label="Следующий сезон"></button>` +
     EVENTS.map(e=>`<button class="wnode k-${e.kind}${e.upcoming&&!(e.cats&&e.cats.length)?" soon":""}" data-ev="${e.id}" style="--ec:var(${e.c})" aria-label="${esc(e.full)}, ${span(e)}">
-      ${trophyHTML(e.id)}<span class="wlabel">${esc(e.name)}<small>${esc(e.start===e.end?fmtDay(D(e.start)):fmtDay(D(e.start))+"–"+fmtDay(D(e.end)))}</small></span></button>`).join("");
+      ${trophyHTML(e.id)}<span class="wlabel">${esc(e.name)}<small>${esc(e.start===e.end?fmtDay(D(e.start)):fmtDay(D(e.start))+"–"+fmtDay(D(e.end)))}</small></span></button>`).join("") + critNodeHTML();
   hookSeasonHot();
   wheel.querySelectorAll(".wnode").forEach((n,i)=>{
     enableDrag(n,i);
@@ -949,7 +973,11 @@ function geom(){
   const k=S<520?0.72:1;
   g.hw=u=>(2+(u/UMAX)*12.5)*k;                 // полуширина ленты: тонко в начале, широко в конце
   g.ringPt=u=>{const a=scrA(u)*Math.PI/180, r=g.rad(u); return [g.cx+r*Math.sin(a), g.cy-r*Math.cos(a)];};
-  g.lineX=u=>g.padX+(u/UMAX)*(g.Wl-2*g.padX);
+  /* линия: месяцы без событий короче, декабрь (критики) и премиальные месяцы — длиннее */
+  const MWT=[1,1,.4,.4,1,.4,.4,.8,1,.45,.55,1.4,1.8,1.9,1.4], MB=[...Array(16)].map((_,k)=>k<15?uOf(mStart(k)):UMAX), MC=[0];
+  MWT.forEach((w,k)=>MC.push(MC[k]+w));
+  g.warp=u=>{ const k=u<MB[1]?0:u>=MB[14]?14:MB.findIndex((b,j)=>u>=b&&u<MB[j+1]); return (MC[k]+MWT[k]*(u-MB[k])/(MB[k+1]-MB[k]))/MC[15]; };
+  g.lineX=u=>g.padX+g.warp(u)*(g.Wl-2*g.padX);
   g.linePt=u=>[g.lineX(u), g.ay];
   const its=EVENTS.map((e,i)=>({e,i,t:uOf(mid(e))}));
   g.ring=its.map(x=>({...x})); g.line=its.map(x=>({...x,t:g.lineX(x.t)}));
@@ -989,9 +1017,11 @@ function extrasLine(){
     const key=k<15?SEASON_OF[m]:null;
     if(key!==runKey){ if(runKey) h+=`<text x="${f1((runStart+x1)/2)}" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="2" fill="color-mix(in srgb,var(${SEASON[runKey][1]}) 55%,var(--muted))">${SEASON[runKey][0].toUpperCase()}</text>`; runStart=x1; runKey=key; }
   }
-  const xy=g.lineX(uOf(Date.UTC(Y0+1,0,1)));
-  h+=`<line x1="${f1(xy)}" y1="32" x2="${f1(xy)}" y2="224" stroke="var(--muted)" stroke-dasharray="3 4"/>
-      <text x="${f1(xy-8)}" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" letter-spacing="1">${Y0} · ФЕСТИВАЛИ</text>
+  const xd=g.lineX(uOf(Date.UTC(Y0,11,1))), xy=g.lineX(uOf(Date.UTC(Y0+1,0,1)));
+  h+=`<rect x="${f1(xd)}" y="32" width="${f1(xy-xd)}" height="192" fill="color-mix(in srgb,var(--fg) 5%,transparent)"/>
+      <line x1="${f1(xd)}" y1="32" x2="${f1(xd)}" y2="224" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <line x1="${f1(xy)}" y1="32" x2="${f1(xy)}" y2="224" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <text x="${f1(xd-8)}" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" letter-spacing="1">${Y0} · ФЕСТИВАЛИ</text>
       <text x="${f1(xy+8)}" y="44" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" letter-spacing="1">${Y0+1} · ПРЕМИИ</text>`;
   return h;
 }
@@ -1040,7 +1070,9 @@ function drawFrame(m){
       const [lx,ly]=hotPos(GHOST), dy=ringish?(GHOST<0?-30:-34):-34;
       s+=`<text x="${f1(lx)}" y="${f1(ly+dy)}" text-anchor="${ringish?"middle":(GHOST<0?"start":"end")}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--fg)" opacity=".8">${GHOST<0?"← ":""}${T}${GHOST>0?" →":""}</text>`;
     } }
+  critDays().forEach(t=>{ const u=uOf(t); if(u<0||u>UMAX) return; const [x,y]=P(u,m); s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="var(--fg)" fill-opacity=".7"/>`; });
   document.getElementById("wspiral").innerHTML=s;
+  placeCritNode(m);
   // значки событий и подписи
   wheel.querySelectorAll(".wnode").forEach((n,i)=>{
     const [x,y]=nodePos(i,m); n.style.left=x+"px"; n.style.top=y+"px";
@@ -1582,10 +1614,10 @@ function critInHTML(fid, open){
 crIndex();   // фильмы только из списков критиков должны быть в FILMS до загрузки постеров
 function renderLists(){
   const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
-  const bar=`<div class="seg" role="group" aria-label="Год">${all.map(y=>{ const x=SEASONS.find(v=>v.id===y.season); return `<button data-cry="${y.season}" aria-pressed="${y===Y}">${y.year} · сезон ${esc(x?.title||"")}</button>`; }).join("")}</div>`;
-  const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:""} года</h2>
+  const bar="";
+  const head=`<div class="crit-head"><div><span class="label">Списки критиков · черновик</span><h2>Лучшие фильмы ${Y?Y.year:Y0} года</h2>
     <p>Годовые списки критиков, изданий и сводные опросы, без мест. Фильмы, которые встречаются в нескольких списках, стоят в одних и тех же колонках. Под постером — путь фильма по сезону ${esc(S.title)}, а если фильм прошёл фестивали и премии раньше — по его сезону, в цветах того сезона.</p></div>${bar}</div>`;
-  if(!Y) return `<section class="event">${head}<p class="tbl-note">Для сезона ${esc(S.title)} списков пока нет — выберите год выше.</p></section>`;
+  if(!Y) return `<section class="event">${head}<p class="tbl-note">Годовые списки критиков за ${Y0} год выходят в декабре — тогда они появятся здесь.</p></section>`;
   /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
   const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
   F.forEach(l=>new Set(l.map(x=>x.fid)).forEach(k=>cnt[k]=(cnt[k]||0)+1));
