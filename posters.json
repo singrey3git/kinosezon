@@ -18766,8 +18766,33 @@
    "tmdb": 41781,
    "ru": "Странник",
    "kp": "20951"
+  },
+  "cr_pinballthemanwhosave": {
+   "poster": "https://image.tmdb.org/t/p/w500/ddoaEJamjgIq8hKqEyV9HODT7Bc.jpg",
+   "imdb": "tt13365876",
+   "tmdb": 855262,
+   "ru": "Пинбол: Человек, который спас игру",
+   "kp": "4752649"
+  },
+  "cr_thewonderfulworldofh": {
+   "poster": "https://image.tmdb.org/t/p/w500/xGKFibrFdfYCn1Ah2KjV5cjFNEP.jpg",
+   "imdb": "tt16968450",
+   "tmdb": 923939,
+   "ru": "Чудесная история Генри Шугара",
+   "kp": "4830353"
+  },
+  "cr_civic": {
+   "poster": "https://image.tmdb.org/t/p/w500/eVQhg635ZqVhAlATfyjPZdeEu1t.jpg",
+   "imdb": "tt21147866",
+   "tmdb": 990256
+  },
+  "cr_petitesolange": {
+   "poster": "https://image.tmdb.org/t/p/w500/dktUdaEiFSzomZuoZBD1weFDlzm.jpg",
+   "imdb": "tt10376800",
+   "tmdb": 749107,
+   "kp": "4529445"
   }
  },
- "generated": "2026-12-20T14:43:31.046Z",
+ "generated": "2026-12-20T16:36:38.329Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
