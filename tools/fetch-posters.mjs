@@ -245,6 +245,45 @@ try {
   console.log(`Английский постер есть у ${ids.filter(id => res[id]?.posterEn).length}`);
 }
 
+/* ---------- 2г. Английская версия: английские написания имён людей (Викиданные по русской подписи, затем TMDB) ---------- */
+try {
+  let want = []; try { want = JSON.parse(fs.readFileSync(new URL("./i18n/people-todo.json", import.meta.url), "utf8")); } catch {}
+  const people = (out.people ||= {});
+  want = want.filter(n => /[А-ЯЁа-яё]/.test(n) && !(n in people));
+  console.log(`Имена людей: нужно найти ${want.length}`);
+  for (const part of chunk(want, 60)) {
+    const j = await sparql(`SELECT ?ru ?item ?en (COUNT(?site) AS ?sites) (SAMPLE(?occL) AS ?occ) WHERE {
+      VALUES ?ru { ${part.map(n => JSON.stringify(n) + "@ru").join(" ")} }
+      { ?item rdfs:label ?ru } UNION { ?item skos:altLabel ?ru }
+      ?item wdt:P31 wd:Q5 . ?item rdfs:label ?en FILTER(lang(?en) = "en")
+      OPTIONAL { ?site schema:about ?item }
+      OPTIONAL { ?item wdt:P106 ?o . ?o rdfs:label ?occL FILTER(lang(?occL) = "en") }
+    } GROUP BY ?ru ?item ?en`);
+    for (const b of j?.results.bindings || []) {
+      const x = (people[b.ru.value] ||= { wd: [] });
+      x.wd.push([b.item.value.split("/").pop(), b.en.value, +(b.sites?.value || 0), b.occ?.value || ""]);
+    }
+    await sleep(400);
+  }
+  const rest = want.filter(n => !people[n]);
+  const q = [...rest];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (q.length) {
+      const n = q.shift();
+      try {
+        const r = await tmdb("/search/person", { query: n, language: "ru-RU" });
+        const hits = [];
+        for (const p of (r?.results || []).slice(0, 3)) {
+          const d = await tmdb(`/person/${p.id}`);
+          if ((d?.also_known_as || []).includes(n) || p.name === n) hits.push([p.id, d?.name || p.name, p.known_for_department || ""]);
+        }
+        people[n] = { tmdb: hits };
+      } catch (e) { console.warn(`  имя ${n}: ${e.message}`); }
+    }
+  }));
+  console.log(`Имена: в Викиданных ${want.filter(n => people[n]?.wd).length}, в TMDB ${want.filter(n => people[n]?.tmdb?.length).length}, не найдено ${want.filter(n => !people[n]?.wd && !people[n]?.tmdb?.length).length}`);
+} catch (e) { console.warn("Имена людей: ошибка", e.message); }
+
 /* ---------- 3. Запись ---------- */
 for (const id of Object.keys(res)) if (!FILMS[id]) delete res[id];
 out.generated = new Date().toISOString();
