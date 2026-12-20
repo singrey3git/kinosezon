@@ -134,7 +134,7 @@ async function details(tmdbId) {
   if (!m) return null;
   let poster = m.poster_path;
   if (!poster) { const en = await tmdb(`/movie/${tmdbId}`, { language: "en-US" }); poster = en?.poster_path; }
-  return { tmdb: m.id, imdb: m.imdb_id || null, poster: poster ? "https://image.tmdb.org/t/p/w500" + poster : null };
+  return { tmdb: m.id, imdb: m.imdb_id || null, poster: poster ? "https://image.tmdb.org/t/p/w500" + poster : null, ru: /[а-яё]/i.test(m.title || "") ? m.title : null };
 }
 async function directorMatches(tmdbId, f, strict = false) {
   const want = dirs(f).filter(d => !/[а-я]/.test(d));
@@ -200,6 +200,8 @@ async function one(id) {
   if (!d) { const t = await searchTMDB(f); if (t) d = await details(t); }
   const prev = res[id] || {};
   res[id] = { poster: d?.poster || prev.poster || null, imdb: d?.imdb || w.imdb || prev.imdb || null, tmdb: d?.tmdb || prev.tmdb || null };
+  if (d?.ru || prev.ru) res[id].ru = d?.ru || prev.ru;   // русское название из TMDB — подсказка для новых сезонов
+  if (prev.kp) res[id].kp = prev.kp;
 }
 const queue = [...todo]; let done = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
@@ -209,6 +211,18 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     if (++done % 50 === 0) console.log(`  обработано ${done} из ${todo.length}`);
   }
 }));
+
+/* ---------- 2б. Викиданные: номер Кинопоиска по IMDb для фильмов без номера Кинопоиска ---------- */
+try {
+  const need = ids.filter(id => !info(id).kp && res[id]?.imdb && !res[id].kp), byImdb = {};
+  need.forEach(id => { byImdb[res[id].imdb] = id; });
+  for (const part of chunk(Object.keys(byImdb), 150)) {
+    const j = await sparql(`SELECT ?imdb ?kp WHERE { VALUES ?imdb { ${part.map(k => `"${k}"`).join(" ")} } ?item wdt:P345 ?imdb ; wdt:P2603 ?kp . }`);
+    j?.results.bindings.forEach(b => { const id = byImdb[b.imdb.value]; if (id && /^\d+$/.test(b.kp.value)) res[id].kp = b.kp.value; });
+    await sleep(300);
+  }
+  console.log(`Номер Кинопоиска найден у ${need.filter(id => res[id].kp).length} из ${need.length} фильмов без него`);
+} catch (e) { console.warn("Викиданные (Кинопоиск) недоступны:", e.message); }
 
 /* ---------- 3. Запись ---------- */
 for (const id of Object.keys(res)) if (!FILMS[id]) delete res[id];
