@@ -586,7 +586,7 @@ var CRITICS=[
       ["","Rodeo","Rodéo","Lola Quivoron"],
       ["","On the Adamant","Sur l'Adamant","Nicolas Philibert"],
       ["","The Deepest Breath","","Laura McGann"],
-      ["","The Future Tense","","Kieran Evans"],
+      ["","The Future Tense","","Christine Molloy, Joe Lawlor"],
       ["","The Damned Don't Cry","","Fyzal Boulifa"],
       ["","Tish","","Paul Sng"],
       ["","Nam June Paik: Moon Is the Oldest TV","","Amanda Kim"],
