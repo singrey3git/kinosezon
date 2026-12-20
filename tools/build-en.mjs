@@ -30,7 +30,8 @@ const P = jd("posters.json").films || {};
 const LAT = /^[\x20-\x7E\u00C0-\u024F\u1E00-\u1EFF’'–—]+$/;
 const tr = s => { if (typeof s !== "string" || !CYR.test(s)) return s; const t = dict[s.trim()]; if (t == null) { missing.data.add(s.trim()); return s; } return t.replace(/^⌫/, ""); };
 const deep = o => Array.isArray(o) ? o.map(deep) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v)])) : tr(o);
-const title = (id, r) => r[2] || (LAT.test(r[1] || "") ? r[1] : (P[id]?.enT || r[1] || r[0]));
+// название: международное из наших источников (фестивали, Википедия) → официальное английское из TMDB → оригинальное (только если других нет; таких 42, все уже латиницей)
+const title = (id, r) => r[2] || P[id]?.enT || r[1] || r[0];
 fs.mkdirSync(path.join(ROOT, "data-en"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "data")).filter(f => /^\d{4}-\d{2}\.js$/.test(f))) {
   const ctx = { SEASONS: [] }; vm.runInNewContext(rd("data/" + f), ctx);

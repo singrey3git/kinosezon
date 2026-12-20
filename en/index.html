@@ -316,23 +316,6 @@ details.prog .shelf{padding:4px 14px 16px}
 details.missing{font-size:13px;color:var(--muted)}
 details.missing summary{cursor:pointer;font:12.5px var(--f-mono)}
 details.missing ul{columns:3 220px;margin:8px 0 0;padding-left:18px}
-/* текстовый блок «Все победители по сезонам» (собирается tools/build-seo.mjs) */
-.seo-all{border-top:1px solid var(--line);padding-top:14px}
-.seo-all summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.seo-all summary::-webkit-details-marker{display:none}
-.seo-all summary h2{margin:0;font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
-.seo-all summary h2::before{content:"+ ";color:var(--muted)}
-.seo-all details[open] summary h2::before{content:"− "}
-.seo-all summary span{font-size:13px;color:var(--muted)}
-.seo-body{columns:2 420px;column-gap:40px;font-size:13.5px;line-height:1.5;margin-top:10px}
-.seo-body .ev{break-inside:avoid;padding-bottom:2px}
-.seo-body h3{column-span:all;font:600 20px/1.2 var(--f-display);text-transform:uppercase;margin:22px 0 4px}
-.seo-body h4{font:600 14px var(--f-body);margin:14px 0 4px;break-after:avoid}
-.seo-body h4 small{font:12px var(--f-mono);color:var(--muted);margin-left:6px}
-.seo-body ul{margin:0;padding-left:18px}
-.seo-body li{margin:2px 0;break-inside:avoid}
-.seo-body .lnk{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.seo-body .lnk:hover{text-decoration-color:currentColor}
 footer{color:var(--muted);font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 footer h4{margin:0 0 6px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
 footer p{margin:0 0 8px}
@@ -688,7 +671,6 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
   </div>
 
   <!--seo:start-->
-  <!--seo:end-->
 
   <footer>
     <div><h4>Data sources</h4><p>Festival awards are checked against the official winners lists: <a href="https://www.festival-cannes.com" target="_blank" rel="noopener">Cannes</a>, <a href="https://www.berlinale.de" target="_blank" rel="noopener">Berlinale</a>, <a href="https://www.labiennale.org/en/cinema" target="_blank" rel="noopener">Venice</a>, <a href="https://www.sundance.org" target="_blank" rel="noopener">Sundance</a>; Toronto — per TIFF's announcement. Prizes of independent sections and juries — Kinopoisk, spot-checked against Cineuropa.</p>
