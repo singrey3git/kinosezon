@@ -18800,34 +18800,44 @@
    "kp": "4529445"
   },
   "cr_eami": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/jHR9cly3uxsieVkWJzG1PQotugR.jpg",
+   "imdb": "tt10865174",
+   "tmdb": 924098,
+   "ru": "Эами",
+   "kp": "1296482"
   },
   "cr_bolshiezmeiullikale": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/xGWj1KVwjeGUc0bGaOoBGVeoMsa.jpg",
+   "imdb": "tt24071244",
+   "tmdb": 656104,
+   "ru": "Большие змеи Улли-Кале",
+   "kp": "4839407"
   },
   "cr_skazka": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/eViBNm9W5hTLRT6eutmyHfCcMEJ.jpg",
+   "imdb": "tt21227108",
+   "tmdb": 963047,
+   "ru": "Сказка",
+   "kp": "4977351"
   },
   "cr_licoricepizza": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/u4HTHKuUXieUltMoTT1mE1xEJCU.jpg",
+   "imdb": "tt11271038",
+   "tmdb": 718032,
+   "ru": "Лакричная пицца",
+   "kp": "1320623"
   },
   "cr_xingzhehechu": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/srO14k74QKVgdPffxKXIJuDIdlv.jpg",
+   "imdb": "tt27118867",
+   "tmdb": 1052427
   },
   "cr_ekspress": {
-   "poster": null,
-   "imdb": null,
-   "tmdb": null
+   "poster": "https://image.tmdb.org/t/p/w500/gliOCGRSLMVdH8FitsCE57p1acJ.jpg",
+   "imdb": "tt21105576",
+   "tmdb": 590561,
+   "ru": "Экспресс",
+   "kp": "2000127"
   },
   "cr_kimi": {
    "poster": "https://image.tmdb.org/t/p/w500/9go9cUIixEUrgnGH15eyPyBDhSP.jpg",
@@ -18876,7 +18886,7 @@
    "kp": "1114648"
   },
   "cr_rigetexodus": {
-   "poster": null,
+   "poster": "https://image.tmdb.org/t/p/w500/2pAABi9erc7c2hT9cKrnxo4rDZH.jpg",
    "imdb": null,
    "tmdb": null
   },
@@ -19179,6 +19189,6 @@
    "tmdb": 513305
   }
  },
- "generated": "2026-12-20T17:27:54.064Z",
+ "generated": "2026-12-20T17:49:26.782Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
