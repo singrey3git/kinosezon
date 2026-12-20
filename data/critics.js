@@ -2,6 +2,430 @@
    Фильм: [русское, оригинальное, международное или "", режиссёр] — сверяется с данными сезона по названию.
    Раздел-черновик: kinosezon.org/#spiski */
 var CRITICS=[
+ { year:2026, season:"2026-27", order:[0,1,2,3,4,11, 9,10,6, 7,8,5], lists:[
+   { group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:96, logoH:21, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"", pending:"Список выйдет в конце декабря",
+     src:"https://meduza.io", srcName:"Meduza",
+     films:[]},
+   { group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"", pending:"Опрос критиков «Афиши» выйдет в конце декабря",
+     src:"https://daily.afisha.ru/cinema/", srcName:"Афиша Daily",
+     films:[]},
+   { cols:[3,0,1,4,6,8,9,5,7,2,10], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Манола Даргис", photo:"img/critics/dargis.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+     src:"https://www.yearendlists.com/2026/manohla-dargis-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
+     films:[
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","Pompei: Below the Clouds","Pompei. Sotto le nuvole","Gianfranco Rosi"],
+
+      ["","Magellan","","Lav Diaz"],
+
+      ["","Miroirs No. 3","","Christian Petzold"],
+
+      ["","My Undesirable Friends: Part II — Exile","","Julia Loktev"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Artificial","","Luca Guadagnino"]]},
+   { cols:[7,0,2,5,4,1,3,6,8,9], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Алисса Уилкинсон", photo:"img/critics/wilkinson.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+     src:"https://www.yearendlists.com/2026/alissa-wilkinson-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
+     films:[
+      ["","Remake","","Ross McElwee"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","My Undesirable Friends: Part II — Exile","","Julia Loktev"],
+
+      ["","Tender Loving Care","","Mike Leigh"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","The History of Concrete","","John Wilson"],
+
+      ["","Blue Heron","","Sophy Romvari"]]},
+   { cols:[5,3,1,4,0,2,6,7,8,9], kind:"outlet", group:"Именные списки", critic:"Time", logo:"img/logos-media/time.webp", logoW:80, logoH:25, person:"Стефани Закарек", photo:"img/critics/zacharek.webp", who:"кинокритик", date:"3 декабря 2026", ranked:true,
+     src:"https://time.com/article/2026/12/03/the-10-best-movies-of-2026/", srcName:"time.com",
+     films:[
+      ["","Paper Tiger","","James Gray"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","Tender Loving Care","","Mike Leigh"],
+
+      ["","Tony","","Matt Johnson"],
+
+      ["","The Only Living Pickpocket in New York","","Noah Segan"],
+
+      ["","Late Fame","","Kent Jones"],
+
+      ["","Epic: Elvis Presley in Concert","","Baz Luhrmann"],
+
+      ["","Young Mothers","Jeunes mères","Jean-Pierre Dardenne, Luc Dardenne"],
+
+      ["","Making Marie Antoinette","","Eleanor Coppola"]]},
+   { cols:[2,3,0,6,8,9,1,5,4,7], kind:"outlet", group:"Сводные опросы критиков", critic:"IndieWire", logo:"img/logos-media/indiewire.webp", logoW:100, logoH:20, who:"опрос 94 критиков", date:"14 декабря 2026", ranked:true,
+     src:"https://www.indiewire.com/features/best-of/best-movies-of-2026-critics-poll-best-films-performances-1235235627/", srcName:"indiewire.com",
+     films:[
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Possible Love","","Lee Chang-dong"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","La bola negra","","Javier Calvo, Javier Ambrossi"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","Paper Tiger","","James Gray"],
+
+      ["","Tender Loving Care","","Mike Leigh"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"]]},
+   { cols:[1,2,4,3,5,6,0,7,8,9], kind:"outlet", group:"Издания", critic:"Cahiers du cinéma", logo:"img/logos-media/cahiers.webp", logoW:79, logoH:25, logoBg:"#f8da13", who:"редакция журнала", date:"27 ноября 2026", ranked:true,
+     src:"https://www.yearendlists.com/2026/cahiers-du-cinema-top-10-films-of-2026", srcName:"Year-End Lists",
+     films:[
+      ["","A Man of His Time","Notre salut","Emmanuel Marre"],
+
+      ["","Dao","","Alain Gomis"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","The Mastermind","","Kelly Reichardt"],
+
+      ["","Ella McCay","","James L. Brooks"],
+
+      ["","Marie Madeleine","","Gessica Généus"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","The Unknown","L'Inconnue","Arthur Harari"],
+
+      ["","Hope","Hopeu","Na Hong-jin"],
+
+      ["","Thanks for Coming","Merci d'être venu","Alain Cavalier"]]},
+   { kind:"outlet", group:"Сводные опросы критиков", critic:"CriticsTop10", logo:"img/logos-media/ct10.webp", logoW:62, logoH:32, who:"сводка 436 годовых десяток критиков (на 16 декабря, список ещё растёт)", date:"16 декабря 2026",
+     src:"https://criticstop10.com/best-movies-of-2026/", srcName:"criticstop10.com",
+     films:[
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","Possible Love","","Lee Chang-dong"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","Blue Heron","","Sophy Romvari"],
+
+      ["","Tender Loving Care","","Mike Leigh"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"],
+
+      ["","Chronovisor","","Jack Auen, Kevin Walker"],
+
+      ["","Paper Tiger","","James Gray"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","Teenage Sex and Death at Camp Miasma","","Jane Schoenbrun"],
+
+      ["","The Invite","","Olivia Wilde"],
+
+      ["","Everytime","","Sandra Wollner"],
+
+      ["","Dry Leaf","",""],
+
+      ["","Maddie's Secret","",""],
+
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","Project Hail Mary","","Phil Lord, Christopher Miller"],
+
+      ["","Nirvanna the Band the Show the Movie","","Matt Johnson"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","The Debut","","Jesse Eisenberg"],
+
+      ["","The Dreamed Adventure","","Valeska Grisebach"],
+
+      ["","Remake","","Ross McElwee"],
+
+      ["","Club Kid","","Jordan Firstman"],
+
+      ["","Obsession","","Curry Barker"],
+
+      ["","Coyote vs. Acme","","Dave Green"],
+
+      ["","La bola negra","","Javier Calvo, Javier Ambrossi"],
+
+      ["","The History of Concrete","","John Wilson"],
+
+      ["","Primetime","","Lance Oppenheim"],
+
+      ["","Clarissa","","Arie Esiri, Chuko Esiri"],
+
+      ["","Minotaur","","Andrey Zvyagintsev"],
+
+      ["","Digger","","Alejandro G. Iñárritu"],
+
+      ["","Josephine","","Beth de Araújo"],
+
+      ["","Wildwood","","Travis Knight"],
+
+      ["","Miroirs No. 3","","Christian Petzold"],
+
+      ["","Your Mother Your Mother Your Mother","","Bassam Tariq"],
+
+      ["","28 Years Later: The Bone Temple","","Nia DaCosta"],
+
+      ["","Mouse","",""],
+
+      ["","Rose of Nevada","","Mark Jenkin"],
+
+      ["","The Drama","","Kristoffer Borgli"],
+
+      ["","Disclosure Day","","Steven Spielberg"],
+
+      ["","Artificial","","Luca Guadagnino"],
+
+      ["","Our Land","Nuestra tierra","Lucrecia Martel"],
+
+      ["","A. Rimbaud","",""],
+
+      ["","The Samurai and the Prisoner","",""],
+
+      ["","Backrooms","","Kane Parsons"],
+
+      ["","The Further Mis-Adventures of Cliff Booth","","David Fincher"],
+
+      ["","Kontinental '25","","Radu Jude"],
+
+      ["","I Love Boosters","","Boots Riley"],
+
+      ["","Fjord","","Cristian Mungiu"]]},
+   { kind:"outlet", group:"Сводные опросы критиков", critic:"Sight and Sound", logo:"img/logos-media/sightsound.webp", logoW:80, logoH:25, who:"опрос 132 критиков (BFI)", date:"2 декабря 2026",
+     src:"https://www.bfi.org.uk/sight-and-sound/polls/50-best-films-2026", srcName:"bfi.org.uk",
+     films:[
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","Possible Love","","Lee Chang-dong"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"],
+
+      ["","Tender Loving Care","","Mike Leigh"],
+
+      ["","Teenage Sex and Death at Camp Miasma","","Jane Schoenbrun"],
+
+      ["","The Invite","","Olivia Wilde"],
+
+      ["","La bola negra","","Javier Calvo, Javier Ambrossi"],
+
+      ["","Everytime","","Sandra Wollner"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","Blue Heron","","Sophy Romvari"],
+
+      ["","Obsession","","Curry Barker"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","Minotaur","","Andrey Zvyagintsev"],
+
+      ["","The Dreamed Adventure","","Valeska Grisebach"],
+
+      ["","Backrooms","","Kane Parsons"],
+
+      ["","Coyote vs. Acme","","Dave Green"],
+
+      ["","Chronovisor","","Kevin Walker, Jack Auen"],
+
+      ["","Rose of Nevada","","Mark Jenkin"],
+
+      ["","Digger","","Alejandro G. Iñárritu"],
+
+      ["","The Secret Agent","O Agente Secreto","Kleber Mendonça Filho"],
+
+      ["","Dao","","Alain Gomis"],
+
+      ["","I See Buildings Fall Like Lightning","","Clio Barnard"],
+
+      ["","Paper Tiger","","James Gray"],
+
+      ["","Queen at Sea","","Lance Hammer"],
+
+      ["","The Unknown","L'Inconnue","Arthur Harari"],
+
+      ["","My Undesirable Friends: Part II — Exile","","Julia Loktev"],
+
+      ["","Everybody Digs Bill Evans","","Grant Gee"],
+
+      ["","Nirvanna the Band the Show the Movie","","Matt Johnson"],
+
+      ["","A Day in the Life of Jo: Chapter Phaedra","","Jacqueline Lentzou"],
+
+      ["","28 Years Later: The Bone Temple","","Nia DaCosta"],
+
+      ["","Castration Movie Chapter iii.ii Junior Ghosts – Premorphic Drift","","Louise Weard"],
+
+      ["","The Beloved","El ser querido","Rodrigo Sorogoyen"],
+
+      ["","Life of Jorge Luis Borges","","Mariano Llinás"],
+
+      ["","Club Kid","","Jordan Firstman"],
+
+      ["","Disclosure Day","","Steven Spielberg"],
+
+      ["","Project Hail Mary","","Phil Lord, Christopher Miller"],
+
+      ["","Resident Evil","","Zach Cregger"],
+
+      ["","Two Prosecutors","","Sergei Loznitsa"],
+
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","Wildwood","","Travis Knight"],
+
+      ["","The Drama","","Kristoffer Borgli"],
+
+      ["","The Christophers","","Steven Soderbergh"],
+
+      ["","I Love Boosters","","Boots Riley"],
+
+      ["","My Wife Cries","","Angela Schanelec"],
+
+      ["","Clarissa","","Arie Esiri, Chuko Esiri"],
+
+      ["","The Diary of a Chambermaid","","Radu Jude"],
+
+      ["","Rose","","Markus Schleinzer"]]},
+   { kind:"outlet", group:"Издания", critic:"The Guardian", logo:"img/logos-media/guardian.webp", logoW:78, logoH:26, logoBg:"#1c2c62", who:"кинокритики газеты, британский прокат 2026 года", date:"", pending:"Британский список вышел (№1 — «Минотавр»), полный текст пока не нашёлся в открытом доступе",
+     src:"https://kiosknews.app/article/9f54b727cd79dd97", srcName:"The Guardian",
+     films:[]},
+   { kind:"outlet", group:"Издания", critic:"BBC Culture", logo:"img/logos-media/bbc.webp", logoW:90, logoH:22, logoBg:"#c00001", who:"Николас Барбер и Кэрин Джеймс", date:"12 декабря 2026", ranked:true,
+     src:"https://www.yearendlists.com/2026/bbc-culture-the-26-best-films-of-2026", srcName:"Year-End Lists (оригинал — bbc.com)",
+     films:[
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Primetime","","Lance Oppenheim"],
+
+      ["","Artificial","","Luca Guadagnino"],
+
+      ["","Elsinore","","Simon Stone"],
+
+      ["","The Debut","","Jesse Eisenberg"],
+
+      ["","Possible Love","","Lee Chang-dong"],
+
+      ["","La bola negra","","Javier Calvo, Javier Ambrossi"],
+
+      ["","Backrooms","","Kane Parsons"],
+
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","Wildwood","","Travis Knight"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","Digger","","Alejandro G. Iñárritu"],
+
+      ["","Minotaur","","Andrey Zvyagintsev"],
+
+      ["","Josephine","","Beth de Araújo"],
+
+      ["","The Invite","","Olivia Wilde"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","Nirvanna the Band the Show the Movie","","Matt Johnson"],
+
+      ["","The Sheep Detectives","","Kyle Balda"],
+
+      ["","28 Years Later: The Bone Temple","","Nia DaCosta"],
+
+      ["","My Father's Shadow","","Akinola Davies Jr."],
+
+      ["","Wuthering Heights","","Emerald Fennell"],
+
+      ["","Project Hail Mary","","Phil Lord, Christopher Miller"],
+
+      ["","Dead Man's Wire","","Gus Van Sant"],
+
+      ["","The Drama","","Kristoffer Borgli"]]},
+   { kind:"outlet", group:"Именные списки", critic:"The New Yorker", logo:"img/logos-media/newyorker.webp", logoW:91, logoH:22, person:"Ричард Броди", photo:"img/critics/richard-brody.webp", who:"кинокритик", date:"4 декабря 2026", ranked:true,
+     src:"https://www.yearendlists.com/2026/richard-brody-the-best-movies-of-2026", srcName:"Year-End Lists (оригинал — newyorker.com)",
+     films:[
+      ["","Filipiñana","","Rafael Manuel"],
+
+      ["","Paper Tiger","","James Gray"],
+
+      ["","Teenage Sex and Death at Camp Miasma","","Jane Schoenbrun"],
+
+      ["","Blue Heron","","Sophy Romvari"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Fast","","Rob Tregenza"],
+
+      ["","Dreams in Nightmares","","Shatara Michelle Ford"],
+
+      ["","Erupcja","","Pete Ohs"],
+
+      ["","Fiume o morte!","","Igor Bezinović"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"],
+
+      ["","What Does That Nature Say to You","","Hong Sang-soo"],
+
+      ["","Zi","","Kogonada"],
+
+      ["","Natchez","","Suzannah Herbert"],
+
+      ["","Remake","","Ross McElwee"],
+
+      ["","Bitter Christmas","Amarga Navidad","Pedro Almodóvar"],
+
+      ["","Yes","","Nadav Lapid"],
+
+      ["","Lost Chapters","","Lorena Alvarado"],
+
+      ["","The History of Concrete","","John Wilson"],
+
+      ["","Wild Inside","","Penny Lane"],
+
+      ["","I Love Boosters","","Boots Riley"]]}]},
  { year:2025, season:"2025-26", order:[0,1,2,3,4,11, 9,10,6, 7,8,5], lists:[
    { cols:[1,5,0,7,2,3,6,4,8,9], group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:96, logoH:21, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"26 декабря 2025", ranked:true,
      src:"https://meduza.io/feature/2025/12/26/10-luchshih-filmov-2025-goda-kinokritik-meduzy-anton-dolin-uzhe-podvel-itogi", srcName:"Meduza",
