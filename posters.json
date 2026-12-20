@@ -9616,11 +9616,6 @@
    "imdb": "tt39163244",
    "tmdb": 1596324
   },
-  "s26_ifigo": {
-   "poster": "https://image.tmdb.org/t/p/w500/v8Bcs5kC5EtKmFMomBv5BAB5SRi.jpg",
-   "imdb": "tt39151344",
-   "tmdb": 1596248
-  },
   "s26_alienpreg": {
    "poster": null,
    "imdb": null,
@@ -9823,12 +9818,6 @@
    "poster": "https://image.tmdb.org/t/p/w500/f9eRzaSG6W98i9sZhyT77LVsawF.jpg",
    "imdb": "tt39382895",
    "tmdb": 1616130
-  },
-  "b26_everythingever": {
-   "poster": "https://image.tmdb.org/t/p/w500/oFiudghfudYUtW3yHgvv82xgoXP.jpg",
-   "imdb": "tt6710474",
-   "tmdb": 545611,
-   "kp": "1322324"
   },
   "b26_allegropastell": {
    "poster": "https://image.tmdb.org/t/p/w500/xG8Md5Z0WNIPinElXFvhDoahSfC.jpg",
@@ -12520,12 +12509,6 @@
    "imdb": null,
    "tmdb": null
   },
-  "s23_joyland": {
-   "poster": "https://image.tmdb.org/t/p/w500/7FGZSyhKDJIOeldiKChzSe50Ac6.jpg",
-   "imdb": "tt19719976",
-   "tmdb": 962571,
-   "kp": "4918260"
-  },
   "s23_prettybabybroo": {
    "poster": "https://image.tmdb.org/t/p/w500/mp1UYL6Z8A5aMbQQKxyWPWwNJkU.jpg",
    "imdb": "tt19121796",
@@ -12535,24 +12518,6 @@
    "poster": "https://image.tmdb.org/t/p/w500/1ksxdRaNfsLMr6ml9s3sFfUk4ej.jpg",
    "imdb": "tt10850264",
    "tmdb": 949808
-  },
-  "s23_theeightmounta": {
-   "poster": "https://image.tmdb.org/t/p/w500/lOGfgV0let9UuoAh9BKjGCjRQOc.jpg",
-   "imdb": "tt14641542",
-   "tmdb": 803700,
-   "kp": "4480214"
-  },
-  "s23_limmensita": {
-   "poster": "https://image.tmdb.org/t/p/w500/ctrNy9ZmSgbW9yl6R8FRqQ9R8Vz.jpg",
-   "imdb": "tt13051724",
-   "tmdb": 770724,
-   "kp": "1411372"
-  },
-  "s23_otherpeoplesch": {
-   "poster": "https://image.tmdb.org/t/p/w500/9KLnWjUzfGQQO1rgIR90lVts6PO.jpg",
-   "imdb": "tt15403712",
-   "tmdb": 803694,
-   "kp": "4674626"
   },
   "s23_aliensabducted": {
    "poster": "https://image.tmdb.org/t/p/w500/sfKcSlQddk0LsLqMeh9mdkcboD.jpg",
@@ -12613,12 +12578,6 @@
    "imdb": "tt8096846",
    "tmdb": 587384,
    "kp": "1186008"
-  },
-  "b23_tar": {
-   "poster": "https://image.tmdb.org/t/p/w500/bLRB0h2qaHOIIWuy6WtXeaUy0jN.jpg",
-   "imdb": "tt14444726",
-   "tmdb": 817758,
-   "kp": "4511218"
   },
   "b23_easternfront": {
    "poster": "https://image.tmdb.org/t/p/w500/f8uC0xqTzYjwQqcW6dfMA70Avn5.jpg",
@@ -18765,6 +18724,47 @@
    "imdb": "tt17162390",
    "tmdb": 926977,
    "kp": "4858978"
+  },
+  "4480214": {
+   "poster": "https://image.tmdb.org/t/p/w500/lOGfgV0let9UuoAh9BKjGCjRQOc.jpg",
+   "imdb": "tt14641542",
+   "tmdb": 803700,
+   "kp": "4480214"
+  },
+  "4918260": {
+   "poster": "https://image.tmdb.org/t/p/w500/7FGZSyhKDJIOeldiKChzSe50Ac6.jpg",
+   "imdb": "tt19719976",
+   "tmdb": 962571,
+   "kp": "4918260"
+  },
+  "1411372": {
+   "poster": "https://image.tmdb.org/t/p/w500/ctrNy9ZmSgbW9yl6R8FRqQ9R8Vz.jpg",
+   "imdb": "tt13051724",
+   "tmdb": 770724,
+   "kp": "1411372"
+  },
+  "4674626": {
+   "poster": "https://image.tmdb.org/t/p/w500/9KLnWjUzfGQQO1rgIR90lVts6PO.jpg",
+   "imdb": "tt15403712",
+   "tmdb": 803694,
+   "kp": "4674626"
+  },
+  "4511218": {
+   "poster": "https://image.tmdb.org/t/p/w500/bLRB0h2qaHOIIWuy6WtXeaUy0jN.jpg",
+   "imdb": "tt14444726",
+   "tmdb": 817758,
+   "kp": "4511218"
+  },
+  "1322324": {
+   "poster": "https://image.tmdb.org/t/p/w500/oFiudghfudYUtW3yHgvv82xgoXP.jpg",
+   "imdb": "tt6710474",
+   "tmdb": 545611,
+   "kp": "1322324"
+  },
+  "4839454": {
+   "poster": "https://image.tmdb.org/t/p/w500/v8Bcs5kC5EtKmFMomBv5BAB5SRi.jpg",
+   "imdb": "tt39151344",
+   "tmdb": 1596248
   }
  },
  "generated": "2026-12-20T14:30:06.565Z",
