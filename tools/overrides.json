@@ -27,5 +27,26 @@
  "cr_thefuturetense": {
   "imdb": "tt22023550",
   "tmdb": 1019425
+ },
+ "cr_skazka": {
+  "imdb": "tt21227108"
+ },
+ "cr_bolshiezmeiullikale": {
+  "imdb": "tt24071244"
+ },
+ "cr_eami": {
+  "imdb": "tt10865174"
+ },
+ "cr_ekspress": {
+  "imdb": "tt21105576"
+ },
+ "cr_xingzhehechu": {
+  "tmdb": 1052427
+ },
+ "cr_rigetexodus": {
+  "tv": 4267
+ },
+ "cr_licoricepizza": {
+  "imdb": "tt11271038"
  }
 }
