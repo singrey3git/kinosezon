@@ -616,7 +616,7 @@ var CRITICS=[
       ["","Poor Things","","Yorgos Lanthimos"],
       ["","The Boy and the Heron","Kimitachi wa dou ikiru ka","Hayao Miyazaki"],
       ["","Maestro","","Bradley Cooper"]]},
-   { kind:"outlet", group:"Именные списки", critic:"The New Yorker", logo:"img/logos-media/newyorker.webp", logoW:91, logoH:22, person:"Ричард Броди", photo:"img/critics/brody.webp", who:"кинокритик", date:"декабрь 2023", ranked:true,
+   { kind:"outlet", group:"Именные списки", critic:"The New Yorker", logo:"img/logos-media/newyorker.webp", logoW:91, logoH:22, person:"Ричард Броди", photo:"img/critics/richard-brody.webp", who:"кинокритик", date:"декабрь 2023", ranked:true,
      src:"https://filmcomment.com/best-films-of-2023-individual-ballots", srcName:"Film Comment — годовой бюллетень Броди (сам список в newyorker.com — по подписке)",
      films:[
       ["","Killers of the Flower Moon","","Martin Scorsese"],
