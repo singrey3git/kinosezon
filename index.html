@@ -118,10 +118,12 @@ h1 .kicker{display:block;font:600 clamp(12px,1.4vw,14px)/1.2 var(--f-mono);lette
   border:3px solid var(--ec);background:var(--surface);border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;z-index:2;
   transition:box-shadow .2s}
 .wnode.k-fest{border-radius:30%}
-.cnode{position:absolute;width:var(--ns);height:var(--ns);margin:calc(var(--ns) / -2) 0 0 calc(var(--ns) / -2);border:3px solid var(--fg);background:var(--surface);
-  border-radius:6px;display:grid;place-items:center;color:var(--fg);z-index:2;text-decoration:none;transition:box-shadow .2s}
-.cnode:hover,.cnode:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg);outline:none}
-.cnode.soon{opacity:.55;border-style:dashed}
+.cnode{position:absolute;width:calc(var(--ns) * 1.15);height:calc(var(--ns) * 1.15);margin:calc(var(--ns) * -.575) 0 0 calc(var(--ns) * -.575);
+  display:block;color:var(--fg);z-index:2;text-decoration:none}
+.cnode .ctri{width:100%;height:100%;display:block;overflow:visible;transition:filter .2s}
+.cnode:hover .ctri,.cnode:focus-visible .ctri{filter:drop-shadow(0 0 0 var(--bg)) drop-shadow(0 0 3px color-mix(in srgb,var(--fg) 60%,transparent))}
+.cnode:focus-visible{outline:none}
+.cnode.soon{opacity:.55}.cnode.soon polygon{stroke-dasharray:5 4}
 a.cnode{touch-action:none;cursor:grab}a.cnode.dragging{cursor:grabbing;z-index:5}
 .wnode.soon{opacity:.55;border-style:dashed}
 .tile .soon-card{aspect-ratio:2/3;border-radius:4px;border:2px dashed color-mix(in srgb,var(--ec) 60%,var(--line));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted)}
@@ -886,7 +888,7 @@ function critDays(){ const Y=critOfY0(); if(!Y) return [];
   const loose=pts.filter(p=>!p.t); loose.forEach((p,k)=>{ p.t=Date.UTC(Y0,11,1)+(k+0.5)/loose.length*31*864e5; });   // дата не известна — раскладываем по декабрю
   return pts; }
 function critNodeHTML(){
-  const Y=critOfY0(), icon=`<svg viewBox="0 0 24 24" width="52%" height="52%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`;
+  const Y=critOfY0(), icon=`<svg class="ctri" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 46,44 2,44" fill="var(--surface)" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/><path d="M17 26h14M15 32h18M13 38h22" stroke="var(--fg)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   const lab=`<span class="wlabel">Списки критиков<small>${Y?plural(Y.lists.length,"список","списка","списков"):"в декабре "+Y0}</small></span>`;
   return Y ? `<a class="cnode" draggable="false" href="#spiski/${Y.year}" aria-label="Лучшие фильмы ${Y.year} года: списки критиков">${icon}${lab}</a>`
            : `<span class="cnode soon" title="Списки ${Y0} года появятся в декабре">${icon}${lab}</span>`;
@@ -986,6 +988,7 @@ function geom(){
   MWT.forEach((w,k)=>MC.push(MC[k]+w));
   g.warp=u=>{ const k=u<MB[1]?0:u>=MB[14]?14:MB.findIndex((b,j)=>u>=b&&u<MB[j+1]); return (MC[k]+MWT[k]*(u-MB[k])/(MB[k+1]-MB[k]))/MC[15]; };
   g.lineX=u=>g.padX+g.warp(u)*(g.Wl-2*g.padX);
+  g.hwL=u=>(2+clamp01(g.warp(u))*12.5)*k;
   g.linePt=u=>[g.lineX(u), g.ay];
   const its=EVENTS.map((e,i)=>({e,i,t:uOf(mid(e))}));
   g.ring=its.map(x=>({...x})); g.line=its.map(x=>({...x,t:g.lineX(x.t)}));
@@ -1045,7 +1048,7 @@ function drawFrame(m){
   let s="";
   for(let k=0;k<15;k++){
     const u0=uOf(mStart(k)), u1=Math.min(UMAX,uOf(mStart(k+1))), n=12, out=[], inn=[];
-    for(let j=0;j<=n;j++){ const u=u0+(u1-u0)*j/n, [x,y]=P(u,m), [nx,ny]=normalAt(u,m), w=g.hw(u);
+    for(let j=0;j<=n;j++){ const u=u0+(u1-u0)*j/n, [x,y]=P(u,m), [nx,ny]=normalAt(u,m), w=lerp(g.hw(u),g.hwL(u),local(u,m));
       out.push(f1(x+nx*w)+","+f1(y+ny*w)); inn.push(f1(x-nx*w)+","+f1(y-ny*w)); }
     const op=(0.2+0.55*((u0+u1)/2/UMAX)).toFixed(2);
     s+=`<polygon points="${out.join(" ")} ${inn.reverse().join(" ")}" fill="color-mix(in srgb,var(${SEASON[SEASON_OF[k%12]][1]}) 50%,var(--spiral))" fill-opacity="${op}" stroke="var(--surface)" stroke-width="1.4" stroke-linejoin="round"/>`;
