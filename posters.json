@@ -19264,8 +19264,26 @@
    "poster": "https://image.tmdb.org/t/p/w500/vzg6c0i8ewh6lV1SRqFpNlQN9OS.jpg",
    "imdb": "tt34383611",
    "tmdb": 1403843
+  },
+  "cr_isgodis": {
+   "poster": "https://image.tmdb.org/t/p/w500/rCYQGHdoz7qwYsb6wXETJfUfDLX.jpg",
+   "imdb": "tt34379307",
+   "tmdb": 1380316,
+   "ru": "Есть ли бог?"
+  },
+  "cr_manontherun": {
+   "poster": "https://image.tmdb.org/t/p/w500/6wHOJ6pAkj0RWCZx8U4dqsrlQpa.jpg",
+   "imdb": "tt26931594",
+   "tmdb": 1260643
+  },
+  "cr_shaunthesheepthebeas": {
+   "poster": "https://image.tmdb.org/t/p/w500/lND7rSounD24SQcBFCCd0VOGgXN.jpg",
+   "imdb": "tt36841161",
+   "tmdb": 1477104,
+   "ru": "Барашек Шон и Чудище лохматое",
+   "kp": "7918531"
   }
  },
- "generated": "2026-12-20T19:41:13.338Z",
+ "generated": "2026-12-20T19:56:34.732Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
