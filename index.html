@@ -336,6 +336,11 @@ footer{color:var(--muted);font-size:13px;line-height:1.5;border-top:1px solid va
 footer h4{margin:0 0 6px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
 footer p{margin:0 0 8px}
 @media (max-width:760px){footer{grid-template-columns:1fr}}
+.lang{display:flex;gap:2px;justify-content:flex-end;font:700 12px var(--f-mono);letter-spacing:.06em}
+.lang[hidden]{display:none}
+.lang a{color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+.lang a:hover{color:var(--fg);border-color:var(--line)}
+.lang a[aria-current="true"]{background:var(--fg);color:var(--bg)}
 .season-sw{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
 /* все переключатели — справа: сезон и режим в одной колонке, в барах — у правого края */
 .top-ctl{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;gap:12px;padding-top:22px}
@@ -640,6 +645,7 @@ dialog.fb{width:min(520px,calc(100vw - 32px))}
       <p class="lede">Проследите путь фильмов от первых фестивальных показов до главных кинопремий.</p>
     </div>
     <div class="top-ctl">
+      <nav class="lang" aria-label="Language / Язык" hidden><a id="lang-ru" href="./" hreflang="ru" lang="ru">RU</a><a id="lang-en" href="en/" hreflang="en" lang="en">EN</a></nav>
       <div class="ss-nav" role="group" aria-label="Сезон"><button class="ss-arr" data-season-step="-1" aria-label="Предыдущий сезон">‹</button><span id="season-chips"></span><button class="ss-arr" data-season-step="1" aria-label="Следующий сезон">›</button></div>
       <div class="seg" role="group" aria-label="Режим">
         <button id="m-films" data-mode="films" aria-pressed="false">Фильмы сезона</button>
@@ -790,6 +796,8 @@ for (const e of EVENTS){
   }
 }
 }
+/* английская версия сайта (en/index.html собирается из этой страницы скриптом tools/build-en.mjs) */
+const EN=document.documentElement.lang==="en";
 function film(id){ const r=FILMS[id]; if(!r) return null; return {id, ru:r[0], orig:r[1], en:r[2], dir:r[3], kp:/^\d+$/.test(id)?id:null}; }
 function evLevel(fid, eid){ return Math.max(0,...(PATH[fid]||[]).filter(p=>p.ev===eid).map(p=>p.lvl)); }
 function firstEvent(fid){ const p=(PATH[fid]||[]).map(x=>EV[x.ev].i).sort((a,b)=>a-b)[0]; return EVENTS[p??0]; }
@@ -1335,7 +1343,7 @@ function otherPills(fid, exceptEv){
   return (PATH[fid]||[]).filter(p=>p.ev!==exceptEv && p.lvl>=1).sort((a,b)=>EV[a.ev].i-EV[b.ev].i)
     .map(p=>`<span class="pill${p.lvl<2?" out":""}">${esc(EV[p.ev].name)}: ${esc(p.text)}</span>`).join("");
 }
-const plural=(n,a,b,c)=>{const m10=n%10,m100=n%100;return n+" "+(m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c)};
+const plural=(n,a,b,c)=>{ if(EN) return n+" "+(n===1?a:b); const m10=n%10,m100=n%100;return n+" "+(m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c)};
 /* «Другие программы»: у каждой секции фестиваля — её призы и весь состав, у победителей плашка на постере.
    Группа призов привязывается к секции, если совпадает название и больше половины её победителей есть в составе этой секции;
    остальные (сквозные) призы — «Золотая камера», ФИПРЕССИ, независимые жюри — идут отдельным блоком «Другие призы». */
@@ -1610,7 +1618,7 @@ function crFilm(r, SS=S){
   for(const [id,f] of Object.entries(SS.films)) if(hit(f)) return id;
   for(const x of SEASONS.filter(x=>x!==SS).sort((a,b)=>Math.abs(a.y0-SS.y0)-Math.abs(b.y0-SS.y0)))
     for(const [id,f] of Object.entries(x.films)) if(hit(f) && dirOk(r[3],f[3])) return id;
-  const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[r[0]||r[1],r[1],r[2]||"",r[3]]; return id;
+  const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[(EN?r[2]:r[0])||r[1],r[1],r[2]||"",r[3]]; return id;
 }
 /* в каких списках года стоит фильм: fid → [{Y, L}] (считается один раз) */
 let CR_IDX=null;
@@ -1729,7 +1737,7 @@ function otherSeasonsHTML(fid, alone){
 function openFilm(fid){
   const f=film(fid), path=(PATH[fid]||[]).slice().sort((a,b)=>EV[a.ev].i-EV[b.ev].i||b.lvl-a.lvl);
   document.getElementById("dlg-body").innerHTML=`<div class="dlg-top"><button class="close" id="dlg-close" aria-label="Закрыть">×</button></div><div class="card"><div class="card-l">${poster(f,{lg:true})}</div>
-    <div><h3>${esc(f.ru)}</h3><p class="orig">${esc(f.orig)}${f.en&&f.en!==f.orig?" · "+esc(f.en):""}</p>
+    <div><h3>${esc(f.ru)}</h3><p class="orig">${EN?(f.orig!==f.ru?esc(f.orig):""):esc(f.orig)+(f.en&&f.en!==f.orig?" · "+esc(f.en):"")}</p>
       <p style="margin:8px 0 0">${esc(f.dir)}</p>
       <div class="links">${f.kp?`<a href="https://www.kinopoisk.ru/film/${f.kp}/" target="_blank" rel="noopener">Кинопоиск ↗</a>`:`<a href="https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(f.orig)}" target="_blank" rel="noopener">Кинопоиск ↗</a>`}
         <a href="https://letterboxd.com/search/films/${encodeURIComponent(f.en||f.orig)}/" target="_blank" rel="noopener">Letterboxd ↗</a>
@@ -1802,7 +1810,12 @@ async function resolveImdb(fid){
     const id=j.results.bindings[0]?.imdb?.value; if(id && /^tt\d+$/.test(id)){ IMDB[fid]=id; store(IMDB_KEY,IMDB); return id; } }catch(e){}
   return null;
 }
-const POSTER_KEY="season25-posters-v3";
+const POSTER_KEY="season25-posters-v3"+(EN?"-en":"");
+/* переключатель языка: та же страница сайта (тот же #адрес) на другом языке */
+(function(){ const ru=document.getElementById("lang-ru"), en=document.getElementById("lang-en"); if(!ru||!en) return;
+  const p=location.pathname, base=EN ? p.replace(/en\/(index\.html)?$/,"") : p.replace(/[^/]*$/,"");
+  const set=()=>{ ru.href=base+location.hash; en.href=base+"en/"+location.hash; };
+  (EN?en:ru).setAttribute("aria-current","true"); set(); addEventListener("hashchange",set); })();
 let pcache={}; try{pcache=JSON.parse(localStorage.getItem(POSTER_KEY)||"{}")}catch(e){}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const WAPI=(lang)=>`https://${lang}.wikipedia.org/w/api.php?format=json&origin=*&action=query&prop=pageimages|description&piprop=thumbnail&pithumbsize=500&pilicense=any&redirects=1`;
@@ -1846,7 +1859,7 @@ async function loadPosters(){
   const show=(phase)=>{ status.textContent=`Постеры: найдено ${all.length-todo().length} из ${all.length}${phase?" · "+phase:""}`; };
   // 0. Заранее собранный файл posters.json (лежит рядом со страницей на GitHub Pages; собирается скриптом через TMDB)
   if(location.protocol!=="file:") try{ const r=await fetch("posters.json",{cache:"no-cache"}); if(r.ok){ const pj=await r.json(); let n=0;
-    Object.entries(pj.films||{}).forEach(([fid,x])=>{ if(!FILMS[fid]) return; if(x.imdb && !IMDB[fid]) IMDB[fid]=x.imdb; if(x.poster){ pcache[fid]=x.poster; n++; } });
+    Object.entries(pj.films||{}).forEach(([fid,x])=>{ if(!FILMS[fid]) return; if(x.imdb && !IMDB[fid]) IMDB[fid]=x.imdb; const px=(EN&&x.posterEn)||x.poster; if(px){ pcache[fid]=px; n++; } });
     store(IMDB_KEY,IMDB); store(POSTER_KEY,pcache);
     if(n){ const c=document.getElementById("tmdb-credit"); if(c) c.hidden=false; } } }catch(e){}
   show("ищу на Кинопоиске…"); paintAll();

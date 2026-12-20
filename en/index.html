@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* TV-режим (приложение для Google TV или ?tv=1): макет 1280 px, управление пультом */
+(function(){ if(!(/KinosezonTV/.test(navigator.userAgent)||/[?&]tv=1/.test(location.search))) return;
+  document.documentElement.classList.add("tv");
+  document.documentElement.setAttribute("data-theme","light");   /* Google TV всегда в тёмном режиме — на проекторе показываем светлый сайт */
+  var v=document.querySelector('meta[name="viewport"]'); if(/KinosezonTV/.test(navigator.userAgent)&&v) v.setAttribute("content","width=1280");
+  document.write('<link rel="stylesheet" href="tv/tv.css"><script src="tv/tv.js" defer><\/script>'); })();</script>
+<title>World Film Season — winners of film festivals and awards 2022–2027</title>
+<meta name="description" content="Five festivals. Five awards. Hundreds of stories. Follow films from their first festival screenings to the biggest film awards: Sundance, Berlinale, Cannes, Venice, Toronto and the Oscars. Seasons 2022/23 to 2026/27.">
+<link rel="canonical" href="https://kinosezon.org/en/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Yandex.Metrika counter: только на kinosezon.org, не в локальных копиях и превью -->
+<script type="text/javascript">
+  if (/(^|\.)kinosezon\.org$/.test(location.hostname)) {
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114178241', 'ym');
+    ym(114178241, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  }
+</script>
+<!-- /Yandex.Metrika counter -->
+<meta name="theme-color" content="#171b21">
+<meta name="google-site-verification" content="rFNDxpE6IWLG4Y-aFavrZwnYyQ-9Ldxxel5hqJjDOoI">
+<meta name="yandex-verification" content="b40a3352082a970b">
+<meta name="yandex-verification" content="070c849f2d52c844">
+<!-- превью ссылки в мессенджерах и соцсетях -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Film Season">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kinosezon.org/en/">
+<meta property="og:title" content="World Film Season — how films travel from festivals to the Oscars">
+<meta property="og:description" content="Sundance, Berlinale, Cannes, Venice and Toronto — and the five main awards: Critics' Choice, Golden Globes, BAFTA, Actor Awards and the Oscars. Five seasons, thousands of films.">
+<meta property="og:image" content="https://kinosezon.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The film season spiral with ten events and festival and award posters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Film Season — how films travel from festivals to the Oscars">
+<meta name="twitter:description" content="Five festivals. Five awards. Hundreds of stories. Follow films from their first festival screenings to the biggest film awards: Sundance, Berlinale, Cannes, Venice, Toronto and the Oscars. Seasons 2022/23 to 2026/27.">
+<meta name="twitter:image" content="https://kinosezon.org/og.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: наверху кольцо года (сезоны, внутренняя орбита — фестивали 2025, внешняя — премии 2026), которое разворачивается в линию; под ним события, фильмы сезона или таблица премий. */
+:root{
+  --bg:#eceef1; --surface:#ffffff; --fg:#13161b; --muted:#5a6370; --line:#d2d7de; --accent:#1b4fd8;
+  --gold:#c49a1c; --gold-ink:#1d1606; --gold-soft:#f5ebc8; --gold-text:#8a6a08; --nobe:#e2e2e2; --dot:#fff; --spiral:#8a9099;
+  --s-winter:#d3dfec; --s-spring:#d5e8c9; --s-summer:#f3e2a8; --s-autumn:#efcfae;
+  --sp-winter:#5d8fc4; --sp-spring:#6fa84f; --sp-summer:#d9a52c; --sp-autumn:#cf6e34;
+  --e-sundance:#ED6F2D; --e-berlin:#EC6270; --e-cannes:#806BBD; --e-venice:#6597CE; --e-toronto:#F2E150;
+  --e-critics:#0B2270; --e-globes:#393835; --e-bafta:#411D7B; --e-actors:#193F3F; --e-oscar:#7E5224;
+  --f-display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.6,.05,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1216; --surface:#171b21; --fg:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#8eaaff;
+  --gold:#d8b13a; --gold-ink:#1d1606; --gold-soft:#3a3220; --gold-text:#e2c25a; --nobe:#3a3a3a; --dot:#fff; --spiral:#9aa1ab;
+  --s-winter:#25384c; --s-spring:#283f2b; --s-summer:#4a3f1d; --s-autumn:#4b3322;
+  --sp-winter:#7fb0e6; --sp-spring:#8ccc68; --sp-summer:#ecc24e; --sp-autumn:#ec8a50;
+  --e-sundance:#F2894F; --e-berlin:#F07C90; --e-cannes:#9C8BD8; --e-venice:#86B3E6; --e-toronto:#F2E150;
+  --e-critics:#6A7FE6; --e-globes:#B8B2A6; --e-bafta:#C07CEB; --e-actors:#4E9A8A; --e-oscar:#C9955A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --surface:#171b21; --fg:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#8eaaff;
+  --gold:#d8b13a; --gold-ink:#1d1606; --gold-soft:#3a3220; --gold-text:#e2c25a; --nobe:#3a3a3a; --dot:#fff; --spiral:#9aa1ab;
+  --s-winter:#25384c; --s-spring:#283f2b; --s-summer:#4a3f1d; --s-autumn:#4b3322;
+  --sp-winter:#7fb0e6; --sp-spring:#8ccc68; --sp-summer:#ecc24e; --sp-autumn:#ec8a50;
+  --e-sundance:#F2894F; --e-berlin:#F07C90; --e-cannes:#9C8BD8; --e-venice:#86B3E6; --e-toronto:#F2E150;
+  --e-critics:#6A7FE6; --e-globes:#B8B2A6; --e-bafta:#C07CEB; --e-actors:#4E9A8A; --e-oscar:#C9955A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 56px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{text-wrap:balance}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+
+/* шапка */
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--fg);padding-bottom:12px}
+h1{font:700 clamp(32px,5.6vw,54px)/.95 var(--f-display);text-transform:uppercase;margin:0}
+.lede{color:var(--muted);margin:6px 0 0;max-width:80ch;text-wrap:pretty}
+h1 .kicker{display:block;font:600 clamp(12px,1.4vw,14px)/1.2 var(--f-mono);letter-spacing:.22em;color:var(--muted);margin-bottom:6px}
+.slogan{margin:10px 0 0;font:600 clamp(18px,2.2vw,24px)/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* ---------- кольцо / линия ---------- */
+.wheel-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 12px 8px}
+.wheel-bar{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.wheel-bar .seg{flex:none;margin-left:auto}
+.wheel-bar .hint{font:12px/1.4 var(--f-mono);color:var(--muted);flex:1 1 auto;min-width:0}
+@media (max-width:640px){.wheel-bar{flex-wrap:wrap}.wheel-bar .hint{flex-basis:100%;order:2}.wheel-bar .seg,.wheel-bar .howto-btn{order:1}}
+.wheel-scroll{overflow-x:auto;overflow-y:hidden}
+.wheel{position:relative;margin:0 auto}
+.wheel-scroll.jumping{overflow:hidden}
+.season-hot{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;z-index:4}
+.season-hot:hover,.season-hot:focus-visible{background:radial-gradient(circle,color-mix(in srgb,var(--fg) 14%,transparent) 0 40%,transparent 70%);outline:none}
+.season-hot[hidden]{display:none}
+.wheel svg.decor{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.wnode{position:absolute;width:var(--ns);height:var(--ns);margin:calc(var(--ns) / -2) 0 0 calc(var(--ns) / -2);
+  border:3px solid var(--ec);background:var(--surface);border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;z-index:2;
+  transition:box-shadow .2s}
+.wnode.k-fest{border-radius:30%}
+.cnode{position:absolute;width:calc(var(--ns) * 1.15);height:calc(var(--ns) * 1.15);margin:calc(var(--ns) * -.575) 0 0 calc(var(--ns) * -.575);
+  display:block;color:var(--fg);z-index:2;text-decoration:none}
+.cnode .ctri{width:100%;height:100%;display:block;overflow:visible;transition:filter .2s}
+.cnode:hover .ctri,.cnode:focus-visible .ctri{filter:drop-shadow(0 0 0 var(--bg)) drop-shadow(0 0 3px color-mix(in srgb,var(--fg) 60%,transparent))}
+.cnode:focus-visible{outline:none}
+.crit-pending{margin:0;min-height:120px;display:flex;align-items:center;padding:0 22px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font:13px/1.4 var(--f-mono)}
+.cnode.soon{opacity:.55}.cnode.soon polygon{stroke-dasharray:5 4}
+a.cnode{touch-action:none;cursor:grab}a.cnode.dragging{cursor:grabbing;z-index:5}
+.wnode.soon{opacity:.55;border-style:dashed}
+.tile .soon-card{aspect-ratio:2/3;border-radius:4px;border:2px dashed color-mix(in srgb,var(--ec) 60%,var(--line));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted)}
+.tile .soon-card .trophy{width:48%;height:auto;aspect-ratio:3/4;border-radius:8px;opacity:.75}
+.tile .soon-card b{font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.chip-sep{width:1px;align-self:stretch;margin:4px 10px;background:var(--line)}
+.ptable th.ph.cur{box-shadow:inset 0 -3px 0 var(--ec)}
+.tsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:120px;min-width:110px;border:2px dashed color-mix(in srgb,var(--line) 70%,var(--muted));border-radius:6px;padding:10px;color:var(--muted);font:12px var(--f-mono);text-align:center}
+.tsoon b{font:600 15px var(--f-display);text-transform:uppercase;color:var(--fg)}
+.tsoon small{font-size:10.5px;margin-top:4px}
+.cat-soon{display:flex;gap:12px;flex-wrap:wrap}
+.cs-card{display:flex;flex-direction:column;gap:4px;justify-content:center;width:160px;aspect-ratio:2/3;max-height:170px;border:2px dashed color-mix(in srgb,var(--ec) 45%,var(--line));border-radius:6px;padding:12px;color:var(--muted);font:12px var(--f-mono)}
+.cs-card b{font:600 18px/1.1 var(--f-display);text-transform:uppercase;color:var(--fg)}
+.st-soon{display:flex;flex-direction:column;gap:6px;border:2px dashed color-mix(in srgb,var(--ec) 55%,var(--line));border-radius:8px;padding:16px 18px;color:var(--muted)}
+.st-soon b{font:700 clamp(20px,2.4vw,28px)/1.05 var(--f-display);text-transform:uppercase;color:var(--fg)}
+.wnode{touch-action:none;cursor:grab}.wnode.dragging{cursor:grabbing;z-index:5}
+.wnode .trophy{width:100%;height:100%;border-radius:inherit;padding:12%}
+.wnode:hover{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ec)}
+.wnode[aria-current="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ec)}
+.wlabel{position:absolute;left:50%;top:50%;width:max-content;max-width:92px;text-align:center;pointer-events:none;
+  transform:translate(calc(-50% + var(--lx,0px)),calc(-50% + var(--ly,0px)));
+  font:600 11.5px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:var(--fg)}
+.wlabel small{display:block;font:500 10px/1.3 var(--f-mono);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:2px}
+.wnode[aria-current="true"] .wlabel{color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.wcenter{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+  pointer-events:none;width:var(--cw,150px)}
+.wcenter .trophy{width:var(--ct,56px);height:calc(var(--ct,56px) * 1.35);border-radius:10px;padding:6%;border:2px solid var(--ec,var(--line))}
+.wcenter b{font:600 15px/1.1 var(--f-display);text-transform:uppercase}
+.wcenter span{font:11px/1.3 var(--f-mono);color:var(--muted)}
+@media (max-width:620px){.wheel.ring .wlabel{display:none}.wcenter b{font-size:13px}}
+@media (max-width:480px){.seg button{padding:6px 9px;font-size:13px}}
+
+/* статуэтка: фото, а пока его нет — эмблема */
+
+/* постер */
+.poster{position:relative;aspect-ratio:2/3;width:100%;max-width:100%;border-radius:4px;overflow:hidden;color:#fff;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;padding:9px;background:#333;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.poster::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art)}
+.poster::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 50%,rgba(0,0,0,.25))}
+.poster .pt,.poster .pf{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.poster .pf{font:500 9px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.poster .pt{font:600 var(--ts,18px)/.98 var(--f-display);text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .35s}
+.poster.has-img img{opacity:1}
+.poster .mark{position:absolute;z-index:2;top:7px;left:7px;background:var(--gold);color:var(--gold-ink);font:600 9.5px/1 var(--f-mono);letter-spacing:.05em;padding:5px 6px;border-radius:3px;text-transform:uppercase;max-width:calc(100% - 14px)}
+.poster.lg{padding:14px}
+.poster.lg .pt{font-size:var(--tsl,34px)}
+
+/* обзор */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--ec);border-radius:6px;padding:10px;cursor:pointer;text-align:left;min-width:0}
+.tile .th{display:flex;align-items:center;gap:8px}
+.tile .th .trophy{width:30px;height:40px;border-radius:5px;border:1px solid var(--line);padding:2px}
+.tile .th .logo{max-width:100%}
+.tile .k{font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.tile .w{font:600 16px/1.1 var(--f-display);text-transform:uppercase}
+.tile .p{font-size:12px;color:var(--muted)}
+.row-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* событие */
+.event{display:flex;flex-direction:column;gap:20px}
+.ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:6px solid var(--ec);padding-top:12px}
+.ev-head .trophy{width:96px;height:128px;border-radius:10px;border:3px solid var(--ec);padding:8px}
+.ev-head .logo{margin-bottom:6px}
+.ev-head h2{font:700 clamp(24px,4vw,38px)/1 var(--f-display);text-transform:uppercase;margin:0;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.ev-head .info{font:13px var(--f-mono);color:var(--muted);display:block;margin-top:4px}
+.ev-nav{display:flex;gap:8px;margin-left:auto}
+.ev-nav button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.ev-nav button:disabled{opacity:.4;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:22px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;cursor:pointer;text-align:left}
+.hero .pz{font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin:0;display:flex;align-items:center;gap:10px}
+.hero .pz .trophy{width:40px;height:52px;border-radius:6px;border:2px solid var(--gold);padding:3px}
+.hero h3{font:700 clamp(28px,5vw,50px)/1 var(--f-display);text-transform:uppercase;margin:8px 0 4px}
+.hero .orig{color:var(--muted);margin:0}
+.hero .dir{margin:10px 0 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font:500 12px var(--f-body);background:var(--gold-soft);border:1px solid var(--gold);padding:3px 9px;border-radius:999px}
+.pill.out{background:transparent;border-color:var(--line);color:var(--muted)}
+@media (max-width:560px){.hero{grid-template-columns:1fr;padding:14px}.hero .poster{max-width:300px}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:7px 14px}
+.shelf>.award{display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:7px;align-content:start}
+.shelf>.award .what{display:flex;align-items:flex-end;min-height:0}
+.shelf>.award .who{padding-bottom:14px}
+@supports not (grid-template-rows:subgrid){.shelf>.award{display:flex;grid-row:auto}.shelf>.award .what{min-height:4em}}
+.award{display:flex;flex-direction:column;gap:7px;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.award .what{font:600 11px/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;border-left:3px solid var(--gold);padding-left:7px;min-height:2.6em}
+.award .t,.film .t{font-weight:600;font-size:13.5px;line-height:1.25}
+.award .who,.film .d{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px 12px}
+.film{display:flex;flex-direction:column;gap:6px;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+@media (prefers-reduced-motion:no-preference){.film .poster,.award .poster,.tile .poster{transition:transform .18s}.film:hover .poster,.award:hover .poster,.tile:hover .poster{transform:translateY(-3px)}}
+@media (max-width:440px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.prog{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+details.prog summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;list-style:none}
+details.prog summary::-webkit-details-marker{display:none}
+details.prog summary b{font:600 16px var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+details.prog summary span{font:12px var(--f-mono);color:var(--muted);margin-left:auto}
+details.prog summary::after{content:"+";font:600 18px var(--f-mono);color:var(--muted)}
+details.prog[open] summary::after{content:"−"}
+details.prog .shelf{padding:4px 14px 16px}
+.progs{display:flex;flex-direction:column;gap:8px}
+.prog-sub{margin:4px 14px 0;font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prog-shelf{padding:6px 14px 12px}
+.honor{list-style:none;margin:0;padding:0}
+.honor li{display:flex;flex-wrap:wrap;gap:4px 12px;border-bottom:1px dashed var(--line);padding:6px 0}
+.honor .h{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:15em}
+.cat{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.cat h3{font:600 20px/1.1 var(--f-display);text-transform:uppercase;margin:0}
+.cat-row{overflow-x:auto;padding-bottom:6px}
+.cat-in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,160px);gap:12px 18px;align-items:start}
+.cat-in.many{justify-content:space-between}
+.cat-in .win{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:6px;padding:8px;cursor:pointer;text-align:left}
+.cat-in .win .lab{font:600 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.cat-in .win .t{font:600 17px/1.15 var(--f-display);text-transform:uppercase;margin-top:4px}
+.cat-in .win .who{font-size:13px;margin-top:6px}
+.cat-in .nom{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-align:left;min-width:0}
+.cat-in .nom .t{font-weight:600;font-size:12.5px;line-height:1.25}
+.cat-in .nom .who{font-size:11.5px;color:var(--muted)}
+
+/* фильмы сезона */
+.fbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.fbar select,.fbar input{font:14px var(--f-body);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.fbar input{flex:1 1 200px;min-width:0}
+.fbar .cnt{font:12px var(--f-mono);color:var(--muted);margin-left:auto}
+.path{display:grid;grid-template-columns:repeat(5,1fr) 3px repeat(5,1fr);gap:2px;height:9px}
+.path i:nth-child(n+6){grid-column-end:span 1}.path i:nth-child(6){grid-column-start:7}
+.path i{border-radius:1.5px;background:var(--nobe)}
+.path i.l1,.path i.l2,.path i.l3{background:var(--ec)}
+.path i.l2,.path i.l3{background-image:radial-gradient(circle at 50% 50%,var(--dot) 0 1.6px,transparent 2.1px)}
+.path i.l1{box-shadow:inset 0 0 0 0 transparent}
+.plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--f-mono);color:var(--muted)}
+.plegend span{display:inline-flex;gap:6px;align-items:center}
+.plegend b{display:inline-block;width:14px;height:9px;border-radius:1.5px;background:var(--fg);opacity:.75}
+.plegend b.lg0{background:var(--nobe);opacity:1}.plegend b.lg2,.plegend b.lg3{background-image:radial-gradient(circle,var(--dot) 0 1.6px,transparent 2.1px)}.plegend b.lg3{height:13px}
+
+/* таблица премий */
+.tbl-note{color:var(--muted);font-size:13.5px;max-width:90ch;margin:0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.ptable{border-collapse:separate;border-spacing:0;min-width:100%}
+.ptable th,.ptable td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle;text-align:center;padding:10px}
+.ptable thead th{text-align:center;background:var(--surface);vertical-align:bottom}
+.ptable thead th.corner{font:600 11px/1.25 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ptable th.ph{border-top:5px solid var(--ec);min-width:128px}
+.phin{display:flex;gap:8px;align-items:flex-end}
+.phin .trophy{width:34px;height:46px;border-radius:5px;border:1px solid var(--line);padding:2px}
+.phin b{display:block;font:600 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:5px}
+.phin span:not(.logo){display:block;font:11px var(--f-mono);color:var(--muted);font-weight:400}
+
+.ptable tbody tr:last-child th,.ptable tbody tr:last-child td{border-bottom:0}
+/* плавающая шапка таблицы: появляется сверху окна, когда настоящая уехала вверх; таблица остаётся в общей прокрутке страницы */
+.thf{position:fixed;top:0;z-index:30;overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.thf.on{opacity:1;transform:none}
+.thf table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.thf .ptable thead th{background:transparent}
+.thf .ptable thead th.corner{position:relative;z-index:2;background:var(--surface)}
+.thf .ptable thead th{padding-top:7px;padding-bottom:7px;border-bottom:0}
+.thf .phin .trophy{display:none}
+.thf .phin{justify-content:center}.thf .phin b{margin-top:0}
+
+.ptable .rowh{position:sticky;left:0;z-index:2;background:var(--surface);min-width:120px;max-width:150px;box-shadow:1px 0 0 var(--line);font:600 14px/1.15 var(--f-display);text-transform:uppercase;text-align:left;vertical-align:middle}
+.ptable .scorerow .rowh,.ptable .scorerow td{border-top:2px solid var(--fg)}
+.ptable tr.grp th{background:var(--bg);padding:8px 10px;text-align:left;border-right:0}
+.ptable tr.grp th span{position:sticky;left:10px;font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+
+.ptable td.empty{color:var(--muted);font:12px var(--f-mono);text-align:center;vertical-align:middle;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--bg) 8px 9px)}
+.tcell{display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:10px;justify-content:center}
+.tcard{display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;cursor:pointer;text-align:center;min-width:0}
+.tcard .poster{padding:6px;border-radius:3px}
+.tcard .poster .pt{font-size:12px}
+.tcard .poster .pf{display:none}
+.tcard .t{font-weight:600;font-size:12px;line-height:1.2}
+.tcard .who{font-size:11.5px;line-height:1.25}
+.tcard .nt{font:10.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tcard .aw{font:600 10.5px/1.3 var(--f-mono);color:var(--gold-text)}
+.ptable td.score .sc2{display:block;font:600 16px var(--f-display);color:var(--muted);margin-top:4px}
+.fbar .seg{margin-right:0}
+.ptable td.score{font:600 22px var(--f-display);vertical-align:middle;text-align:center;min-width:96px}
+.ptable td.score small{display:block;font:11px var(--f-mono);color:var(--muted)}
+
+/* статус и подвал */
+.status{font:12.5px var(--f-mono);color:var(--muted);margin:0}
+details.missing{font-size:13px;color:var(--muted)}
+details.missing summary{cursor:pointer;font:12.5px var(--f-mono)}
+details.missing ul{columns:3 220px;margin:8px 0 0;padding-left:18px}
+/* текстовый блок «Все победители по сезонам» (собирается tools/build-seo.mjs) */
+.seo-all{border-top:1px solid var(--line);padding-top:14px}
+.seo-all summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.seo-all summary::-webkit-details-marker{display:none}
+.seo-all summary h2{margin:0;font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.seo-all summary h2::before{content:"+ ";color:var(--muted)}
+.seo-all details[open] summary h2::before{content:"− "}
+.seo-all summary span{font-size:13px;color:var(--muted)}
+.seo-body{columns:2 420px;column-gap:40px;font-size:13.5px;line-height:1.5;margin-top:10px}
+.seo-body .ev{break-inside:avoid;padding-bottom:2px}
+.seo-body h3{column-span:all;font:600 20px/1.2 var(--f-display);text-transform:uppercase;margin:22px 0 4px}
+.seo-body h4{font:600 14px var(--f-body);margin:14px 0 4px;break-after:avoid}
+.seo-body h4 small{font:12px var(--f-mono);color:var(--muted);margin-left:6px}
+.seo-body ul{margin:0;padding-left:18px}
+.seo-body li{margin:2px 0;break-inside:avoid}
+.seo-body .lnk{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.seo-body .lnk:hover{text-decoration-color:currentColor}
+footer{color:var(--muted);font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+footer h4{margin:0 0 6px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+footer p{margin:0 0 8px}
+@media (max-width:760px){footer{grid-template-columns:1fr}}
+.lang{display:flex;gap:2px;justify-content:flex-end;font:700 12px var(--f-mono);letter-spacing:.06em}
+.lang[hidden]{display:none}
+.lang a{color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+.lang a:hover{color:var(--fg);border-color:var(--line)}
+.lang a[aria-current="true"]{background:var(--fg);color:var(--bg)}
+.season-sw{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+/* все переключатели — справа: сезон и режим в одной колонке, в барах — у правого края */
+.top-ctl{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;gap:12px;padding-top:22px}
+@media (max-width:760px){.top-ctl{align-items:flex-start;padding-top:0}.fbar>.seg{order:-1;margin-left:0}.fbar .fbar-l{flex:1 1 100%}.fbar .fbar-r{margin-left:0;justify-content:flex-start}}
+.fbar-l{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 0;min-width:0}
+.fbar-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-left:auto}
+.fbar>.seg{flex:none;align-self:flex-start;margin-left:auto}
+.fbar .cnt.l{margin-left:0}
+.ss-nav{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.ss-arr{border:0;background:none;width:30px;height:30px;border-radius:50%;font:600 18px/1 var(--f-body);cursor:pointer;color:var(--fg)}
+.ss-arr:hover:not(:disabled){background:var(--bg)}.ss-arr:disabled{opacity:.3;cursor:default}
+.ss-chip{border:0;background:none;border-radius:999px;padding:5px 11px;font:600 13px var(--f-mono);cursor:pointer;color:var(--muted);display:inline-flex;gap:6px;align-items:baseline}
+.ss-chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.ss-chip small{font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.lede2{margin-top:4px;font:600 13px var(--f-mono);letter-spacing:.04em}
+
+/* карточка фильма */
+dialog{border:0;padding:0;border-radius:10px;background:var(--surface);color:var(--fg);width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,16,.6)}
+/* отзыв: кнопка в правом нижнем углу и короткая форма */
+.cat h3 .sl-n{font:600 12px var(--f-mono);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* списки критиков: слева критик, справа горизонтальный ряд фильмов — как категории премий */
+body.lists .wrap{max-width:1480px}
+.wrap{transition:max-width .6s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.wrap{transition:none}}
+.cnode[aria-current="true"] polygon{stroke-width:4.5}
+.cnode[aria-current="true"] .ctri{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--fg) 55%,transparent))}
+.crit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:6px 0 4px}
+.crit-head h2{font:700 30px/1.05 var(--f-display);text-transform:uppercase;margin:0}
+.crit-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:640px}
+.crit{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.crit .cat-row{overflow-x:auto}
+.crit .cat-in{grid-auto-flow:row;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px 10px;min-width:720px}
+.crit .cat-in .nom .t{font-size:11.5px}.crit .cat-in .nom .who{font-size:11px}
+.crit .poster{--ts:11px!important;--tsl:22px!important;padding:6px}.crit .poster .pf{font-size:7.5px;letter-spacing:.1em}
+.crit .slot-empty{display:block}
+.crit .cat-in.long{grid-template-columns:repeat(var(--n),calc((100% - 90px) / 10))}
+.crit-more{font:500 10px var(--f-mono);color:var(--muted);margin-top:4px}
+.crit-who{display:flex;flex-direction:column;gap:4px}
+.crit-who img.crit-ph{width:64px;margin-top:6px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--nobe)}
+.crit-who b{font:600 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:4px}
+.crit-who span{font-size:11px;color:var(--muted);line-height:1.3}
+.crit-who b.outlet{font-size:17px;margin-top:0;text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+.crit-group{margin:26px 0 -4px}
+.crit-in{margin-top:18px}
+.crit-in>.label{margin:0}
+.card-l{min-width:0}
+.ci-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ci-chip{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 15px;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;font:400 13px/1.15 var(--f-body);transition:border-color .15s,box-shadow .15s}
+.ci-chip img{display:block;width:auto}
+.ci-chip b{font:700 12.5px Georgia,"Times New Roman",serif}
+.ci-chip.ci-fill{background:var(--cb);border-color:var(--cb)}
+.ci-chip:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ci-chip.ci-named{flex:1 1 100%;justify-content:flex-start;padding:0;min-height:40px;height:auto}
+.ci-named .ci-l{flex:none;width:104px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);padding:6px 10px}
+.ci-named .ci-n{padding:6px 16px;text-align:left}
+.crit-in.under .ci-chips{gap:6px}
+.crit-in.under .ci-chip{height:32px;padding:0 11px}
+.crit-in.under .ci-chip:not(.ci-named) img{height:auto!important;max-height:18px;max-width:62px}
+.crit-in.under .ci-chip.ci-named{height:auto;min-height:36px;padding:0}
+.crit-in.under .ci-named .ci-l{width:78px;padding:5px 8px}
+.crit-in.under .ci-named .ci-l img{max-width:62px;height:auto!important;max-height:22px}
+.crit-in.under .ci-named .ci-n{padding:5px 11px;font-size:12px}
+.crit-who img.crit-logo.plate{padding:5px 8px;border-radius:4px;box-sizing:content-box}
+.crit-in.under{margin-top:18px}
+@keyframes crflash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+.nom.flash .poster{animation:crflash 2.4s ease-out}
+.crit-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;user-select:none}
+.crit-grp>summary.label{margin-bottom:6px}
+.crit-grp>summary::-webkit-details-marker{display:none}
+.crit-grp>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}
+.crit-grp:not([open])>summary::before{transform:translateY(0) rotate(-45deg)}
+.crit-grp>summary small{font:500 11.5px var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:none}
+.crit-grp>summary:hover{color:var(--accent)}
+.crit-grp:not([open]){margin-bottom:8px}
+.crit-rowbox{position:relative;min-width:0}
+.crit-expand{position:absolute;right:6px;top:36%;transform:translateY(-50%);z-index:2;font:600 11.5px var(--f-mono);padding:8px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.crit-rowbox.scrolling .crit-expand,.crit-rowbox:hover .crit-expand,.crit-expand:focus-visible{opacity:.92;pointer-events:auto}
+.crit-expand:hover{opacity:1;color:var(--accent)}
+.crit-expand .ce-less{display:none}
+.crit-rowbox.open .crit-expand{position:static;transform:none;opacity:.92;pointer-events:auto;margin:10px 0 0 auto;display:block}
+.crit-rowbox.open .crit-expand .ce-more{display:none}.crit-rowbox.open .crit-expand .ce-less{display:inline}
+.crit-rowbox.open .cat-in.long{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:18px}
+.crit-who a{font:500 10px var(--f-mono);color:var(--accent);text-decoration:none;margin-top:4px}
+.crit-who a:hover{text-decoration:underline}
+.crit-who img.crit-logo{display:block;margin:2px 0 2px;max-width:104px;height:auto}
+.crit-who b.person{font:600 12.5px/1.15 var(--f-display);text-transform:uppercase;margin-top:5px}
+.crit-who a.crit-src{font:inherit;font-size:11px;line-height:1.3;color:var(--muted);margin:0;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent);text-underline-offset:2px}
+.crit-who a.crit-src:hover{color:var(--accent);text-decoration-color:currentColor}
+.crit .both{font:600 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.crit{grid-template-columns:1fr}.crit-who{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.crit-who img.crit-ph{width:48px;margin:0}.crit-who b{margin:0}}
+footer .ft-x{font-size:12px;color:var(--muted);opacity:.75;margin-top:10px}footer .ft-x a{color:inherit}
+.fb-btn{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:999px;font:500 13px var(--f-body);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.fb-btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fb-btn:hover,.fb-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+@media (max-width:560px){.fb-btn{right:12px;bottom:12px;padding:8px 12px}}
+dialog.fb{width:min(520px,calc(100vw - 32px))}
+.fb-form{padding:22px 22px 20px;display:grid;gap:12px}
+.fb-form h3{margin:0;font:600 20px/1.2 var(--f-display);text-transform:uppercase}
+.fb-form p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.fb-form label{display:grid;gap:5px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fb-form textarea,.fb-form input[type=email]{font:15px/1.45 var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);text-transform:none;letter-spacing:0;resize:vertical}
+.fb-form textarea:focus,.fb-form input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.fb-form .row{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.fb-form .st{margin-right:auto;font-size:13px;color:var(--muted)}
+.fb-form .st.err{color:#c0392b}
+.fb-form button[type=submit]{border:0;background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:999px;font:600 14px var(--f-body);cursor:pointer}
+.fb-form button[type=submit]:disabled{opacity:.5;cursor:default}
+.fb-form .hp{position:absolute;left:-9999px}
+.fb-done{padding:34px 22px 28px;text-align:center}.fb-done h3{margin:0 0 6px;font:600 20px var(--f-display);text-transform:uppercase}.fb-done p{margin:0;color:var(--muted)}
+
+.card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:20px}
+.card h3{font:700 30px/1.02 var(--f-display);text-transform:uppercase;margin:0 0 4px}
+.card .orig{color:var(--muted);margin:0}
+.trip{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column}
+.trip li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding-bottom:10px;position:relative}
+.trip li::before{content:"";position:absolute;left:12px;top:34px;bottom:0;width:2px;background:var(--line)}
+.trip li:last-child::before{display:none}
+.trip .trophy{width:26px;height:34px;border-radius:5px;border:2px solid var(--ec);padding:2px}
+.trip li.g .trophy{box-shadow:0 0 0 2px var(--gold)}
+.trip .e{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.trip .x{font-size:14px}
+.trip .x.win{font-weight:600}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card .links a{font:500 13px var(--f-body);text-decoration:none;border:1px solid var(--line);padding:6px 11px;border-radius:6px}
+/* крестик закреплён в правом верхнем углу окна и не уезжает при прокрутке карточки */
+.dlg-top{position:sticky;top:0;height:0;z-index:5}
+.dlg-top .close{position:absolute;top:10px;right:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.dlg-top .close:hover{background:var(--fg);color:var(--bg)}
+@media (max-width:560px){.card{grid-template-columns:1fr;padding:16px}.card .poster{max-width:160px}}
+
+/* встроенные фото статуэток и логотипы событий */
+.trophy{background:#fff no-repeat center/contain;background-origin:content-box;padding:9%;display:inline-block;flex:none}
+.logo{display:inline-block;flex:none;height:var(--lh,34px);width:calc(var(--lh,34px) * var(--ar,2.5));background:no-repeat center/contain;background-origin:content-box;padding:4px 6px;box-sizing:content-box;border-radius:5px;border:1px solid var(--line)}
+.tr-sundance{background-image:url(img/trophy/sundance.webp)}
+.lg-sundance{background-image:url(img/logo/sundance.webp);--ar:2.712;background-color:#ffffff}
+.tr-berlin{background-image:url(img/trophy/berlin.webp)}
+.lg-berlin{background-image:url(img/logo/berlin.webp);--ar:1.669;background-color:#ffffff}
+.tr-cannes{background-image:url(img/trophy/cannes.webp)}
+.lg-cannes{background-image:url(img/logo/cannes.webp);--ar:1.438;background-color:#111111}
+.tr-venice{background-image:url(img/trophy/venice.webp)}
+.lg-venice{background-image:url(img/logo/venice.webp);--ar:1.788;background-color:#ffffff}
+.tr-toronto{background-image:url(img/trophy/toronto.webp)}
+.lg-toronto{background-image:url(img/logo/toronto.webp);--ar:1.944;background-color:#ffffff}
+.tr-critics{background-image:url(img/trophy/critics.webp)}
+.lg-critics{background-image:url(img/logo/critics.webp);--ar:1.775;background-color:#ffffff}
+.tr-globes{background-image:url(img/trophy/goldenglobe.webp)}
+.lg-globes{background-image:url(img/logo/globes.webp);--ar:2.288;background-color:#f6f6f6}
+.tr-bafta{background-image:url(img/trophy/bafta.webp)}
+.lg-bafta{background-image:url(img/logo/bafta.webp);--ar:3.117;background-color:#ffffff}
+.tr-actors{background-image:url(img/trophy/actors.webp)}
+.lg-actors{background-image:url(img/logo/actors.webp);--ar:1.775;background-color:#ffffff}
+.tr-oscar{background-image:url(img/trophy/oscar.webp)}
+.lg-oscar{background-image:url(img/logo/oscar.webp);--ar:2.181;background-color:#ffffff}
+
+.event>p.label,.event>.progs>p.label,.crit-grp>summary.label{font:700 15px/1.3 var(--f-mono);letter-spacing:.1em;color:var(--fg);margin-top:26px;padding-top:16px;border-top:2px solid color-mix(in srgb,var(--ec,var(--line)) 55%,var(--line))}
+.event>p.label:first-child{margin-top:0;padding-top:0;border-top:0}
+.cat{margin-top:16px}.cat h3{font-size:22px;font-weight:700}
+/* постеры событий */
+
+.bn{display:block;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:var(--ec)}
+.ev-banner{position:relative;margin-bottom:-64px}
+.ev-banner .bn{width:100%;aspect-ratio:16/9;border-radius:12px;box-shadow:0 18px 40px -22px var(--ec)}
+.ev-head.has-bn{border-top:0;padding:0 18px}
+.ev-head.has-bn .trophy{position:relative;z-index:1;background-color:var(--surface);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ev-head.has-bn>div:not(.ev-nav){align-self:flex-end}
+.tile .bn{aspect-ratio:16/9;border-radius:6px;margin:-10px -10px 2px;border-radius:5px 5px 0 0}
+.tile{border-top:0;overflow:hidden}
+@media (max-width:560px){.ev-banner{margin-bottom:-40px}.ev-head.has-bn{padding:0 8px}}
+/* витрина рядом со спиралью */
+.wheel-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center}
+@media (max-width:980px){.wheel-main{grid-template-columns:1fr}}
+.wheel-scroll{min-width:0}
+.showcase{display:flex;flex-direction:column;gap:12px;align-self:stretch;justify-content:center;align-items:center;border-left:1px solid var(--line);padding-left:18px;min-height:420px}
+@media (max-width:980px){.showcase{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px;min-height:0}}
+.wheel-main.line{grid-template-columns:1fr}.wheel-main.line:not(.has-stage) .showcase{display:none}
+.wheel-main.has-stage:not(.line){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.wheel-main.no-side{grid-template-columns:1fr}.wheel-main.no-side .showcase{display:none}
+.wheel-box .wheel-bar .seg{transition:opacity .3s,visibility .3s}
+.wheel-box.forced .seg{visibility:hidden;opacity:0;pointer-events:none}
+.wheel-main.abs{display:block;position:relative}
+.wheel-main.abs .wheel-scroll{position:absolute;left:0;top:0;width:100%}
+.wheel-main.abs .showcase,.wheel-main.abs.line .showcase{position:absolute;inset:0;display:block;border:0;padding:0;min-height:0;pointer-events:none}
+.wheel-main.abs .st-banner,.wheel-main.abs .st-info,.wheel-main.abs .sc-wrap{position:absolute;pointer-events:auto}
+.wheel-main.abs .st-info{z-index:2}
+.wheel-main.abs .st-head,.wheel-main.abs.line .st-head{padding:0 14px}
+.wheel-main.abs .st-head .trophy,.wheel-main.abs.line .st-head .trophy{margin-top:var(--ov,-62px)}
+.showcase{transition:opacity .45s ease,transform .45s ease}
+.showcase.sc-hide{opacity:0;transform:translateY(14px)}
+.sc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.showcase.has-st{border-left:0;padding-left:0;min-height:0;display:block}
+.wheel-main.line .showcase.has-st{border-top:1px solid var(--line);padding-top:14px}
+.stage{display:flex;flex-direction:column;gap:12px}
+.st-banner .bn{width:100%;aspect-ratio:16/9;border-radius:10px;box-shadow:0 16px 36px -22px var(--ec)}
+.st-banner{position:relative}
+.st-banner .bn-old{position:absolute;inset:0;height:100%;pointer-events:none;box-shadow:none;background-color:transparent}
+#season-title{display:inline-block}
+.st-info{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.st-head{display:flex;align-items:flex-end;gap:14px;padding:0 14px}
+.st-head .trophy{margin-top:-62px}
+.st-head .trophy{flex:none;width:84px;height:112px;border-radius:10px;border:3px solid var(--ec);padding:7px;background-color:var(--surface);box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:1}
+.st-head h2{font:700 clamp(20px,2.4vw,30px)/1.02 var(--f-display);text-transform:uppercase;margin:0;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.st-head .info{font:12px var(--f-mono);color:var(--muted);display:block;margin-top:4px}
+.st-win{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--ec);border-radius:8px;padding:10px;cursor:pointer;text-align:left;color:inherit}
+.st-win:hover{border-color:var(--ec)}
+.st-win .poster{padding:7px}.st-win .poster .pt{font-size:14px}
+.st-wt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.st-wt .pz{font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text)}
+.st-wt b{font:700 clamp(22px,2.6vw,34px)/1 var(--f-display);text-transform:uppercase}
+.st-wt .orig{color:var(--muted);font-size:13px}.st-wt .dir{font-size:14px}
+.stage .ev-nav{margin-left:0;justify-content:space-between}
+.wheel-main.line .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:center}
+.wheel-main.line .st-head{padding:0}.wheel-main.line .st-head .trophy{margin-top:0}
+@media (max-width:980px){.wheel-main.line .stage{grid-template-columns:1fr}.wheel-main.line .st-head{padding:0 14px}.wheel-main.line .st-head .trophy{margin-top:-62px}}
+@media (max-width:980px){.wheel-main.has-stage:not(.line){grid-template-columns:1fr}.showcase.has-st{border-top:1px solid var(--line);padding-top:14px}}
+@media (max-width:560px){.st-win{grid-template-columns:88px minmax(0,1fr)}.st-head .trophy{width:64px;height:86px;margin-top:-44px}}
+.sc-cap{margin:0;font:700 18px/1.15 var(--f-display);text-transform:uppercase;text-align:center;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.sc-logo{height:78px;border-radius:8px;border:1px solid var(--line);background-repeat:no-repeat;background-position:center;background-size:contain;background-origin:content-box;padding:10px 14px}
+.sc-trophy{width:100%;max-width:280px;height:auto;aspect-ratio:3/4;border-radius:12px;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:contain;background-origin:content-box;padding:16px;border:3px solid var(--ec)}
+.sc-text{display:flex;flex-direction:column;gap:2px}
+.sc-text b{font:700 20px/1.1 var(--f-display);text-transform:uppercase;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.sc-text span{font:12px/1.4 var(--f-mono);color:var(--muted)}
+.sc-win{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;text-align:left}
+.sc-win .poster{padding:4px}.sc-win .poster .pt{font-size:10px}.sc-win .poster .pf{display:none}
+.sc-win small{display:block;font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text)}
+.sc-win b{display:block;font:600 16px/1.15 var(--f-display);text-transform:uppercase}
+.sc-win em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.sc-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
+.sc-item{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.sc-item .trophy{width:100%;aspect-ratio:3/4;height:auto;border-radius:8px;border:2px solid var(--ec);padding:6px}
+.sc-item span{font:600 9.5px/1.1 var(--f-display);text-transform:uppercase;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.sc-item:hover .trophy,.sc-item:focus-visible .trophy{box-shadow:0 0 0 3px var(--ec)}
+.sc-hint{font:12px var(--f-mono);color:var(--muted);margin:0}
+.sc-trophy{max-height:400px}
+@media (max-width:980px){.sc-trophy{max-width:180px}.sc-shelf{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media (max-width:560px){.sc-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* плитки обзора: крупный логотип */
+.tile .tlogo{display:block;height:56px;border-radius:6px;border:1px solid var(--line);background-repeat:no-repeat;background-position:center;background-size:contain;background-origin:content-box;padding:6px 8px}
+/* путь фильма в карточке-герое */
+.psum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:14px}
+.ps-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--ec);border-radius:6px;padding:8px}
+.ps-row.cur{background:var(--gold-soft);border-color:var(--gold);border-left-color:var(--ec)}
+.ps-row .trophy{width:30px;height:40px;border-radius:5px;padding:2px;border:1px solid var(--line)}
+.ps-row b{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ec),var(--fg) 28%)}
+.ps-row ul{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ps-row li{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.ps-row li.w{color:var(--fg);font-weight:600}
+.ps-row li.w::before{content:"★ ";color:var(--gold)}
+/* путь под постером на страницах событий и в таблицах */
+.award .path,.film .path,.tcard .path,.cat-in .path{margin-top:2px}
+.cat-in .win .pw{display:flex;flex-direction:column;gap:5px}
+/* шапка таблиц: одна крупная статуэтка */
+.phin{flex-direction:column;align-items:center;gap:8px}
+.phin .trophy{width:101px;height:134px;border-radius:10px;border:2px solid var(--ec);padding:6px}
+
+/* «Как читать», легенда кубиков, подсказка */
+.howto-btn{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font:600 13px var(--f-body);cursor:pointer}
+.howto-btn::before{content:"?";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 11px var(--f-mono);margin-right:6px;vertical-align:-2px}
+.howto-btn[aria-expanded="true"]{background:var(--fg);color:var(--bg)}.howto-btn[aria-expanded="true"]::before{background:var(--bg);color:var(--fg)}
+.howto{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:14px 16px;margin:4px 0 10px}
+.howto-cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px 28px}
+@media (max-width:900px){.howto-cols{grid-template-columns:1fr}}
+.howto h4{margin:0 0 6px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.howto p{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.legend{display:flex;flex-direction:column;gap:10px}
+.path.big{height:16px;gap:3px;grid-template-columns:repeat(5,1fr) 6px repeat(5,1fr)}
+.path.big i.l2,.path.big i.l3{background-image:radial-gradient(circle at 50% 50%,var(--dot) 0 2.6px,transparent 3.2px)}
+.lg-demo{max-width:300px}
+.lg-axis{display:grid;grid-template-columns:1fr 6px 1fr;font:11px var(--f-mono);color:var(--muted);margin-top:4px}.lg-axis span:last-child{grid-column:3}
+.lg-keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.lg-keys li{display:flex;gap:10px;align-items:center}
+.path.big.one{display:inline-grid;grid-template-columns:22px;width:22px;flex:none}
+.lg-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.howto-inline{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 14px}
+.howto-inline summary{cursor:pointer;font:600 13px var(--f-body)}
+.howto-inline[open] summary{margin-bottom:10px}
+.howto-inline .legend{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:10px 28px;align-items:start}
+.howto-inline .lg-note{grid-column:1/-1}
+@media (max-width:700px){.howto-inline .legend{grid-template-columns:1fr}}
+.path i[data-tip]{cursor:inherit}
+.tip{position:fixed;z-index:1000;white-space:nowrap;background:color-mix(in srgb,var(--fg) 72%,transparent);color:var(--bg);border-radius:4px;padding:2px 7px;font:500 11px/1.4 var(--f-mono);letter-spacing:.02em;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.tip.on{opacity:1}
+
+.howto-btn{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.howto-btn:hover,.howto-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+.howto-btn:hover::before,.howto-btn:focus-visible::before{background:#fff;color:var(--accent)}
+.howto-btn.beacon{animation:beacon 2.2s ease-out 1s 3}
+@keyframes beacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.howto-btn.beacon{animation:none}}
+.howto-inline{transition:border-color .2s}
+.howto-inline summary{list-style:none;display:inline-flex;align-items:center;gap:6px}
+.howto-inline summary::-webkit-details-marker{display:none}
+.howto-inline summary::before{content:"?";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 11px var(--f-mono)}
+.howto-inline:hover{border-color:var(--accent)}.howto-inline summary:hover{color:var(--accent)}.howto-inline summary:hover::before{background:var(--accent);color:#fff}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="season-sw"><h1><span class="kicker">World Film Season</span><span id="season-title"></span></h1></div>
+      <p class="slogan">Five festivals. Five awards. Hundreds of stories.</p>
+      <p class="lede">Follow films from their first festival screenings to the biggest film awards.</p>
+    </div>
+    <div class="top-ctl">
+      <nav class="lang" aria-label="Language / Язык"><a id="lang-ru" href="./" hreflang="ru" lang="ru">RU</a><a id="lang-en" href="en/" hreflang="en" lang="en">EN</a></nav>
+      <div class="ss-nav" role="group" aria-label="Season"><button class="ss-arr" data-season-step="-1" aria-label="Previous season">‹</button><span id="season-chips"></span><button class="ss-arr" data-season-step="1" aria-label="Next season">›</button></div>
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="m-films" data-mode="films" aria-pressed="false">Season's films</button>
+        <button id="m-events" data-mode="events" aria-pressed="true">Events</button>
+        <button id="m-table" data-mode="table" aria-pressed="false">Tables</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="wheel-box" aria-label="Season calendar">
+    <div class="wheel-bar">
+      <span class="hint" id="wheel-hint"></span>
+      <button class="howto-btn" id="howto-btn" aria-expanded="false" aria-controls="howto">How to read</button>
+      <div class="seg" role="group" aria-label="Calendar view">
+        <button id="w-ring" data-wmode="ring" aria-pressed="true">Year ring</button>
+        <button id="w-line" data-wmode="line" aria-pressed="false">Line</button>
+      </div>
+    </div>
+    <div class="howto" id="howto" hidden>
+      <div class="howto-cols">
+        <div><h4>Season ribbon</h4><p>Time runs left to right: from January of the festival year to March of the awards year. Five festivals take place over the year, five awards the following winter. Click an event icon to open it: poster, winner, all programmes and prizes.</p>
+          <p>The “Year ring” coils the same ribbon into a spiral: January at the centre, then round the circle, winter at the top, summer at the bottom. The ends of the ribbon lead to the neighbouring seasons.</p></div>
+        <div><h4>Cubes under the poster</h4><div id="howto-legend"></div></div>
+        <div><h4>Film card</h4><p>Click any poster to see the film's whole path: where it premiered, what it got at each event and which other seasons it appears in.</p>
+          <p>“Season's films” shows every film on one page with search and sorting; “Tables” compares prizes and awards, including across years.</p></div>
+      </div>
+    </div>
+    <div class="wheel-main">
+      <div class="wheel-scroll" id="wheel-scroll"><div class="wheel ring" id="wheel"></div></div>
+      <aside class="showcase" id="showcase" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <main id="app"></main>
+  <div>
+    <p class="status" id="pstatus"></p>
+    <details class="missing" id="missing" hidden><summary></summary><ul></ul></details>
+    <p class="status" id="tmdb-credit" hidden>Film posters: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </div>
+
+  <!--seo:start-->
+  <!--seo:end-->
+
+  <footer>
+    <div><h4>Data sources</h4><p>Festival awards are checked against the official winners lists: <a href="https://www.festival-cannes.com" target="_blank" rel="noopener">Cannes</a>, <a href="https://www.berlinale.de" target="_blank" rel="noopener">Berlinale</a>, <a href="https://www.labiennale.org/en/cinema" target="_blank" rel="noopener">Venice</a>, <a href="https://www.sundance.org" target="_blank" rel="noopener">Sundance</a>; Toronto — per TIFF's announcement. Prizes of independent sections and juries — Kinopoisk, spot-checked against Cineuropa.</p>
+      <p>Competition and programme line-ups — English Wikipedia. Awards — Kinopoisk and Wikipedia, all film categories; Critics’ Choice — Boston Globe. Last checked in November 2026.</p>
+      <p class="ft-x"><a href="#spiski" data-lists>Critics' lists</a></p></div>
+    <div><h4>Titles and images</h4><p>English titles follow TMDB; where there is none, the original title is kept.</p>
+      <p>Film posters — TMDB; fallbacks — Kinopoisk, Wikipedia and Wikidata. Event posters and trophy photos are embedded in the page. Links in the film card — Kinopoisk, Letterboxd, IMDb.</p></div>
+  </footer>
+</div>
+
+<noscript><div><img src="https://mc.yandex.ru/watch/114178241" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<button class="fb-btn" id="fb-btn" type="button">Leave feedback</button>
+<dialog id="fb" class="fb" aria-labelledby="fb-h"><div style="position:relative">
+  <div class="dlg-top"><button class="close" id="fb-close" aria-label="Close" type="button">×</button></div>
+  <form class="fb-form" id="fb-form">
+    <h3 id="fb-h">Feedback about the site</h3>
+    <p>What you liked, what's inconvenient, what's missing, where the data is wrong. The message goes to the site's author.</p>
+    <label>Message<textarea name="message" rows="6" required maxlength="4000" placeholder="For example: I'd like to see the Rotterdam festival too"></textarea></label>
+    <label>Email — if you'd like a reply<input type="email" name="email" placeholder="optional" autocomplete="email"></label>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row"><span class="st" id="fb-st" role="status"></span><button type="submit">Send</button></div>
+  </form>
+</div></dialog>
+<dialog id="dlg" aria-label="Film card"><div style="position:relative" id="dlg-body"></div></dialog>
+
+<script>const SEASONS=[];</script>
+<script src="data-en/2022-23.js"></script>
+<script src="data-en/2023-24.js"></script>
+<script src="data-en/critics.js"></script>
+<script src="data-en/2024-25.js"></script>
+<script src="data-en/2025-26.js"></script>
+<script src="data-en/2026-27.js"></script>
+<script>
+/* ===================== ФИЛЬМЫ =====================
+   id Кинопоиска → [русское, оригинальное, международное или "", режиссёр] */
+/* данные сезонов лежат в data/*.js: каждый файл добавляет свой сезон в SEASONS */
+const FILMS={}, WIKI_T={};
+SEASONS.sort((a,b)=>a.y0-b.y0).forEach(x=>{ Object.assign(FILMS,x.films); Object.assign(WIKI_T,x.wikiT||{}); });
+const DEFAULT_SEASON="2025-26";
+
+/* ===================== СОБЫТИЯ ===================== */
+let S=null, EVENTS=[], EV={}, PATH={}, FT=[];
+
+
+/* ===================== ПУТЬ ФИЛЬМА =====================
+   уровень: 1 — участие/номинация, 2 — приз, 3 — главный приз или победа в премии */
+function note(fid, ev, lvl, text){ (PATH[fid] ||= []).push({ev, lvl, text}); }
+/* выбрать сезон: события, путь фильмов, таблица фестивалей и шкала времени спирали */
+function useSeason(id){
+  S=SEASONS.find(x=>x.id===id)||SEASONS.find(x=>x.id===DEFAULT_SEASON)||SEASONS[SEASONS.length-1];
+  EVENTS=S.events.map(e=>Object.assign({},e,S.meta[e.id]));
+  EV=Object.fromEntries(EVENTS.map((e,i)=>[e.id,{...e,i}]));
+  FT=S.ft||[]; PATH={};
+  buildPath(); setTimeBase(S.y0); applyPalette();
+}
+/* Палитра событий по сезонам: цвета взяты с постеров того года. Сезон без своей палитры берёт базовую (2025/26). */
+const PALETTES={
+  "2022-23":{
+    light:{sundance:"#0AA6B5",berlin:"#EC6B35",cannes:"#3D93CF",venice:"#9A1D2A",toronto:"#F0B323",critics:"#3B2E9E",globes:"#7A6430",bafta:"#A87A35",actors:"#1F3354",oscar:"#2A231A"},
+    dark: {sundance:"#4FD0DC",berlin:"#F49166",cannes:"#7DBBE6",venice:"#E0606C",toronto:"#F6CB5E",critics:"#8A80E6",globes:"#C9AE6A",bafta:"#DDAA62",actors:"#7F9CC9",oscar:"#C9B48E"}},
+  "2023-24":{
+    light:{sundance:"#14A05C",berlin:"#C8202B",cannes:"#5B5B5B",venice:"#24367E",toronto:"#EE5A2F",critics:"#1B2240",globes:"#6E5F26",bafta:"#8F6326",actors:"#24302F",oscar:"#5C400E"},
+    dark: {sundance:"#4FD08A",berlin:"#F0606A",cannes:"#C9C9C9",venice:"#8CA0E6",toronto:"#F68A60",critics:"#8A93C0",globes:"#C9B46A",bafta:"#DDA15A",actors:"#8FA39E",oscar:"#C9A55A"}},
+  "2025-26":{
+    light:{sundance:"#ED6F2D",berlin:"#EC6270",cannes:"#806BBD",venice:"#6597CE",toronto:"#F2E150",critics:"#0B2270",globes:"#393835",bafta:"#411D7B",actors:"#193F3F",oscar:"#7E5224"},
+    dark: {sundance:"#F2894F",berlin:"#F07C90",cannes:"#9C8BD8",venice:"#86B3E6",toronto:"#F2E150",critics:"#6A7FE6",globes:"#B8B2A6",bafta:"#C07CEB",actors:"#4E9A8A",oscar:"#C9955A"}},
+  "2024-25":{
+    light:{sundance:"#3FCACD",berlin:"#E5365A",cannes:"#2F5E8C",venice:"#A8202A",toronto:"#F2C440",critics:"#7A7262",globes:"#A8873F",bafta:"#C25E28",actors:"#123150",oscar:"#17140F"},
+    dark: {sundance:"#7FE3E5",berlin:"#F06C86",cannes:"#7FA8D4",venice:"#E0585C",toronto:"#F6D46A",critics:"#B9B09D",globes:"#D2B06A",bafta:"#E58A55",actors:"#6E95C2",oscar:"#D8C9A2"}},
+  "2026-27":{
+    light:{sundance:"#9BD43A",berlin:"#E0399E",cannes:"#D4A853",venice:"#2F46C8",toronto:"#EE2A35",critics:"#1C1B19",globes:"#7E4526",bafta:"#4A3826",actors:"#4F6B5D",oscar:"#9C7E35"},
+    dark: {sundance:"#B8E866",berlin:"#F27CC0",cannes:"#E6C47E",venice:"#8293F2",toronto:"#F66A6F",critics:"#9E9A92",globes:"#C27F52",bafta:"#9C7B57",actors:"#7FA392",oscar:"#C9A85A"}}
+};
+const palOf=id=>PALETTES[id]||PALETTES["2025-26"];
+function applyPalette(){
+  const decl=o=>Object.entries(o).map(([k,v])=>`--e-${k}:${v}`).join(";");
+  const dk=(sel,o)=>`@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ${sel}{${decl(o)}}} :root[data-theme="dark"] ${sel}{${decl(o)}}`;
+  const cur=palOf(S.id);
+  let css=`:root{${decl(cur.light)}} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${decl(cur.dark)}}} :root[data-theme="dark"]{${decl(cur.dark)}}`;
+  SEASONS.forEach(x=>{ const p=palOf(x.id); css+=` .pal-${x.id}{${decl(p.light)}} `+dk(`.pal-${x.id}`,p.dark); });
+  let st=document.getElementById("season-pal");
+  if(!st){ st=document.createElement("style"); st.id="season-pal"; document.head.appendChild(st); }
+  st.textContent=css;
+}
+function buildPath(){
+for (const e of EVENTS){
+  if(e.kind==="fest"){
+    note(e.top[2], e.id, 3, e.top[0]);
+    e.jury.forEach(a=>note(a[2], e.id, 2, a[0]+(a[3]?" — "+a[3]:"")));
+    e.comp.forEach(f=>{ if(f!==e.top[2] && !e.jury.some(a=>a[2]===f)) note(f, e.id, 1, e.compLabel||"Main competition"); });
+    e.progs.forEach(p=>p[1].forEach(a=>note(a[2], e.id, 2, p[0]+": "+a[0].toLowerCase()+(a[3]?" — "+a[3]:""))));
+    (e.extra||[]).forEach(([t,ids])=>ids.forEach(f=>{ if(!(PATH[f]||[]).some(x=>x.ev===e.id)) note(f, e.id, 1, t); }));
+  } else {
+    (e.short||[]).forEach(([cat, list])=>list.forEach(([f,who])=>(PATH[f] ||= []).push({ev:e.id, lvl:1, text:"Shortlist: "+cat+(who?" — "+who:""), sl:1})));
+    (e.cats||[]).forEach(([cat, list],ci)=>list.forEach(([f,who,win])=>note(f, e.id, win?(ci<(e.id==="globes"?2:1)?3:2):1, (win?"Won: ":"Nominated: ")+cat+(who?" — "+who:""))));
+  }
+}
+}
+/* английская версия сайта (en/index.html собирается из этой страницы скриптом tools/build-en.mjs) */
+const EN=document.documentElement.lang==="en";
+function film(id){ const r=FILMS[id]; if(!r) return null; return {id, ru:r[0], orig:r[1], en:r[2], dir:r[3], kp:/^\d+$/.test(id)?id:null}; }
+function evLevel(fid, eid){ return Math.max(0,...(PATH[fid]||[]).filter(p=>p.ev===eid).map(p=>p.lvl)); }
+function firstEvent(fid){ const p=(PATH[fid]||[]).map(x=>EV[x.ev].i).sort((a,b)=>a-b)[0]; return EVENTS[p??0]; }
+
+/* ===================== СТАТУЭТКИ И ЛОГОТИПЫ (встроены в страницу) ===================== */
+function trophyHTML(eid, cls=""){ const e=EV[eid]; return `<span class="trophy tr-${eid} ${cls}" style="--ec:var(${e.c})" role="img" aria-label="${esc(e.trophy)}" title="${esc(e.trophy)}"></span>`; }
+function logoHTML(eid, h=34){ const e=EV[eid]; return `<span class="logo lg-${eid}" style="--lh:${h}px" role="img" aria-label="${esc(e.name)}"></span>`; }
+
+/* ===================== ПОСТЕРЫ-ЗАГЛУШКИ ===================== */
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
+function art(f, e){
+  const h=hash(f.id+f.ru), base=`var(${e.c})`;
+  const x=10+(h>>3)%80, y=15+(h>>7)%50, r=26+(h>>11)%34, a=(h>>5)%180, kind=h%3;
+  const shade=`rgba(0,0,0,${.45+(h%5)*.06})`;
+  const shape = kind===0 ? `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,.18) 0 ${r}%, transparent ${r+.5}%)`
+    : kind===1 ? `repeating-linear-gradient(${a}deg, transparent 0 14px, rgba(255,255,255,.09) 14px 15px)`
+    : `linear-gradient(${a}deg, transparent 55%, rgba(255,255,255,.14) 55.5%)`;
+  return `${shape}, linear-gradient(170deg, transparent, ${shade}), ${base}`;
+}
+function poster(f, {mark="", lg=false, ev=null}={}){
+  const e=ev?EV[ev]:firstEvent(f.id), n=f.ru.length;
+  const ts=n<=8?20:n<=16?16:n<=26?14:12, tsl=n<=8?44:n<=16?34:n<=26?27:22;
+  return `<div class="poster${lg?" lg":""}" data-f="${f.id}" style="--art:${art(f,e)};--ts:${ts}px;--tsl:${tsl}px" aria-hidden="true">
+    ${mark?`<span class="mark">${esc(mark)}</span>`:""}<span class="pf">${esc(e.name)}</span><span class="pt">${esc(f.ru)}</span></div>`;
+}
+
+/* ===================== СПИРАЛЬ ГОДА / ЛИНИЯ =====================
+   Время — спираль из помесячных блоков: от января 2025 в центре к марту 2026 снаружи.
+   Зима сверху, лето снизу, весна слева, осень справа; движение против часовой стрелки.
+   Чем позже месяц, тем шире и насыщеннее блок. Кнопка «Линия» разматывает спираль в прямую. */
+const MONTHS="JFMAMJJASOND".split("");
+const SEASON_OF=["w","w","sp","sp","sp","su","su","su","a","a","a","w"];
+const SEASON={w:["Winter","--sp-winter"],sp:["Spring","--sp-spring"],su:["Summer","--sp-summer"],a:["Autumn","--sp-autumn"]};
+const D=s=>new Date(s+"T12:00:00Z");
+const mid=e=>new Date((D(e.start).getTime()+D(e.end).getTime())/2);
+const fmtDay=d=>`${d.getUTCDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]}`;
+const span=e=>e.start===e.end?fmtDay(D(e.start))+" "+D(e.start).getUTCFullYear():`${fmtDay(D(e.start))} – ${fmtDay(D(e.end))} ${D(e.end).getUTCFullYear()}`;
+let T0, T1, UMAX, Y0;                             // шкала сезона: январь года фестивалей → март года премий (≈449°)
+function setTimeBase(y){ Y0=y; T0=Date.UTC(y,0,1); T1=Date.UTC(y+1,3,1); UMAX=(T1-T0)/864e5/365*360; }
+function initialSeason(){
+  const [h,y]=decodeURIComponent(location.hash.slice(1)).split("/"); if(SEASONS.some(x=>x.id===h)) return h;
+  if(h==="spiski" && typeof CRITICS!=="undefined"){ const c=CRITICS.find(v=>String(v.year)===y)||CRITICS[0]; if(c) return c.season; }
+  try{ const st=JSON.parse(localStorage.getItem("season25")||"{}"); if(SEASONS.some(x=>x.id===st.season)) return st.season; }catch(e){}
+  return DEFAULT_SEASON;
+}
+useSeason(initialSeason());
+const uOf=d=>((d instanceof Date?d.getTime():d)-T0)/864e5/365*360;
+const scrA=u=>15-u;                              // середина зимы сверху, против часовой
+const mStart=k=>Date.UTC(Y0+Math.floor(k/12),k%12,1);
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp01=t=>Math.max(0,Math.min(1,t));
+const lerp=(a,b,t)=>a+(b-a)*t;
+let wmode="line";   // по умолчанию всегда линия; кольцо — только пока посетитель сам его выбрал и не ушёл в другой раздел или сезон
+try{ localStorage.removeItem("season25-wmode"); }catch(e){}
+let wKey="";
+let wm = wmode==="line"?1:0, wanim=0, G=null;
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* мягкие переходы: еле заметный сдвиг и проявление */
+const SOFT="cubic-bezier(.2,.7,.2,1)";
+function softIn(el, dx=0, dur=420, from=0){
+  if(!el || reduceMotion) return;
+  el.animate([{opacity:from, transform:`translateX(${dx}px)`},{opacity:1, transform:"none"}],{duration:dur, easing:SOFT});
+}
+const wheel=document.getElementById("wheel"), wscroll=document.getElementById("wheel-scroll");
+
+/* переход между сезонами прямо на спирали: начало ленты — прошлый сезон, конец — следующий */
+let GHOST=0;
+function hookSeasonHot(){
+  wheel.querySelectorAll(".season-hot").forEach(b=>{ const d=+b.dataset.hot;
+    b.addEventListener("mouseenter",()=>{ GHOST=d; drawFrame(spiralM(wm)); });
+    b.addEventListener("focus",()=>{ GHOST=d; drawFrame(spiralM(wm)); });
+    b.addEventListener("mouseleave",()=>{ GHOST=0; drawFrame(spiralM(wm)); });
+    b.addEventListener("blur",()=>{ GHOST=0; drawFrame(spiralM(wm)); });
+    b.addEventListener("click",e=>{ e.stopPropagation(); seasonJump(d); });
+  });
+}
+let jumping=false;
+function seasonJump(dir){
+  const k=SEASONS.indexOf(S)+dir; if(!SEASONS[k] || jumping) return;
+  jumping=true; const ring=wm<0.5, D0=reduceMotion?0:1;
+  wscroll.classList.add("jumping");
+  wheel.style.transformOrigin=ring?`${G.cx}px ${G.cy}px`:"50% 50%";
+  const out = ring ? [{transform:"scale(1)",opacity:1},{transform:`scale(${dir>0?0.5:1.7}) rotate(${dir>0?-40:40}deg)`,opacity:0}]
+                   : [{transform:"translateX(0)",opacity:1},{transform:`translateX(${dir>0?-45:45}%)`,opacity:0}];
+  const a=wheel.animate(out,{duration:420*D0,easing:"cubic-bezier(.55,0,.8,.2)"});
+  a.onfinish=()=>{
+    GHOST=0; switchSeason(SEASONS[k].id);
+    seasonEls().filter(el=>el!==wscroll).forEach((el,i)=>softIn(el, 14*dir, 520+i*45));
+    wheel.style.transformOrigin=ring?`${G.cx}px ${G.cy}px`:"50% 50%";
+    const inn = ring ? [{transform:`scale(${dir>0?1.7:0.5}) rotate(${dir>0?40:-40}deg)`,opacity:0},{transform:"scale(1)",opacity:1}]
+                     : [{transform:`translateX(${dir>0?45:-45}%)`,opacity:0},{transform:"translateX(0)",opacity:1}];
+    const b=wheel.animate(inn,{duration:560*D0,easing:"cubic-bezier(.2,.75,.25,1)"});
+    b.onfinish=()=>{ wscroll.classList.remove("jumping"); jumping=false; };
+  };
+}
+/* списки критиков на ленте: декабрь — водораздел между фестивалями и премиями */
+const MON_GEN={"January":0,"February":1,"March":2,"April":3,"May":4,"June":5,"July":6,"August":7,"September":8,"October":9,"November":10,"December":11};
+const critOfY0=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.year===Y0);
+function critDays(){ const Y=critOfY0(); if(!Y) return [];
+  const pts=Y.lists.filter(L=>!L.pending).map(L=>{ const m=/^(\d{1,2}) (\S+) (\d{4})/.exec(L.date||""); return {t:m&&MON_GEN[m[2]]!=null ? Date.UTC(+m[3],MON_GEN[m[2]],+m[1],12) : null, exact:!!m}; });
+  const loose=pts.filter(p=>!p.t); loose.forEach((p,k)=>{ p.t=Date.UTC(Y0,11,1)+(k+0.5)/loose.length*31*864e5; });   // дата не известна — раскладываем по декабрю
+  return pts; }
+function critNodeHTML(){
+  const Y=critOfY0(), icon=`<svg class="ctri" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 46,44 2,44" fill="var(--surface)" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/><path d="M17 26h14M15 32h18M13 38h22" stroke="var(--fg)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const lab=`<span class="wlabel">Critics' lists<small>${Y?(n=>n<Y.lists.length?n+" of "+Y.lists.length+" lists":plural(n,"list","lists","lists"))(Y.lists.filter(L=>!L.pending).length):"in December "+Y0}</small></span>`;
+  return Y ? `<a class="cnode" draggable="false" href="#spiski/${Y.year}" aria-label="Best films of ${Y.year}: critics' lists">${icon}${lab}</a>`
+           : `<span class="cnode soon" title="Critics' lists for ${Y0} will appear in December">${icon}${lab}</span>`;
+}
+function critGeo(m){
+  const g=G, u=uOf(Date.UTC(Y0,11,16)), l=local(u,m), rp=g.ringPt(u), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
+  const lift=g.ns*1.35, ring=[rp[0]+ux*lift, rp[1]+uy*lift], line=[g.lineX(u), g.ay-g.ns*1.05-4], o=OFF.crit||[0,0];
+  return {x:lerp(ring[0],line[0],l)+o[0], y:lerp(ring[1],line[1],l)+o[1], ux, uy, l};
+}
+function placeCritNode(m){
+  const n=wheel.querySelector(".cnode"); if(!n||!G) return;
+  const g=G, {x,y,ux,uy,l}=critGeo(m);
+  n.style.left=x+"px"; n.style.top=y+"px";
+  const lab=n.querySelector(".wlabel"), lw=lab.offsetWidth||70, lh=lab.offsetHeight||26;
+  const dr=g.ns/2+7+(Math.abs(ux)*lw+Math.abs(uy)*lh)/2, dl=g.ns/2+7+lh/2;
+  lab.style.setProperty("--lx",lerp(ux*dr,0,l).toFixed(1)+"px"); lab.style.setProperty("--ly",lerp(uy*dr,-dl,l).toFixed(1)+"px");
+}
+function buildWheel(){
+  wheel.innerHTML = `<svg class="decor" id="wsvg" aria-hidden="true"><g id="wx-ring"></g><g id="wx-line"></g><g id="wspiral"></g></svg>
+    <div class="wcenter" id="wcenter"></div>
+    <button class="season-hot" data-hot="-1" aria-label="Previous season"></button><button class="season-hot" data-hot="1" aria-label="Next season"></button>` +
+    EVENTS.map(e=>`<button class="wnode k-${e.kind}${e.upcoming&&!(e.cats&&e.cats.length)?" soon":""}" data-ev="${e.id}" style="--ec:var(${e.c})" aria-label="${esc(e.full)}, ${span(e)}">
+      ${trophyHTML(e.id)}<span class="wlabel">${esc(e.name)}<small>${esc(e.start===e.end?fmtDay(D(e.start)):fmtDay(D(e.start))+"–"+fmtDay(D(e.end)))}</small></span></button>`).join("") + critNodeHTML();
+  hookSeasonHot();
+  { const cn=wheel.querySelector("a.cnode"); if(cn) enableDrag(cn,"crit"); }
+  wheel.querySelectorAll(".wnode").forEach((n,i)=>{
+    enableDrag(n,i);
+    n.addEventListener("mouseenter",()=>setCenter(n.dataset.ev));
+    n.addEventListener("focus",()=>setCenter(n.dataset.ev));
+    n.addEventListener("mouseleave",()=>setCenter());
+    n.addEventListener("blur",()=>setCenter());
+  });
+}
+let scLast="oscar";
+function setShowcase(eid){
+  const box=document.getElementById("showcase"); if(!box) return;
+  const main=document.querySelector(".wheel-main");
+  if(mode==="events" && view!=="overview"){
+    if(!box.classList.contains("on-"+S.id+"-"+view)){
+      const oldBn=box.querySelector(".st-banner .bn"), oldImg=oldBn&&oldBn.style.backgroundImage, prevI=box.dataset.evi;
+      box.className="showcase has-st on-"+S.id+"-"+view; box.innerHTML=stageHTML(EV[view]); box.dataset.evi=EV[view].i;
+      if(oldImg && !reduceMotion){                    // старый постер тает поверх нового, карточка чуть доезжает
+        const nb=box.querySelector(".st-banner"), gh=document.createElement("span");
+        gh.className="bn bn-old"; gh.style.backgroundImage=oldImg; nb.appendChild(gh);
+        gh.animate([{opacity:1},{opacity:0}],{duration:560, easing:"ease", fill:"forwards"}).onfinish=()=>gh.remove();
+        const dir=Math.sign(EV[view].i-(+prevI))||1;
+        box.querySelectorAll(".st-info > *").forEach((el,k)=>softIn(el, 12*dir, 440+k*70));
+      }
+    }
+    return;
+  }
+  if(mode!=="events") return;
+  box.className="showcase";
+  const id = eid || scLast;
+  scLast=id; const e=EV[id];
+  box.style.setProperty("--ec",`var(${e.c})`);
+  const cur=box.querySelector(".sc-wrap");
+  if(cur){ cur.style.setProperty("--ec",`var(${e.c})`); const st=cur.querySelector(".sc-trophy");
+    if(!st.classList.contains("tr-"+id)){ st.className=`sc-trophy tr-${id}`; softIn(st, 0, 320, 0.35); } cur.querySelector(".sc-cap").textContent=e.full; return; }
+  box.innerHTML=`<div class="sc-wrap" style="--ec:var(${e.c})"><div class="sc-trophy tr-${id}" role="img" aria-label="${esc(e.trophy)}"></div><p class="sc-cap">${esc(e.full)}</p></div>`;
+}
+function setCenter(eid){ setShowcase(eid); }
+function setCenterOld(eid){
+  const c=document.getElementById("wcenter"); if(!c) return;
+  const id = null;
+  if(id){ const e=EV[id];
+    c.style.setProperty("--ec",`var(${e.c})`);
+    c.innerHTML=`${trophyHTML(id)}<b style="color:var(${e.c})">${esc(e.name)}</b><span>${esc(e.trophy)}</span><span>${esc(span(e))}</span>`;
+  } else {
+    c.style.removeProperty("--ec");
+    c.innerHTML=`<b>Season<br>${S.title}</b><span>${EVENTS.length} events<br>${Object.keys(PATH).length} films</span>`;
+  }
+}
+function spreadVar(items, sepAt){          // раздвигаем узлы вдоль спирали/линии, сохраняя порядок
+  items.sort((a,b)=>a.t-b.t); items.forEach(x=>x.p=x.t);
+  for(let k=0;k<150;k++){ let moved=false;
+    for(let i=1;i<items.length;i++){ const d=items[i].p-items[i-1].p, need=sepAt((items[i].p+items[i-1].p)/2);
+      if(d<need-0.01){ const s=(need-d)/2; items[i].p+=s; items[i-1].p-=s; moved=true; } }
+    if(!moved) break; }
+}
+function geom(){
+  const MW=wmainEl().clientWidth, side=MW>=940 && slotKind()!=="none";
+  if(side) wmainEl().classList.add("abs");
+  const W0=side?MW:wscroll.clientWidth; if(!W0) return null;
+  const Lw=side?(W0-18)/2:W0;
+  const S=Math.min(Lw,700), TOP=30;
+  const g={S, W:W0, Lw, side, kind:slotKind(), Wr:W0, Hr:S+TOP+8, Wl:Math.max(W0,760), Hl:250, cx:Lw/2, cy:S/2+TOP, ay:132, padX:46};
+  g.ns=Math.max(30,Math.min(46,Math.round(S*0.064)));
+  g.labelsOn = S>=540;
+  g.R0=0.165*S; g.R1=0.43*S;
+  g.rad=u=>g.R0+(g.R1-g.R0)*u/UMAX;
+  const k=S<520?0.72:1;
+  g.hw=u=>(2+(u/UMAX)*12.5)*k;                 // полуширина ленты: тонко в начале, широко в конце
+  g.ringPt=u=>{const a=scrA(u)*Math.PI/180, r=g.rad(u); return [g.cx+r*Math.sin(a), g.cy-r*Math.cos(a)];};
+  /* линия: месяцы без событий короче, декабрь (критики) и премиальные месяцы — длиннее */
+  const MWT=[.9,.9,.3,.3,.9,.3,.3,.7,.9,.35,.4,1.4,2.2,2.3,1.75], MB=[...Array(16)].map((_,k)=>k<15?uOf(mStart(k)):UMAX), MC=[0];
+  MWT.forEach((w,k)=>MC.push(MC[k]+w));
+  g.warp=u=>{ const k=u<MB[1]?0:u>=MB[14]?14:MB.findIndex((b,j)=>u>=b&&u<MB[j+1]); return (MC[k]+MWT[k]*(u-MB[k])/(MB[k+1]-MB[k]))/MC[15]; };
+  g.lineX=u=>g.padX+g.warp(u)*(g.Wl-2*g.padX);
+  g.hwL=u=>(2+clamp01(g.warp(u))*12.5)*k;
+  g.linePt=u=>[g.lineX(u), g.ay];
+  const its=EVENTS.map((e,i)=>({e,i,t:uOf(mid(e))}));
+  g.ring=its.map(x=>({...x})); g.line=its.map(x=>({...x,t:g.lineX(x.t)}));
+  spreadVar(g.ring, u=>Math.max(g.ns+10, g.labelsOn?80:0)/g.rad(u)*180/Math.PI);
+  spreadVar(g.line, ()=>g.ns+10);
+  g.ring.sort((a,b)=>a.i-b.i); g.line.sort((a,b)=>a.i-b.i);
+  return g;
+}
+// точка спирали в момент морфинга: начало разматывается первым
+function local(u,m){ return ease(clamp01(m*1.5-0.5*(u/UMAX))); }
+function P(u,m){ const l=local(u,m), a=G.ringPt(u), b=G.linePt(u); return [lerp(a[0],b[0],l), lerp(a[1],b[1],l)]; }
+function normalAt(u,m){ const a=P(Math.max(0,u-0.4),m), b=P(Math.min(UMAX,u+0.4),m); const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1; return [-dy/L, dx/L, dx/L, dy/L]; }
+const f1=n=>n.toFixed(1);
+
+function extrasRing(){
+  const g=G, S=g.S, fs=S<520?8:10; let h="";
+  // названия сезонов — там, где свободно
+  [["w",28,0.31],["sp",-90,0.31],["su",-180,0.355],["a",90,0.27]].forEach(([k,a,r])=>{
+    const rr=r*S, x=g.cx+rr*Math.sin(a*Math.PI/180), y=g.cy-rr*Math.cos(a*Math.PI/180);
+    h+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="${fs+1}" font-weight="600" letter-spacing="2.5" fill="color-mix(in srgb,var(${SEASON[k][1]}) 55%,var(--muted))">${SEASON[k][0].toUpperCase()}</text>`; });
+  // буквы месяцев снаружи ленты
+  if(S>=480) for(let k=0;k<15;k++){ const um=(uOf(mStart(k))+uOf(mStart(k+1)))/2, [x,y]=g.ringPt(um), r=g.rad(um), off=g.hw(um)+9;
+    const ux=(x-g.cx)/r, uy=(y-g.cy)/r;
+    h+=`<text x="${f1(x+ux*off)}" y="${f1(y+uy*off)}" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="${fs}" fill="var(--muted)">${MONTHS[k%12]}</text>`; }
+  // метки лет
+  if(S<480) return h;
+  const [sx,sy]=g.ringPt(0); h+=`<text x="${f1(sx)}" y="${f1(sy+18)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="${fs}" font-weight="600" fill="var(--fg)">${Y0}</text>`;
+  const u26=uOf(Date.UTC(Y0+1,0,1)), [yx,yy]=g.ringPt(u26), r26=g.rad(u26);
+  h+=`<text x="${f1(yx-(yx-g.cx)/r26*(g.hw(u26)+22))}" y="${f1(yy-(yy-g.cy)/r26*(g.hw(u26)+22))}" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="${fs}" font-weight="600" fill="var(--fg)">${Y0+1}</text>`;
+  return h;
+}
+function extrasLine(){
+  const g=G; let h="", runStart=null, runKey=null;
+  for(let k=0;k<=15;k++){
+    const m=k%12, x1=g.lineX(uOf(mStart(k))), x2=g.lineX(uOf(mStart(k+1)));
+    if(k<15) h+=`<text x="${f1((x1+x2)/2)}" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">${MONTHS[m]}</text>`;
+    const key=k<15?SEASON_OF[m]:null;
+    if(key!==runKey){ if(runKey) h+=`<text x="${f1((runStart+x1)/2)}" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="2" fill="color-mix(in srgb,var(${SEASON[runKey][1]}) 55%,var(--muted))">${SEASON[runKey][0].toUpperCase()}</text>`; runStart=x1; runKey=key; }
+  }
+  const xd=g.lineX(uOf(Date.UTC(Y0,11,1))), xy=g.lineX(uOf(Date.UTC(Y0+1,0,1)));
+  h+=`<rect x="${f1(xd)}" y="32" width="${f1(xy-xd)}" height="192" fill="color-mix(in srgb,var(--fg) 5%,transparent)"/>
+      <line x1="${f1(xd)}" y1="32" x2="${f1(xd)}" y2="224" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <line x1="${f1(xy)}" y1="32" x2="${f1(xy)}" y2="224" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <text x="${f1(xd-8)}" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" letter-spacing="1">${Y0} · FESTIVALS</text>
+      <text x="${f1(xy+8)}" y="44" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)" letter-spacing="1">${Y0+1} · AWARDS</text>`;
+  return h;
+}
+function drawFrame(m){
+  if(!G) return;
+  const g=G, em=ease(m), W=lerp(g.Wr,g.Wl,em), H=lerp(g.Hr,g.Hl,em);
+  wheel.style.width=W+"px"; wheel.style.height=H+"px"; wheel.style.setProperty("--ns",g.ns+"px");
+  wheel.classList.toggle("ring",m<0.5); wheel.classList.toggle("line",m>=0.5);
+  const svg=document.getElementById("wsvg"); svg.setAttribute("width",W); svg.setAttribute("height",Math.max(H,g.Hl)); svg.setAttribute("viewBox",`0 0 ${W} ${Math.max(H,g.Hl)}`);
+  document.getElementById("wx-ring").style.opacity=Math.max(0,1-2.2*m);
+  document.getElementById("wx-line").style.opacity=Math.max(0,2.2*m-1.2);
+  // лента из помесячных блоков
+  let s="";
+  for(let k=0;k<15;k++){
+    const u0=uOf(mStart(k)), u1=Math.min(UMAX,uOf(mStart(k+1))), n=12, out=[], inn=[];
+    for(let j=0;j<=n;j++){ const u=u0+(u1-u0)*j/n, [x,y]=P(u,m), [nx,ny]=normalAt(u,m), w=lerp(g.hw(u),g.hwL(u),local(u,m));
+      out.push(f1(x+nx*w)+","+f1(y+ny*w)); inn.push(f1(x-nx*w)+","+f1(y-ny*w)); }
+    const op=(0.2+0.55*((u0+u1)/2/UMAX)).toFixed(2);
+    s+=`<polygon points="${out.join(" ")} ${inn.reverse().join(" ")}" fill="color-mix(in srgb,var(${SEASON[SEASON_OF[k%12]][1]}) 50%,var(--spiral))" fill-opacity="${op}" stroke="var(--surface)" stroke-width="1.4" stroke-linejoin="round"/>`;
+  }
+  // стрелка на конце
+  { const u=UMAX, [x,y]=P(u,m), [nx,ny,tx,ty]=normalAt(u-0.4,m), w=g.hw(u)+6;
+    s+=`<polygon points="${f1(x+tx*16)},${f1(y+ty*16)} ${f1(x+nx*w)},${f1(y+ny*w)} ${f1(x-nx*w)},${f1(y-ny*w)}" fill="color-mix(in srgb,var(--sp-spring) 50%,var(--spiral))" fill-opacity="0.8"/>`; }
+  // начало спирали
+  { const [x,y]=P(0,m); s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="color-mix(in srgb,var(--sp-winter) 50%,var(--spiral))" fill-opacity="0.6"/>`; }
+  // дни фестивалей, точки настоящих дат и выноски к раздвинутым значкам
+  EVENTS.forEach((e,i)=>{
+    if(e.start!==e.end){ const ua=uOf(D(e.start)), ub=uOf(D(e.end)), pts=[]; for(let j=0;j<=8;j++){ const [x,y]=P(ua+(ub-ua)*j/8,m); pts.push(f1(x)+","+f1(y)); }
+      s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="var(${e.c})" stroke-width="4" stroke-linecap="round"/>`; }
+    const ut=uOf(mid(e)), [tx,ty]=P(ut,m), [nxp,nyp]=nodePos(i,m);
+    s+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="3" fill="var(${e.c})"/>`;
+    if(Math.hypot(nxp-tx,nyp-ty)>g.ns/2+2) s+=`<line x1="${f1(tx)}" y1="${f1(ty)}" x2="${f1(nxp)}" y2="${f1(nyp)}" stroke="var(${e.c})" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+  });
+  // соседние сезоны: полупрозрачный хвост ленты и подпись при наведении
+  { const k=SEASONS.indexOf(S), em2=ease(m), ringish=em2<0.5;
+    const hotPos=d=>{ if(!ringish) return d<0 ? [g.lineX(0)-24, g.ay] : [g.lineX(UMAX)+30, g.ay];
+      if(d<0){ const [x,y]=P(0,m), t=normalAt(0.4,m); return [x-t[2]*16, y-t[3]*16]; }      // сразу за точкой начала
+      const [x,y]=P(UMAX,m), t=normalAt(UMAX-0.4,m); return [x+t[2]*30, y+t[3]*30]; };    // сразу за остриём стрелки
+    wheel.querySelectorAll(".season-hot").forEach(b=>{ const d=+b.dataset.hot, has=!!SEASONS[k+d];
+      b.hidden=!has; if(!has) return; const [x,y]=hotPos(d); b.style.left=x.toFixed(1)+"px"; b.style.top=y.toFixed(1)+"px";
+      b.title=(d<0?"← ":"")+"Season "+SEASONS[k+d].title+(d>0?" →":""); });
+    if(GHOST && SEASONS[k+GHOST]){ const T=SEASONS[k+GHOST].title, pts=[];
+      if(ringish){ const [u0,u1]=GHOST<0?[-80,-3]:[UMAX+4,UMAX+90]; for(let j=0;j<=24;j++){ const [x,y]=g.ringPt(u0+(u1-u0)*j/24); pts.push(f1(x)+","+f1(y)); } }
+      else { const y=g.ay, [x0,x1]=GHOST<0?[6,g.lineX(0)-10]:[g.lineX(UMAX)+20,W-6]; pts.push(f1(x0)+","+f1(y), f1(x1)+","+f1(y)); }
+      s+=`<polyline class="ghost" points="${pts.join(" ")}" fill="none" stroke="var(--spiral)" stroke-width="${ringish?(GHOST<0?5:22):14}" stroke-linecap="round" stroke-dasharray="${ringish?"10 6":"8 5"}" opacity=".35"/>`;
+      const [lx,ly]=hotPos(GHOST), dy=ringish?(GHOST<0?-30:-34):-34;
+      s+=`<text x="${f1(lx)}" y="${f1(ly+dy)}" text-anchor="${ringish?"middle":(GHOST<0?"start":"end")}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--fg)" opacity=".8">${GHOST<0?"← ":""}${T}${GHOST>0?" →":""}</text>`;
+    } }
+  { const cd=critDays(); if(cd.length){ const c=critGeo(m); let dots="";
+    cd.forEach(p=>{ const u=uOf(p.t); if(u<0||u>UMAX) return; const [x,y]=P(u,m);
+      s+=`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(c.x)}" y2="${f1(c.y)}" stroke="var(--fg)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2"/>`;
+      dots+=p.exact?`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.8" fill="var(--fg)"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.2"/>`; });
+    s+=dots; } }
+  document.getElementById("wspiral").innerHTML=s;
+  placeCritNode(m);
+  // значки событий и подписи
+  wheel.querySelectorAll(".wnode").forEach((n,i)=>{
+    const [x,y]=nodePos(i,m); n.style.left=x+"px"; n.style.top=y+"px";
+    const lab=n.querySelector(".wlabel"), lw=lab.offsetWidth||70, lh=lab.offsetHeight||26, l=local(g.ring[i].t,m);
+    const rp=g.ringPt(g.ring[i].p), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
+    const dr=g.ns/2+7+(Math.abs(ux)*lw+Math.abs(uy)*lh)/2;
+    const dl=g.ns/2+7+lh/2, sl=i%2?1:-1;
+    let lx=lerp(ux*dr,0,l), ly=lerp(uy*dr,sl*dl,l);
+    const ax=x+lx; if(ax-lw/2<2) lx+=2-(ax-lw/2); if(ax+lw/2>W-2) lx-=(ax+lw/2)-(W-2);
+    lab.style.setProperty("--lx",lx.toFixed(1)+"px"); lab.style.setProperty("--ly",ly.toFixed(1)+"px");
+  });
+  const ctr=document.getElementById("wcenter");
+  ctr.style.left=g.cx+"px"; ctr.style.top=g.cy+"px"; ctr.style.opacity=g.S>=480?Math.max(0,1-2.5*m):0;
+  ctr.style.setProperty("--cw",Math.round(g.R0*1.7)+"px"); ctr.style.setProperty("--ct",Math.round(Math.max(34,g.S*0.085))+"px");
+}
+/* ---- правая часть (сцена события / статуэтка) едет вместе со спиралью ---- */
+const wmainEl=()=>document.querySelector(".wheel-main");
+function slotKind(){ return mode!=="events" ? "none" : (view==="overview" ? "trophy" : "stage"); }
+function targetM(){ return (mode!=="events" || wmode==="line") ? 1 : 0; }
+const R=(a,b,t)=>({x:lerp(a.x,b.x,t), y:lerp(a.y,b.y,t), w:lerp(a.w,b.w,t)});
+const place=(el,r)=>{ el.style.left=r.x.toFixed(1)+"px"; el.style.top=r.y.toFixed(1)+"px"; el.style.width=r.w.toFixed(1)+"px"; };
+function sideMeasure(){
+  const g=G, main=wmainEl(), box=document.getElementById("showcase");
+  main.classList.toggle("abs", g.side);
+  [wscroll, box, ...box.querySelectorAll(".st-banner,.st-info,.sc-wrap")].forEach(el=>{ if(!g.side){ el.style.left=el.style.top=el.style.width=""; el.style.opacity=""; el.style.visibility=""; } });
+  if(!g.side){ main.style.height=""; wscroll.style.top=""; g.L=null; return; }
+  const W=g.W, rx=g.Lw+18, rw=W-rx;
+  if(g.kind==="stage"){
+    const b=box.querySelector(".st-banner"), inf=box.querySelector(".st-info");
+    // кольцо: постер и карточка справа столбиком; линия: постер остаётся в правой колонке (только опускается), карточка — слева
+    const liw=rx-18;
+    inf.style.width=rw+"px"; inf.style.setProperty("--ov","-62px"); const rih=inf.offsetHeight;
+    inf.style.width=liw+"px"; inf.style.setProperty("--ov","0px"); const lih=inf.offsetHeight;
+    const rbh=rw*9/16, rSH=rbh+12+rih, ringH=Math.max(g.Hr,rSH), blk=Math.max(rbh,lih), y0=g.Hl+22;
+    const ry=(ringH-rSH)/2;
+    g.L={ringH, lineH:y0+blk+4, wr:(ringH-g.Hr)/2, rih, lih,
+      rb:{x:rx,y:ry,w:rw}, ri:{x:rx,y:ry+rbh+12,w:rw},
+      lb:{x:rx,y:y0+(blk-rbh)/2,w:rw}, li:{x:0,y:y0+(blk-lih)/2,w:liw}};
+  } else if(g.kind==="trophy"){
+    const t=box.querySelector(".sc-wrap"); if(!t){ g.L=null; return; }
+    t.style.width=rw+"px"; const h=t.offsetHeight, ringH=Math.max(g.Hr,h);
+    g.L={ringH, lineH:g.Hl, wr:(ringH-g.Hr)/2, rt:{x:rx,y:(ringH-h)/2,w:rw}, lt:{x:rx,y:g.Hl+20,w:rw}};
+  }
+}
+/* общая шкала перехода t: 0 — кольцо, 1 — линия.
+   Со сценой события всё движется одновременно: спираль разматывается, карточка события дугой переезжает
+   на место кольца (влево), постер опускается в правой колонке. Ничего не исчезает; обратно — в обратном порядке */
+const staged=()=>G && G.side && G.kind==="stage" && G.L;
+const spiralM=t=>staged() ? clamp01((t-0.04)/0.84) : t;
+function frame(t){ drawFrame(spiralM(t)); positionSide(t); }
+function positionSide(t){
+  const g=G; if(!g || !g.side || !g.L) return;
+  const L=g.L, main=wmainEl(), box=document.getElementById("showcase"), em=ease(spiralM(t));
+  const wheelTop=lerp(L.wr,0,em), wheelBottom=wheelTop+lerp(g.Hr,g.Hl,em);
+  wscroll.style.top=wheelTop.toFixed(1)+"px";
+  let bottom=wheelBottom;
+  if(g.kind==="stage"){
+    const b=box.querySelector(".st-banner"), inf=box.querySelector(".st-info"); if(!b||!inf) return;
+    // карточка едет дугой (чуть вниз и влево — под уходящим кольцом — и вверх на место), постер опускается чуть позже
+    const s=ease(clamp01((t-0.05)/0.6)), a=ease(clamp01((t-0.22)/0.42));
+    const P0=L.ri, P1=L.li, C={x:(P0.x+P1.x)/2+80, y:Math.max(P0.y,P1.y)+120};
+    const q0=(1-s)*(1-s), q1=2*s*(1-s), q2=s*s;
+    const ri={x:q0*P0.x+q1*C.x+q2*P1.x, y:q0*P0.y+q1*C.y+q2*P1.y, w:lerp(P0.w,P1.w,s)};
+    const rb=R(L.rb,L.lb,a);
+    place(b,rb); place(inf,ri); inf.style.setProperty("--ov",lerp(-62,0,s).toFixed(1)+"px");
+    inf.style.opacity=""; inf.style.visibility="";
+    bottom=Math.max(bottom, rb.y+rb.w*9/16, ri.y+lerp(L.rih,L.lih,s));
+    if(t<=0) bottom=L.ringH; if(t>=1) bottom=L.lineH;
+  } else if(g.kind==="trophy"){
+    const tw=box.querySelector(".sc-wrap"); if(!tw) return;
+    place(tw,L.rt); const o=clamp01(1-t*2.2); tw.style.opacity=o.toFixed(2); tw.style.visibility=o<0.02?"hidden":"";
+    bottom=lerp(L.ringH,L.lineH,em);
+  }
+  main.style.height=Math.max(bottom,wheelBottom).toFixed(1)+"px";
+}
+function nodePos(i,m){
+  const g=G, l=local(g.ring[i].t,m), a=g.ringPt(g.ring[i].p), b=[g.line[i].p, g.ay], o=OFF[i]||[0,0];
+  return [lerp(a[0],b[0],l)+o[0], lerp(a[1],b[1],l)+o[1]];
+}
+/* значки можно оттащить мышью или пальцем: видно, где событие на самом деле лежит на ленте (пунктир ведёт к точке) */
+let OFF=[];
+const OFF_MAX=140;
+function enableDrag(n,i){
+  let st=null;
+  n.addEventListener("pointerdown",e=>{ if(e.button>0) return; cancelAnimationFrame(springs[i]); st={x:e.clientX,y:e.clientY,o:(OFF[i]||[0,0]).slice(),drag:false}; n.setPointerCapture(e.pointerId); });
+  n.addEventListener("pointermove",e=>{ if(!st) return; let dx=e.clientX-st.x, dy=e.clientY-st.y;
+    if(!st.drag && Math.hypot(dx,dy)<5) return; st.drag=true; n.classList.add("dragging");
+    let ox=st.o[0]+dx, oy=st.o[1]+dy; const L=Math.hypot(ox,oy); if(L>OFF_MAX){ ox*=OFF_MAX/L; oy*=OFF_MAX/L; }
+    OFF[i]=[ox,oy]; drawFrame(spiralM(wm)); });
+  const end=e=>{ if(!st) return; if(st.drag){ n._dragged=true; n.classList.remove("dragging"); springBack(i); } st=null; };
+  n.addEventListener("pointerup",end); n.addEventListener("pointercancel",end);
+  n.addEventListener("click",e=>{ if(n._dragged){ n._dragged=false; e.stopPropagation(); e.preventDefault(); } });
+}
+const springs={};
+function springBack(i){
+  cancelAnimationFrame(springs[i]); const o=(OFF[i]||[0,0]).slice(), t0=performance.now(), dur=reduceMotion?0:520;
+  const back=k=>{ const c=1.6; return 1-Math.pow(1-k,3)*(1+c*k); };   // мягкий возврат на место
+  const step=now=>{ const k=dur?Math.min(1,(now-t0)/dur):1, f=1-back(k);
+    OFF[i]=[o[0]*f, o[1]*f]; drawFrame(spiralM(wm)); if(k<1) springs[i]=requestAnimationFrame(step); else OFF[i]=[0,0]; };
+  springs[i]=requestAnimationFrame(step);
+}
+let lastSlot="", lastKind="", tweenOn=false;
+/* плавный уход правой части (переход в «Фильмы сезона» / «Таблицы») и её возвращение */
+function tween(dur, from, to, onEnd, onMid){
+  cancelAnimationFrame(wanim); wanimOn=true; wanimTo=to.m; tweenOn=true;
+  const main=wmainEl(), t0=performance.now(); let mid=false;
+  const step=now=>{ const k=dur?Math.min(1,(now-t0)/dur):1, e=ease(clamp01(k*1.35));
+    wm=lerp(from.m,to.m,k); drawFrame(wm);
+    main.style.height=lerp(from.h,to.h,e).toFixed(1)+"px"; wscroll.style.top=lerp(from.top,to.top,e).toFixed(1)+"px";
+    if(!mid && k>=0.55){ mid=true; onMid&&onMid(); }
+    if(k<1) wanim=requestAnimationFrame(step); else { wanimOn=false; tweenOn=false; onEnd&&onEnd(); } };
+  wanim=requestAnimationFrame(step);
+}
+function leaveTween(){
+  const main=wmainEl(), box=document.getElementById("showcase");
+  document.querySelector(".wheel-box").classList.add("forced");
+  box.classList.add("sc-hide");
+  const from={m:wm, h:main.offsetHeight, top:parseFloat(wscroll.style.top)||0};
+  tween(reduceMotion?0:(wm<1?1300:650), from, {m:1, h:G.Hl, top:0}, ()=>{ box.classList.remove("sc-hide"); box.innerHTML=""; box.className="showcase"; layoutWheel(); frame(1); });
+}
+function enterTween(){
+  const main=wmainEl(), box=document.getElementById("showcase"), h0=main.offsetHeight;
+  box.classList.add("sc-hide");
+  layoutWheel(); if(!G) return;
+  const tm=targetM();
+  if(!G.side || !G.L){ box.classList.remove("sc-hide"); if(Math.abs(wm-tm)>0.001) animateWheel(tm); return; }
+  positionSide(tm);                                    // правая часть сразу на своём конечном месте, но пока невидима
+  const to={m:tm, h:tm===0?G.L.ringH:G.L.lineH, top:tm===0?G.L.wr:0};
+  main.style.height=h0+"px"; drawFrame(wm);
+  tween(reduceMotion?0:(Math.abs(wm-tm)>0.001?1300:650), {m:wm, h:h0, top:0}, to, null, ()=>box.classList.remove("sc-hide"));
+}
+function layoutWheel(){
+  const main=wmainEl(), tm=targetM(), k=slotKind();
+  main.classList.toggle("line",tm===1); main.classList.toggle("has-stage",k==="stage"); main.classList.toggle("no-side",k==="none");
+  document.querySelector(".wheel-box").classList.toggle("forced",mode!=="events");
+  G=geom(); if(!G) return;
+  document.getElementById("wx-ring").innerHTML=extrasRing();
+  document.getElementById("wx-line").innerHTML=extrasLine();
+  sideMeasure();
+  frame(wm);
+  document.getElementById("w-ring").setAttribute("aria-pressed",String(wmode==="ring"));
+  document.getElementById("w-line").setAttribute("aria-pressed",String(wmode==="line"));
+  document.getElementById("wheel-hint").textContent = wmode==="ring" && mode==="events"
+    ? `Time spiral: January ${Y0} at the centre → March ${Y0+1} on the outside. Winter at the top, summer at the bottom. Icons can be dragged. The ends of the ribbon lead to the neighbouring seasons`
+    : `Season ribbon: January ${Y0} → March ${Y0+1}. Click an event icon to open it. The ends of the ribbon lead to the neighbouring seasons`;
+}
+let wanimOn=false, wanimTo=null;
+function animateWheel(target){
+  cancelAnimationFrame(wanim); wanimOn=true; wanimTo=target;
+  const from=wm, t0=performance.now(), dur=reduceMotion?0:(staged()?2100:1400)*Math.max(0.35,Math.abs(target-from));
+  const step=now=>{ const k=dur?Math.min(1,(now-t0)/dur):1; wm=from+(target-from)*k; frame(wm); if(k<1) wanim=requestAnimationFrame(step); else wanimOn=false; };
+  wanim=requestAnimationFrame(step);
+}
+function updateWheel(){
+  wheel.querySelectorAll(".wnode").forEach(n=>n.setAttribute("aria-current",String(mode==="events" && view===n.dataset.ev)));
+  wheel.querySelectorAll(".cnode").forEach(n=>n.setAttribute("aria-current",String(mode==="lists")));
+  setCenterOld(); setShowcase();
+  const slot=mode+"|"+(mode==="events"?view:""), kind=slotKind();
+  { const key=S.id+"|"+slot; if(wKey && key!==wKey && wmode==="ring"){ wmode="line"; OFF=[]; } wKey=key; }
+  if(slot!==lastSlot){
+    const prev=lastKind; lastSlot=slot; lastKind=kind;
+    if(kind==="none" && prev && prev!=="none" && G && G.side){ leaveTween(); return; }
+    if(prev==="none" && kind!=="none"){ enterTween(); return; }
+    layoutWheel();
+  }
+  const tm=targetM(); if(tweenOn) return; if(Math.abs(wm-tm)>0.001 && !wanimOn) animateWheel(tm); else if(wanimOn && wanimTo!==tm) animateWheel(tm);
+}
+document.querySelectorAll("[data-wmode]").forEach(b=>b.addEventListener("click",()=>{
+  if(wmode===b.dataset.wmode) return;
+  wmode=b.dataset.wmode;
+  OFF=[];
+  layoutWheel(); animateWheel(targetM());
+}));
+if(window.ResizeObserver){ let last=0; new ResizeObserver(()=>{ const w=wscroll.clientWidth; if(Math.abs(w-last)>4){ last=w; layoutWheel(); } }).observe(wscroll); }
+else window.addEventListener("resize",layoutWheel);
+
+/* ===================== ОБЗОР И СОБЫТИЯ ===================== */
+/* главный приз события; у премий, которые ещё не вручены, — null */
+const mainWin=e=> e.kind==="fest" ? (e.top?[e.top[0],e.top[2]]:null) : (e.cats&&e.cats.length&&!noWin(e) ? [e.cats[0][0],e.cats[0][1].find(x=>x[2])?.[0]||e.cats[0][1][0][0]] : null);
+const soonText=e=>`Ceremony: ${fmtDay(D(e.start))} ${D(e.start).getUTCFullYear()}${!isSoon(e)?`. Nominees announced${e.noms?" "+e.noms:""}`:e.noms?`. Nominations will be announced ${e.noms}`:""}`;
+function renderOverview(){
+  return `<section class="event">
+    <div class="row-label"><p class="label">Top winners of the season</p><p class="label" style="text-transform:none;letter-spacing:0">${EVENTS.length} events · ${Object.keys(PATH).length} films</p></div>
+    <div class="tiles">${EVENTS.map(e=>{
+      const mw=mainWin(e), bn=`<span class="bn" style="background-image:url(img/${S.id}/${e.id}.webp)" role="img" aria-label="${esc(e.name)}"></span><span class="k">${esc(span(e))}</span>`;
+      if(!mw) return `<button class="tile soon" data-ev="${e.id}" style="--ec:var(${e.c})">${bn}<span class="soon-card">${trophyHTML(e.id)}<b>${isSoon(e)?(e.short?"Shortlists":"Coming up"):"Nominees"}</b></span><span class="p">${esc(soonText(e))}</span><span class="w">${esc(e.name)}</span></button>`;
+      const [prize, fid] = mw, f=film(fid);
+      return `<button class="tile" data-ev="${e.id}" style="--ec:var(${e.c})">${bn}
+        ${poster(f,{ev:e.id})}<span class="p">${esc(prize)}</span><span class="w">${esc(f.ru)}</span></button>`;
+    }).join("")}</div></section>`;
+}
+/* кубики под постером: 10 событий сезона; у каждого подсказка — что именно было у фильма на этом событии */
+function cubeTip(e){ return e.name; }   // при наведении — только название события; весь путь — в карточке фильма
+function stripHTML(fid, events, PX){
+  const parts=events.map(e=>{ const ps=(PX[fid]||[]).filter(p=>p.ev===e.id), l=Math.max(0,...ps.map(p=>p.lvl)); return {e,ps,l}; });
+  const said=parts.filter(x=>x.l).map(x=>x.e.name+(x.l>=2?" — prize or win":" — selected")).join("; ");
+  return `<span class="path" role="img" aria-label="Film's path: ${esc(said||"no data")}">${parts.map(({e,ps,l})=>`<i class="${l?"l"+l:""}" style="--ec:var(${e.c})" data-tip="${esc(cubeTip(e))}"></i>`).join("")}</span>`;
+}
+const pathStrip=fid=>stripHTML(fid, EVENTS, PATH);
+/* полоска для фильма из другого сезона: его путь по родному сезону, в цветах того сезона */
+function homeStrip(fid){
+  if(S.films[fid]) return pathStrip(fid);
+  const x=SEASONS.filter(x=>x!==S && x.films[fid]).sort((a,b)=>Math.abs(a.y0-S.y0)-Math.abs(b.y0-S.y0))[0];
+  if(!x) return pathStrip(fid);
+  const o=seasonPath(x.id);
+  return stripHTML(fid, Object.values(o.EV).sort((a,b)=>a.i-b.i), o.PATH).replace('<span class="path"', `<span class="path pal-${x.id}" title="Path through season ${esc(x.title)}"`);
+}
+function awardCard(a, evId){
+  const f=film(a[2]);
+  return `<button class="award" data-open="${f.id}"><span class="what">${esc(a[0])}</span>${poster(f,{ev:evId})}${pathStrip(f.id)}
+    <span class="t">${esc(f.ru)}</span><span class="who">${esc(a[3]||f.dir)}</span></button>`;
+}
+function evNav(e){
+  const k=EVENTS.findIndex(x=>x.id===e.id), p=EVENTS[k-1], n=EVENTS[k+1];
+  return `<div class="ev-nav"><button data-ev="${p?.id||""}" ${p?"":"disabled"}>← ${esc(p?.name||"")}</button>
+    <button data-ev="${n?.id||""}" ${n?"":"disabled"}>${esc(n?.name||"")} →</button></div>`;
+}
+function stageHTML(e){
+  const mw=mainWin(e), f=mw&&film(mw[1]), prize=mw&&mw[0];
+  return `<div class="stage" style="--ec:var(${e.c})">
+    <div class="st-banner"><span class="bn" style="background-image:url(img/${S.id}/${e.id}.webp)" role="img" aria-label="Poster: ${esc(e.full)}"></span></div>
+    <div class="st-info">
+      <div class="st-head">${trophyHTML(e.id)}<div><h2>${esc(e.full)}</h2><span class="info">${esc(span(e))} · ${esc(e.info.replace(/^[^·]*·\s*/,""))}</span></div></div>
+      ${f?`<button class="st-win" data-open="${f.id}">${poster(f,{ev:e.id})}<span class="st-wt"><span class="pz">${esc(prize)}</span><b>${esc(f.ru)}</b>
+        <span class="orig">${esc(f.orig)}</span><span class="dir">${esc(f.dir)}</span></span></button>`:(isSoon(e)&&e.short?`<div class="st-soon"><b>Shortlists announced</b><span>${esc(e.shortDate)} — in ${e.short.length} categories. ${esc(soonText(e))}.</span><span>Shortlists are below; films on them already have a lit cube for «${esc(e.name)}».</span></div>`:isSoon(e)?`<div class="st-soon"><b>The award is still ahead</b><span>${esc(soonText(e))}.</span><span>Nominees and winners will appear here, and the season's films will light up their award cubes.</span></div>`:`<div class="st-soon"><b>Nominees announced</b><span>${esc(soonText(e))}.</span><span>Nominees are below by category; their films' cubes are already lit. Winners will be marked after the ceremony.</span></div>`)}
+      ${evNav(e)}
+    </div></div>`;
+}
+function evHead(e){
+  return `<div class="ev-banner"><span class="bn" style="background-image:url(img/${S.id}/${e.id}.webp)" role="img" aria-label="Poster: ${esc(e.full)}"></span></div><div class="ev-head has-bn">${trophyHTML(e.id)}<div><h2>${esc(e.full)}</h2><span class="info">${esc(span(e))} · ${esc(e.info.replace(/^[^·]*·\s*/,""))}</span></div>${evNav(e)}</div>`;
+}
+function pathSummary(fid, curEv){
+  const P=PATH[fid]||[], evs=[...new Set(P.map(p=>p.ev))].sort((a,b)=>EV[a].i-EV[b].i);
+  const clean=t=>t.replace(/^(Won|Nominated): /,"");
+  return `<div class="psum">${evs.map(eid=>{ const e=EV[eid], ps=P.filter(p=>p.ev===eid).sort((a,b)=>b.lvl-a.lvl);
+    return `<div class="ps-row${eid===curEv?" cur":""}" style="--ec:var(${e.c})">${trophyHTML(eid)}<div><b>${esc(e.name)}</b><ul>${ps.map(p=>`<li class="${p.lvl>=2?"w":""}">${esc(clean(p.text))}</li>`).join("")}</ul></div></div>`; }).join("")}</div>`;
+}
+function otherPills(fid, exceptEv){
+  return (PATH[fid]||[]).filter(p=>p.ev!==exceptEv && p.lvl>=1).sort((a,b)=>EV[a.ev].i-EV[b.ev].i)
+    .map(p=>`<span class="pill${p.lvl<2?" out":""}">${esc(EV[p.ev].name)}: ${esc(p.text)}</span>`).join("");
+}
+const plural=(n,a,b,c)=>{ if(EN) return n+" "+(n===1?a:b); const m10=n%10,m100=n%100;return n+" "+(m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c)};
+/* «Другие программы»: у каждой секции фестиваля — её призы и весь состав, у победителей плашка на постере.
+   Группа призов привязывается к секции, если совпадает название и больше половины её победителей есть в составе этой секции;
+   остальные (сквозные) призы — «Золотая камера», ФИПРЕССИ, независимые жюри — идут отдельным блоком «Другие призы». */
+const secKey=t=>{ const m=String(t).match(/«([^»]+)»/); return (m?m[1]:String(t).split(/ — |\(/)[0]).trim().toLowerCase(); };
+function festSections(e){
+  const secs=(e.extra||[]).map(([t,ids])=>({t, ids:Array.isArray(ids)?ids:String(ids).split(" "), k:secKey(t), prizes:[]})), other=[];
+  for(const [g,list] of e.progs||[]){
+    const gk=secKey(g), match=secs.filter(x=>x.k===gk||x.k.startsWith(gk)||gk.startsWith(x.k));
+    const inSec=a=>match.find(x=>x.ids.includes(a[2])), covered=list.filter(inSec).length;
+    if(!match.length || covered*2<=list.length){ other.push([g,list]); continue; }
+    // приз — к той подсекции, где показан фильм («Панорама» и «Панорама» — документальное кино); остальные — к основной
+    const main=match.reduce((m,x)=>list.filter(a=>x.ids.includes(a[2])).length>list.filter(a=>m.ids.includes(a[2])).length?x:m, match[0]);
+    list.forEach(a=>(inSec(a)||main).prizes.push(a));
+  }
+  return {secs, other};
+}
+function festProgsHTML(e){
+  const {secs, other}=festSections(e);
+  const filmBtn=(fid,mk)=>{ const f=film(fid); return `<button class="film" data-open="${fid}">${poster(f,{mark:mk,ev:e.id})}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="d">${esc(f.dir)}</span></button>`; };
+  const sec=x=>{ const mk=fid=>(x.prizes.find(a=>a[2]===fid)||[])[1]||"";
+    return `<details class="prog"><summary><b>${esc(x.t)}</b><span>${plural(x.ids.length,"film","films","films")}${x.prizes.length?" · "+plural(x.prizes.length,"prize","prizes","prizes"):""}</span></summary>
+      ${x.prizes.length?`<p class="prog-sub">Section prizes</p><div class="shelf prog-shelf">${x.prizes.map(a=>awardCard(a,e.id)).join("")}</div><p class="prog-sub">Programme</p>`:""}
+      <div class="grid" style="padding:4px 14px 16px">${x.ids.map(fid=>filmBtn(fid,mk(fid))).join("")}</div></details>`; };
+  const grp=([g,list])=>`<details class="prog"><summary><b>${esc(g)}</b><span>${plural(list.length,"prize","prizes","prizes")}</span></summary>
+      <div class="shelf prog-shelf">${list.map(a=>awardCard(a,e.id)).join("")}</div></details>`;
+  return (secs.length?`<p class="label">Other programmes</p><div class="progs">${secs.map(sec).join("")}</div>`:"")
+       + (other.length?`<p class="label">Other prizes</p><div class="progs">${other.map(grp).join("")}</div>`:"");
+}
+function renderFest(e){
+  const top=film(e.top[2]);
+  const juryOf = fid => e.jury.find(a=>a[2]===fid);
+  const mark = fid => fid===e.top[2] ? e.top[1] : (juryOf(fid)?.[1]||"");
+  return `<section class="event" style="--ec:var(${e.c})">
+    <p class="label">${esc(e.juryLabel||"Main competition jury prizes")}</p>
+    <div class="shelf">${e.jury.map(a=>awardCard(a,e.id)).join("")}</div>
+    <p class="label">${esc(e.compLabel||"Main competition")} · ${plural(e.comp.length,"film","films","films")}</p>
+    <div class="grid">${e.comp.map(fid=>{const f=film(fid);return `<button class="film" data-open="${fid}">${poster(f,{mark:mark(fid),ev:e.id})}${pathStrip(fid)}
+      <span class="t">${esc(f.ru)}</span><span class="d">${esc(f.dir)}</span></button>`}).join("")}</div>
+    ${festProgsHTML(e)}
+    ${e.honor.length?`<p class="label">Honorary awards</p><ul class="honor">${e.honor.map(h=>`<li><span class="h">${esc(h[0])}</span><span>${esc(h[1])}</span></li>`).join("")}</ul>`:""}
+  </section>`;
+}
+function renderAward(e){
+  if(isSoon(e)) return `<section class="event" style="--ec:var(${e.c})">
+    ${e.short?`<p class="label">Shortlists · ${esc(e.shortDate||"")}</p>
+    <p class="tbl-note">The Academy's preliminary selection in ${e.short.length} categories: nominees will be chosen only from these lists. The order is alphabetical, as at the Academy.</p>
+    ${e.short.map(([cat,list])=>`<div class="cat"><h3>${esc(cat)} <small class="sl-n">${list.length}</small></h3><div class="cat-row"><div class="cat-in many">
+      ${list.map(([fid,who])=>{const f=film(fid); return `<button class="nom" data-open="${fid}">${poster(f,{ev:e.id})}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(who||f.dir)}</span></button>`}).join("")}
+    </div></div></div>`).join("")}
+    <p class="label">Other categories</p>`:""}
+    <p class="tbl-note">${esc(soonText(e))}. Categories as last year; nominees and winners will appear here once announced.</p>
+    ${templateCats(e.id).filter(cat=>!(e.short||[]).some(x=>x[0]===cat)).map(cat=>`<div class="cat"><h3>${esc(cat)}</h3><div class="cat-soon">
+      <div class="cs-card"><span>Nominees</span><b>${esc(e.noms||"date TBA")}</b></div>
+      <div class="cs-card"><span>Winner</span><b>${esc(dShort(e.start))}</b></div></div></div>`).join("")}
+  </section>`;
+  return `<section class="event" style="--ec:var(${e.c})">
+    ${e.cats.map(([cat,list])=>`<div class="cat"><h3>${esc(cat)}</h3><div class="cat-row"><div class="cat-in${list.length>=4?" many":""}">
+      ${list.map(([fid,who,win])=>{const f=film(fid);
+        return win ? `<button class="win" data-open="${fid}"><div class="pw">${poster(f,{ev:e.id})}${pathStrip(fid)}</div><div><span class="lab">Winner</span><div class="t">${esc(f.ru)}</div><div class="who">${esc(who||f.dir)}</div></div></button>`
+                   : `<button class="nom" data-open="${fid}">${poster(f,{ev:e.id})}${pathStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(who||f.dir)}</span></button>`}).join("")}
+    </div></div></div>`).join("")}
+    ${e.honor&&e.honor.length?`<p class="label">Honorary awards</p><ul class="honor">${e.honor.map(h=>`<li><span class="h">${esc(h[0])}</span><span>${esc(h[1])}</span></li>`).join("")}</ul>`:""}
+  </section>`;
+}
+
+/* ===================== ФИЛЬМЫ СЕЗОНА ===================== */
+const fstate={filter:"all", sort:"score", q:""};
+function score(fid){ return (PATH[fid]||[]).reduce((s,p)=>s+(p.lvl===3?5:p.lvl===2?3:1),0); }
+/* образец полоски с подписями — для «Как читать» и каталога фильмов */
+function cubesLegend(){
+  const demo={cannes:3,toronto:1,critics:1,globes:2,oscar:3};
+  const cubes=EVENTS.map(e=>`<i class="${demo[e.id]?"l"+demo[e.id]:""}" style="--ec:var(${e.c})" data-tip="${esc(e.name)}"></i>`).join("");
+  return `<div class="legend">
+    <div class="lg-demo"><span class="path big">${cubes}</span><div class="lg-axis"><span>5 festivals</span><span>5 awards</span></div></div>
+    <ul class="lg-keys">
+      <li><span class="path big one"><i></i></span>grey — the film wasn't there</li>
+      <li><span class="path big one"><i class="l1" style="--ec:var(--e-cannes)"></i></span>event colour — shown in a programme or nominated</li>
+      <li><span class="path big one"><i class="l2" style="--ec:var(--e-cannes)"></i></span>with a white dot — prize or win</li>
+    </ul>
+    <p class="lg-note">The cubes follow the season: Sundance, Berlinale, Cannes, Venice, Toronto, then Critics’ Choice, the Globes, BAFTA, Actor Awards, the Oscars. Hover over a cube to see the event, click the poster to see the film's whole path. In the example the film won a prize at Cannes, screened at Toronto, was nominated for Critics’ Choice and won at the Globes and the Oscars.</p>
+  </div>`;
+}
+function renderFilms(){
+  const ids=Object.keys(PATH), q=fstate.q.trim().toLowerCase();
+  let list=ids.filter(fid=>{
+    const kinds=new Set(PATH[fid].filter(p=>!p.sl).map(p=>EV[p.ev].kind));
+    if(fstate.filter==="both" && !(kinds.has("fest")&&kinds.has("award"))) return false;
+    if(fstate.filter==="won" && !PATH[fid].some(p=>p.lvl>=2)) return false;
+    if(q){const f=film(fid); if(![f.ru,f.orig,f.en,f.dir].join(" ").toLowerCase().includes(q)) return false;}
+    return true;
+  });
+  const by={score:(a,b)=>score(b)-score(a)||film(a).ru.localeCompare(film(b).ru),
+            title:(a,b)=>film(a).ru.localeCompare(film(b).ru),
+            first:(a,b)=>firstEvent(a).i-firstEvent(b).i||score(b)-score(a)}[fstate.sort];
+  list.sort(by);
+  return `<section class="event">
+    <div class="fbar">
+      <input id="fq" type="search" placeholder="Title or director" value="${esc(fstate.q)}" aria-label="Search">
+      <span class="cnt l">${list.length} of ${ids.length}</span>
+      <div class="fbar-r">
+      <button class="chip" data-ff="all" aria-pressed="${fstate.filter==="all"}">All films</button>
+      <button class="chip" data-ff="both" aria-pressed="${fstate.filter==="both"}">Festival → award</button>
+      <button class="chip" data-ff="won" aria-pressed="${fstate.filter==="won"}">With prizes</button>
+      <select id="fs" aria-label="Sort">
+        <option value="score"${fstate.sort==="score"?" selected":""}>Most prizes first</option>
+        <option value="first"${fstate.sort==="first"?" selected":""}>By first screening</option>
+        <option value="title"${fstate.sort==="title"?" selected":""}>By title</option>
+      </select>
+      </div>
+    </div>
+    <details class="howto-inline"><summary>How to read the cubes under the posters</summary>${cubesLegend()}</details>
+    <div class="grid">${list.map(fid=>{const f=film(fid);
+      return `<button class="film" data-open="${fid}">${poster(f)}${pathStrip(fid)}
+        <span class="t">${esc(f.ru)}</span><span class="d">${esc(f.dir)}</span></button>`}).join("")}</div>
+  </section>`;
+}
+
+/* ===================== ТАБЛИЦА ПРЕМИЙ ===================== */
+const TGROUPS=[
+ ["main","Main",[["film","Best Film"],["dir","Director"],["actor","Actor"],["actress","Actress"],["sactor","Supporting Actor"],["sactress","Supporting Actress"]]],
+ ["script","Screenplay",[["orig","Original Screenplay"],["adapt","Adapted Screenplay"]]],
+ ["special","Special categories",[["intl","International Feature"],["anim","Animated Feature"],["doc","Documentary Feature"],["british","British Film"],["debut","Debut"],["family","Children's & Family Film"],["comedy","Comedy"],["boxoffice","Box Office Achievement"]]],
+ ["cast","Cast & casting",[["young","Young Performer"],["casting","Casting"],["stunts","Stunts"]]],
+ ["craft","Craft",[["cinema","Cinematography"],["edit","Editing"],["design","Production Design"],["costume","Costume Design"],["makeup","Makeup & Hairstyling"],["sound","Sound"],["vfx","Visual Effects"],["score","Score"],["song","Song"]]],
+ ["short","Short films",[["short_anim","Animated"],["short_live","Live action"],["short_doc","Documentary"]]]
+];
+const TCOLS=TGROUPS.flatMap(g=>g[2]);
+const TMAP={
+ critics:{"Best Film":"film","Best Director":"dir","Best Actor":"actor","Best Actress":"actress","Supporting Actor":"sactor","Supporting Actress":"sactress","Original Screenplay":"orig","Adapted Screenplay":"adapt","Foreign Language Film":"intl","Animated Feature":"anim","Comedy":"comedy","Young Actor/Actress":"young","Casting & Ensemble":"casting","Ensemble Cast":["casting","ensemble cast"],"Cinematography":"cinema","Editing":"edit","Best Production Design":"design","Costume Design":"costume","Makeup & Hairstyling":"makeup","Sound":"sound","Visual Effects":"vfx","Score":"score","Song":"song"},
+ globes:{"Motion Picture – Drama":["film","drama"],"Motion Picture – Musical or Comedy":["film","musical or comedy"],"Best Director":"dir","Actor – Drama":["actor","drama"],"Actor – Musical or Comedy":["actor","musical or comedy"],"Actress – Drama":["actress","drama"],"Actress – Musical or Comedy":["actress","musical or comedy"],"Supporting Actor":"sactor","Supporting Actress":"sactress","Screenplay":["script","one category for both screenplays"],"Non-English Language Film":"intl","Animated Feature":"anim","Score":"score","Song":"song","Cinematic and Box Office Achievement":"boxoffice"},
+ bafta:{"Best Film":"film","Best Director":"dir","Actor":"actor","Actress":"actress","Supporting Actor":"sactor","Supporting Actress":"sactress","Original Screenplay":"orig","Adapted Screenplay":"adapt","Film Not in the English Language":"intl","Documentary Feature":"doc","Animated Feature":"anim","Outstanding British Film":"british","Outstanding Debut by a British Writer, Director or Producer":["debut","British filmmaker"],"Children's & Family Film":"family","Casting":"casting","Cinematography":"cinema","Editing":"edit","Best Production Design":"design","Costume Design":"costume","Makeup & Hairstyling":"makeup","Sound":"sound","Visual Effects":"vfx","Score":"score","Song":"song","British Short Animation":["short_anim","British"],"British Short Film":["short_live","British"]},
+ actors:{"Ensemble Cast":["film","ensemble cast"],"Actor":"actor","Actress":"actress","Supporting Actor":"sactor","Supporting Actress":"sactress","Stunts":"stunts"},
+ oscar:{"Best Film":"film","Best Director":"dir","Best Actor":"actor","Best Actress":"actress","Supporting Actor":"sactor","Supporting Actress":"sactress","Original Screenplay":"orig","Adapted Screenplay":"adapt","International Feature":"intl","Animated Feature":"anim","Documentary Feature":"doc","Casting":"casting","Cinematography":"cinema","Editing":"edit","Best Production Design":"design","Costume Design":"costume","Makeup & Hairstyling":"makeup","Sound":"sound","Visual Effects":"vfx","Score":"score","Song":"song","Animated Short Film":"short_anim","Live Action Short Film":"short_live","Documentary Short Film":"short_doc"}
+};
+const PERSON=new Set(["dir","actor","actress","sactor","sactress","young","song"]);
+let tgroup="all";
+/* категории невручённой премии берём из последнего сезона, где она уже вручена */
+function templateCats(eid){
+  for(const x of [...SEASONS].reverse()){ const e=x.events.find(v=>v.id===eid); if(e&&e.cats&&e.cats.length) return e.cats.map(c=>c[0]); }
+  return [];
+}
+const isSoon=e=>!e.cats||!e.cats.length;
+/* номинанты уже объявлены, победителей ещё нет */
+const noWin=e=>isSoon(e)||!e.cats.some(c=>c[1].some(x=>x[2]));
+const dShort=s=>fmtDay(D(s))+" "+D(s).getUTCFullYear();
+function soonWinners(e){
+  const out={}; templateCats(e.id).forEach(cat=>{ const m=TMAP[e.id][cat]; if(!m) return; const [key]=Array.isArray(m)?m:[m,""]; out[key]=[{soon:true,e}]; });
+  return out;
+}
+function winnersOf(eid){
+  const out={}; EV[eid].cats.forEach(([cat,list])=>{ const m=TMAP[eid][cat]; if(!m) return; const [key,nt]=Array.isArray(m)?m:[m,""];
+    list.filter(x=>x[2]).forEach(w=>(out[key] ||= []).push({fid:w[0], who:w[1]||"", nt})); });
+  return out;
+}
+function renderTable(){
+  const prem=EVENTS.filter(e=>e.kind==="award"), Ws=Object.fromEntries(prem.map(e=>[e.id,noWin(e)?soonWinners(e):winnersOf(e.id)])), osc=Ws.oscar;
+  const same=(key,w)=>{ const ref = key==="script" ? [...(osc.orig||[]),...(osc.adapt||[])] : (osc[key]||[]);
+    return ref.some(o=>o.fid===w.fid && (!PERSON.has(key) || o.who===w.who)); };
+  const card=(key,w)=>{ if(w.soon) return `<div class="tsoon"><span>results</span><b>${esc(dShort(w.e.start))}</b>${!isSoon(w.e)?`<small>nominees announced</small>`:w.e.noms?`<small>nominees: ${esc(w.e.noms)}</small>`:""}</div>`;
+    const f=film(w.fid);
+    return `<button class="tcard" data-open="${w.fid}">${poster(f)}${pathStrip(w.fid)}
+      ${PERSON.has(key)&&w.who?`<span class="who"><b>${esc(w.who)}</b></span>`:""}<span class="t">${esc(f.ru)}</span>${w.nt?`<span class="nt">${esc(w.nt)}</span>`:""}</button>`; };
+  const groups=TGROUPS.filter(g=>tgroup==="all"||g[0]===tgroup);
+  const row=([key,name])=>`<tr><th class="rowh" scope="row">${esc(name)}</th>${prem.map(e=>{
+      const W=Ws[e.id], cls="";
+      if(key==="adapt" && W.script) return "";
+      if(key==="orig" && W.script) return `<td rowspan="2" class="${cls}"><div class="tcell">${W.script.map(w=>card("script",w)).join("")}</div></td>`;
+      const ws=W[key]; if(!ws) return `<td class="empty${cls}">no category</td>`;
+      return `<td class="${cls}"><div class="tcell">${ws.map(w=>card(key,w)).join("")}</div></td>`;
+    }).join("")}</tr>`;
+  const rows=groups.map(g=>{ const cols=g[2].filter(([key])=>prem.some(e=>Ws[e.id][key]||(key==="orig"||key==="adapt")&&Ws[e.id].script));
+    return `<tr class="grp"><th colspan="${prem.length+1}"><span>${esc(g[1])}</span></th></tr>`+cols.map(row).join(""); }).join("");
+  return `<section class="event">
+    <div class="fbar"><div class="fbar-l">${[["all","All categories"],...TGROUPS.map(g=>[g[0],g[1]])].map(([k,n])=>`<button class="chip" data-tg="${k}" aria-pressed="${tgroup===k}">${esc(n)}</button>`).join("")}</div>${ttypeBar()}</div>
+    ${prem.some(noWin)?`<p class="tbl-note"><b>This season's awards are still ahead</b> — the cells show the dates when the winners will be known (and when the nominees are announced).</p>`:""}
+    <p class="tbl-note">Winners of every film category of the season's five awards. The awards have different sets of categories, so some cells say “no category”. The Golden Globes have two winners in the picture and lead acting categories (drama and comedy), while screenplay is a single category. For Actor Awards the “Best Film” row shows the ensemble prize. The strip under the poster is the film's path through the season's ten events.</p>
+    <div class="tbl-wrap"><table class="ptable">
+      <thead><tr><th class="rowh corner">Category</th>${prem.map(e=>`<th class="ph" style="--ec:var(${e.c})"><div class="phin">${trophyHTML(e.id)}<div><b>${esc(e.name)}</b><span>${esc(span(e))}</span></div></div></th>`).join("")}</tr></thead>
+      <tbody>${rows}
+      </tbody></table></div>
+  </section>`;
+}
+
+/* ===================== ТАБЛИЦА ФЕСТИВАЛЕЙ =====================
+   Строки — сопоставимые призы; у фестивалей они называются по-разному, примечание в клетке говорит, как именно. */
+let ttype="awards", fgroup="all";
+try{ const t=localStorage.getItem("season25-ttype"); if(t==="fests"||t==="awards"||t==="years") ttype=t; }catch(e){}
+const awardWins=fid=>(PATH[fid]||[]).filter(p=>EV[p.ev].kind==="award"&&p.lvl===3);
+const awardNoms=fid=>(PATH[fid]||[]).filter(p=>EV[p.ev].kind==="award"&&!p.sl);
+function ttypeBar(){
+  return `<div class="seg" role="group" aria-label="Which table"><button data-tt="awards" aria-pressed="${ttype==="awards"}">Awards</button><button data-tt="fests" aria-pressed="${ttype==="fests"}">Festivals</button><button data-tt="years" aria-pressed="${ttype==="years"}">By year</button></div>`;
+}
+/* ===================== ОДНО СОБЫТИЕ ПО ГОДАМ =====================
+   Столбцы — сезоны, строки — те же призы и категории, что в таблицах сезона. Кубики под постером — путь фильма в его сезоне. */
+let yev="cannes"; try{ const v=localStorage.getItem("season25-yev"); if(v) yev=v; }catch(e){}
+const stripFor=(fid,ctx)=>stripHTML(fid, ctx.S.events, ctx.PATH);
+function winnersFrom(e){
+  const out={}; (e.cats||[]).forEach(([cat,list])=>{ const m=TMAP[e.id][cat]; if(!m) return; const [key,nt]=Array.isArray(m)?m:[m,""];
+    list.filter(x=>x[2]).forEach(w=>(out[key] ||= []).push({fid:w[0], who:w[1]||"", nt})); });
+  return out;
+}
+function renderYearTable(){
+  if(!EV[yev]) yev="cannes";
+  const kind=EV[yev].kind, cols=SEASONS.map(x=>{ const ctx=seasonPath(x.id), e=x.events.find(v=>v.id===yev), m=x.meta[yev]||{};
+    return {x, ctx, e:Object.assign({},e,m), year:(m.start||"").slice(0,4)}; });
+  const card=(c,fid,who,nt,key)=>{ const f=film(fid);
+    return `<button class="tcard" data-open="${fid}">${poster(f)}${stripFor(fid,c.ctx)}
+      ${who&&(kind==="fest"||PERSON.has(key))?`<span class="who"><b>${esc(who)}</b></span>`:""}<span class="t">${esc(f.ru)}</span>${nt?`<span class="nt">${esc(nt)}</span>`:""}</button>`; };
+  const soonCell=c=>`<div class="tsoon"><span>results</span><b>${esc(dShort(c.e.start))}</b>${!isSoon(c.e)?`<small>nominees announced</small>`:c.e.noms?`<small>nominees: ${esc(c.e.noms)}</small>`:""}</div>`;
+  let groups=[];
+  if(kind==="fest"){
+    const order=[];   // группы и строки в порядке первого появления
+    cols.forEach(c=>(c.x.ft||[]).forEach(([gk,gn,rows])=>{ let g=order.find(o=>o.k===gk); if(!g){ g={k:gk,n:gn,rows:[]}; order.push(g); }
+      rows.forEach(([name,cells])=>{ if(cells[yev] && !g.rows.includes(name)) g.rows.push(name); }); }));
+    const cellOf=(c,name)=>{ for(const [,,rows] of (c.x.ft||[])) for(const [n,cells] of rows) if(n===name) return cells[yev]; return null; };
+    groups=order.filter(g=>g.rows.length).map(g=>({n:g.n, rows:g.rows.map(name=>[name, cols.map(c=>{ const ws=cellOf(c,name);
+      return ws ? `<td><div class="tcell">${ws.map(w=>card(c,w[0],w[1],w[2])).join("")}</div></td>` : `<td class="empty">no prize</td>`; })])}));
+  } else {
+    const W=cols.map(c=>noWin(c.e)?null:winnersFrom(c.e)), soonKeys=cols.map(c=>noWin(c.e)?soonWinners(c.e):null);
+    groups=TGROUPS.map(g=>({n:g[1], rows:g[2].filter(([key])=>cols.some((c,i)=>(W[i]&&W[i][key])||(soonKeys[i]&&soonKeys[i][key]))).map(([key,name])=>[name, cols.map((c,i)=>{
+      if(soonKeys[i]) return soonKeys[i][key] ? `<td>${soonCell(c)}</td>` : `<td class="empty">no category</td>`;
+      const ws=W[i][key]; return ws ? `<td><div class="tcell">${ws.map(w=>card(c,w.fid,w.who,w.nt,key)).join("")}</div></td>` : `<td class="empty">no category</td>`; })])})).filter(g=>g.rows.length);
+  }
+  const rows=groups.map(g=>`<tr class="grp"><th colspan="${cols.length+1}"><span>${esc(g.n)}</span></th></tr>`+g.rows.map(([name,tds])=>`<tr><th class="rowh" scope="row">${esc(name)}</th>${tds.map((t,i)=>t.replace(/^<td(?: class="([^"]*)")?/,(m,cl)=>`<td class="${cl?cl+" ":""}pal-${cols[i].x.id}"`)).join("")}</tr>`).join("")).join("");
+  return `<section class="event">
+    <div class="fbar"><div class="fbar-l">${EVENTS.map((e,i)=>`${i&&e.kind!==EVENTS[i-1].kind?`<span class="chip-sep" aria-hidden="true"></span>`:""}<button class="chip" data-yev="${e.id}" aria-pressed="${yev===e.id}">${esc(e.name)}</button>`).join("")}</div>${ttypeBar()}</div>
+    <p class="tbl-note">One event across the years: columns are seasons, rows are comparable prizes${kind==="award"?" and categories":""}. The strip under the poster is the film's path in its own season.</p>
+    <div class="tbl-wrap"><table class="ptable">
+      <thead><tr><th class="rowh corner">${kind==="fest"?"Prize":"Category"}</th>${cols.map(c=>`<th class="ph pal-${c.x.id}${c.x===S?" cur":""}" style="--ec:var(${c.e.c})"><div class="phin">${trophyHTML(yev)}<div><b>${esc(c.e.name)} ${esc(c.year)}</b><span>season ${esc(c.x.title)}${c.x===S?" · current":""}</span></div></div></th>`).join("")}</tr></thead>
+      <tbody>${rows}</tbody></table></div>
+  </section>`;
+}
+function renderFestTable(){
+  const fests=EVENTS.filter(e=>e.kind==="fest"), groups=FT.filter(g=>fgroup==="all"||g[0]===fgroup);
+  const card=(w)=>{ const f=film(w[0]);
+    return `<button class="tcard" data-open="${w[0]}">${poster(f)}${pathStrip(w[0])}
+      ${w[1]?`<span class="who"><b>${esc(w[1])}</b></span>`:""}<span class="t">${esc(f.ru)}</span>${w[2]?`<span class="nt">${esc(w[2])}</span>`:""}</button>`; };
+  const rows=groups.map(g=>`<tr class="grp"><th colspan="${fests.length+1}"><span>${esc(g[1])}</span></th></tr>`+g[2].map(([name,cells])=>`<tr><th class="rowh" scope="row">${esc(name)}</th>${fests.map(e=>{
+      const ws=cells[e.id]; if(!ws) return `<td class="empty">no prize</td>`;
+      return `<td><div class="tcell">${ws.map(card).join("")}</div></td>`; }).join("")}</tr>`).join("")).join("");
+  return `<section class="event">
+    <div class="fbar"><div class="fbar-l">${[["all","All prizes"],...FT.map(g=>[g[0],g[1]])].map(([k,n])=>`<button class="chip" data-fg="${k}" aria-pressed="${fgroup===k}">${esc(n)}</button>`).join("")}</div>${ttypeBar()}</div>
+    <p class="tbl-note">Comparable prizes of the five festivals. Prize names differ from festival to festival, so the poster caption gives the prize's name at that festival. Toronto has almost no juries: its main awards are chosen by the audience. The strip under the poster is the film's path through the season's ten events.</p>
+    <div class="tbl-wrap"><table class="ptable">
+      <thead><tr><th class="rowh corner">Prize</th>${fests.map(e=>`<th class="ph" style="--ec:var(${e.c})"><div class="phin">${trophyHTML(e.id)}<div><b>${esc(e.name)}</b><span>${esc(span(e))}</span></div></div></th>`).join("")}</tr></thead>
+      <tbody>${rows}
+      </tbody></table></div>
+  </section>`;
+}
+
+/* ===================== ОБЩИЙ РЕНДЕР ===================== */
+let mode="events", view="overview";
+try{ const s=JSON.parse(localStorage.getItem("season25")||"{}"); if(["events","films","table"].includes(s.mode)) mode=s.mode; if(s.view && (s.view==="overview"||EV[s.view])) view=s.view; }catch(e){}
+/* прямая ссылка на событие: kinosezon.org/#2026-27/globes — сезон и событие сразу открыты */
+{ const [h,ev]=decodeURIComponent(location.hash.slice(1)).split("/"); if(ev && EV[ev]){ mode="events"; view=ev; } if(h==="spiski"){ mode="lists"; } }
+/* адрес страницы повторяет, что открыто: #сезон или #сезон/событие — им можно поделиться */
+function syncHash(){ const h=mode==="lists"?"#spiski/"+(crYear()?.year||""):"#"+S.id+(mode==="events"&&view!=="overview"&&EV[view]?"/"+view:""); if(location.hash!==h) try{ history.replaceState(null,"",h); }catch(e){} }
+function save(){ if(mode==="lists") return; try{localStorage.setItem("season25",JSON.stringify({mode,view,season:S.id}))}catch(e){} }
+/* ===================== СПИСКИ КРИТИКОВ (черновой раздел, вход — ссылка в подвале) ===================== */
+let lmode=null;   // режим, из которого пришли в списки
+const crYear=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.season===S.id);
+const nrm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/ё/g,"е").replace(/[^a-z0-9а-я]/g,"");
+/* Фильм — одна карточка на весь сайт. Сначала ищем в текущем сезоне, затем в соседних (ближние раньше).
+   В чужом сезоне совпадение по названию принимаем, только если режиссёр тот же (или его не с чем сравнить). */
+const dirToks=d=>String(d||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").split(/[^a-zа-яё]+/).filter(w=>w.length>=4);
+function dirOk(a,b){ const A=dirToks(a), B=dirToks(b); if(!A.length||!B.length) return true;
+  const lat=x=>x.some(w=>/[a-z]/.test(w)), cyr=x=>x.some(w=>/[а-яё]/.test(w));
+  if(lat(A)!==lat(B)||cyr(A)!==cyr(B)) return true;              // разные алфавиты — сравнить нельзя
+  return A.some(w=>B.includes(w)); }
+function crFilm(r, SS=S){
+  const keys=[r[1],r[2],r[0]].filter(Boolean).map(nrm), hit=f=>[f[1],f[2],f[0]].some(x=>x&&keys.includes(nrm(x)));
+  for(const [id,f] of Object.entries(SS.films)) if(hit(f)) return id;
+  for(const x of SEASONS.filter(x=>x!==SS).sort((a,b)=>Math.abs(a.y0-SS.y0)-Math.abs(b.y0-SS.y0)))
+    for(const [id,f] of Object.entries(x.films)) if(hit(f) && dirOk(r[3],f[3])) return id;
+  const id="cr_"+nrm(r[1]).slice(0,20); if(!FILMS[id]) FILMS[id]=[(EN?r[2]:r[0])||r[1],r[1],r[2]||"",r[3]]; return id;
+}
+/* в каких списках года стоит фильм: fid → [{Y, L}] (считается один раз) */
+let CR_IDX=null;
+function crIndex(){
+  if(CR_IDX) return CR_IDX; CR_IDX={};
+  (typeof CRITICS!=="undefined"?CRITICS:[]).forEach(Y=>{ const SS=SEASONS.find(x=>x.id===Y.season)||S;
+    (Y.order||Y.lists.map((_,i)=>i)).forEach(li=>{ const L=Y.lists[li];
+      new Set(L.films.map(r=>crFilm(r,SS))).forEach(fid=>(CR_IDX[fid] ||= []).push({Y,L})); }); });
+  return CR_IDX;
+}
+/* блок карточки фильма: «В списках лучших фильмов года» — свёрнут, раскрывается по клику */
+function critInHTML(fid, open){
+  const hits=crIndex()[fid]; if(!hits) return "";
+  return [...new Set(hits.map(h=>h.Y))].map(Y=>{
+    const lg=(L,max)=>{ const asp=L.logoW/L.logoH, h=Math.min(max, Math.sqrt(1550/asp)), w=Math.min(96,h*asp); return L.logo?`<img src="${esc(L.logo)}" alt="${esc(L.outlet||L.critic)}" style="height:${(w/asp).toFixed(1)}px">`:`<b>${esc(L.critic)}</b>`; };
+    const tip=L=>esc((L.person?L.person+" · ":"")+(L.outlet||L.critic)+" — open the list");
+    const chip=L=>L.person
+      ? `<button class="ci-chip ci-named" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"><span class="ci-l">${lg(L,26)}</span><span class="ci-n">${esc(L.person)}</span></button>`
+      : `<button class="ci-chip${L.logoBg?" ci-fill":""}" data-crjump="${Y.season}|${Y.lists.indexOf(L)}|${fid}" title="${tip(L)}"${L.logoBg?` style="--cb:${L.logoBg}"`:""}>${lg(L,24)}</button>`;
+    return `<div class="crit-in"><p class="label">In best-of lists for ${Y.year}</p>
+      <div class="ci-chips">${hits.filter(h=>h.Y===Y).map(h=>chip(h.L)).join("")}</div></div>`; }).join("");
+}
+crIndex();   // фильмы только из списков критиков должны быть в FILMS до загрузки постеров
+function renderLists(){
+  const all=typeof CRITICS!=="undefined"?CRITICS:[], Y=crYear();
+  const bar="";
+  const head=`<div class="crit-head"><div><span class="label">Critics' lists</span><h2>Best films of ${Y?Y.year:Y0}</h2>
+    <p>The year's best according to the most renowned film critics, influential international publications and major critics' polls.</p></div>${bar}</div>`;
+  if(!Y) return `<section class="event">${head}<p class="tbl-note">Critics' year-end lists for ${Y0} come out in December — they will appear here then.</p></section>`;
+  /* общие фильмы ставим в одни и те же колонки, похожие списки — рядом */
+  const F=Y.lists.map(L=>L.films.map(r=>({r,fid:crFilm(r)}))), cnt={};
+  F.forEach(l=>new Set(l.map(x=>x.fid)).forEach(k=>cnt[k]=(cnt[k]||0)+1));
+  const jac=(a,b)=>{ const A=new Set(F[a].map(x=>x.fid)), B=new Set(F[b].map(x=>x.fid)); let n=0; A.forEach(k=>B.has(k)&&n++); return n/(A.size+B.size-n||1); };
+  /* ручная раскладка (Y.order, L.cols) — если задана, иначе автоматическая */
+  const order=Y.order?Y.order.slice():[]; if(!Y.order) for(const kind of ["critic","outlet"]){
+    let rest=Y.lists.map((L,i)=>i).filter(i=>(Y.lists[i].kind||"critic")===kind); if(!rest.length) continue;
+    let cur=rest.slice().sort((a,b)=>rest.reduce((s,j)=>s+jac(b,j),0)-rest.reduce((s,j)=>s+jac(a,j),0))[0];
+    while(rest.length){ order.push(cur); rest=rest.filter(i=>i!==cur); if(!rest.length) break; const last=cur; cur=rest.slice().sort((a,b)=>jac(last,b)-jac(last,a))[0]; } }
+  const first={}; order.forEach((li,oi)=>F[li].forEach((x,pi)=>{ first[x.fid]??=oi*100+pi; }));
+  const G=Object.keys(cnt).filter(k=>cnt[k]>1).sort((a,b)=>cnt[b]-cnt[a]||first[a]-first[b]), gi=Object.fromEntries(G.map((k,i)=>[k,i]));
+  /* колонки ручной раскладки: фильм, который чаще всего стоит в колонке c */
+  const anchor={}; if(Y.order){ for(let c=0;c<10;c++){ const k={}; Y.lists.forEach((L,li)=>{ const i=L.cols?.[c]; if(i!=null&&i>=0){ const f=F[li][i].fid; k[f]=(k[f]||0)+1; } });
+    const best=Object.entries(k).sort((a,b)=>b[1]-a[1])[0]; if(best&&best[1]>1&&anchor[best[0]]===undefined) anchor[best[0]]=c; } }
+  const slots=li=>{ if(Y.lists[li].cols) return Y.lists[li].cols.map(i=>i==null||i<0?null:F[li][i]);
+    if(Y.order){ const top=F[li].slice(0,10), out=Array(Math.min(10,top.length)).fill(null), rest=[];   // первая десятка источника — под колонки раскладки, остальное — дальше вправо
+      top.forEach(x=>{ const c=anchor[x.fid]; if(c!==undefined&&c<out.length&&!out[c]) out[c]=x; else rest.push(x); });
+      for(let i=0;i<out.length&&rest.length;i++) if(!out[i]) out[i]=rest.shift(); return out.concat(F[li].slice(10)); }
+    const n=Math.max(10,F[li].length), out=Array(n).fill(null), rest=[];
+    const over=[];
+    F[li].slice().sort((a,b)=>(gi[a.fid]??1e9)-(gi[b.fid]??1e9)).forEach(x=>{ const c=gi[x.fid]; if(c!==undefined&&c<n&&!out[c]) out[c]=x; else (c===undefined?rest:over).push(x); });
+    rest.push(...over);   // в свободные места — сначала фильмы только этого списка, затем общие, которым не хватило своей колонки
+    for(let i=0;i<n&&rest.length;i++) if(!out[i]) out[i]=rest.shift(); return out; };
+  /* ряд одного списка */
+  const rowHTML=li=>{ const L=Y.lists[li], sl=slots(li);
+    return `<div class="cat" data-li="${li}"><div class="crit">
+      <div class="crit-who${L.person?" named":""}">${L.logo?`<img class="crit-logo${L.logoBg?" plate":""}" src="${esc(L.logo)}" width="${L.logoW}" height="${L.logoH}"${L.logoBg?` style="background:${L.logoBg}"`:""} alt="${esc(L.outlet||L.critic)}" title="${esc(L.outlet||L.critic)}">`:L.person?"":`<b${L.kind==="outlet"?` class="outlet"`:""}>${esc(L.critic)}</b>`}${L.photo?`<img class="crit-ph" src="${esc(L.photo)}" alt="${esc(L.person||L.critic)}" loading="lazy">`:""}${L.person?`<b class="person">${esc(L.person)}</b>`:""}
+        <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Source: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
+        ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${L.pending?"soon":plural(F[li].length,"film","films","films")}</span></div>
+      ${L.pending?`<div class="crit-rowbox"><p class="crit-pending">${esc(L.pending)}</p></div>`:`<div class="crit-rowbox"><div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
+        ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
+          return `<button class="nom" data-open="${fid}">${poster(f)}${homeStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
+      </div></div>${sl.length>10?`<button class="crit-expand" data-expand aria-expanded="false"><span class="ce-more">All ${sl.length}</span><span class="ce-less">Collapse</span></button>`:""}</div>`}</div></div>`; };
+  /* группы рядов: «Именные списки», «Издания», «Сводные опросы» — сворачиваются по заголовку */
+  const grp=M=>M.group||(M.kind==="outlet"?"International publications":""), blocks=[];
+  order.forEach(li=>{ const g=grp(Y.lists[li]); if(!blocks.length||blocks[blocks.length-1].g!==g) blocks.push({g,items:[]}); blocks[blocks.length-1].items.push(li); });
+  return `<section class="event" style="--ec:var(--e-oscar)">${head}
+    ${blocks.map(b=>b.g?`<details class="crit-grp" open><summary class="label crit-group">${esc(b.g)}<small>${plural(b.items.length,"list","lists","lists")}</small></summary>${b.items.map(rowHTML).join("")}</details>`:b.items.map(rowHTML).join("")).join("")}
+  </section>`;
+}
+function openLists(season){
+  if(mode!=="lists") lmode=mode;
+  const go=season&&season!==S.id; mode="lists"; document.body.classList.add("lists");
+  if(go) switchSeason(season); else render();
+  scrollTo({top:0,behavior:"smooth"});
+}
+function render(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  const app=document.getElementById("app");
+  document.body.classList.toggle("lists", mode==="lists");
+  if(mode==="lists") app.innerHTML=renderLists();
+  else if(mode==="films") app.innerHTML=renderFilms();
+  else if(mode==="table") app.innerHTML= ttype==="fests" ? renderFestTable() : ttype==="years" ? renderYearTable() : renderTable();
+  else if(view==="overview") app.innerHTML=renderOverview();
+  else { const e=EV[view]; app.innerHTML = e.kind==="fest" ? renderFest(e) : renderAward(e); }
+  const fq=document.getElementById("fq");
+  if(fq){ fq.oninput=ev=>{fstate.q=ev.target.value; const pos=ev.target.selectionStart; render(); const n=document.getElementById("fq"); n.focus(); n.setSelectionRange(pos,pos);}; }
+  const fs=document.getElementById("fs"); if(fs) fs.onchange=ev=>{fstate.sort=ev.target.value; render();};
+  if(mode==="events" && rMode==="events" && rSeason===S.id && rView!==view){   // смена события: содержимое мягко доезжает
+    const idx=v=>v==="overview"?-1:EV[v].i;
+    softIn(app, 14*(Math.sign(idx(view)-idx(rView))||1), 440, 0.15);
+  }
+  if(rMode==="lists" && mode!=="lists") requestAnimationFrame(()=>layoutWheel());   // спираль была скрыта — пересчитать
+  rView=view; rMode=mode; rSeason=S.id;
+  updateWheel(); paintAll(); paintTrophies(); save();
+}
+let rView=null, rMode=null, rSeason=null;
+
+/* ---- карточка фильма ---- */
+const dlg=document.getElementById("dlg");
+/* путь фильма в других сезонах (считается по запросу и запоминается) */
+const SEASON_PATHS={};
+function seasonPath(id){
+  if(!SEASON_PATHS[id]){ const keep=S.id; useSeason(id); SEASON_PATHS[id]={S, PATH, EV}; useSeason(keep); }
+  return SEASON_PATHS[id];
+}
+function tripHTML(path, EVX){
+  return `<ul class="trip">${[...new Set(path.map(p=>p.ev))].map(eid=>{const e=EVX[eid], ps=path.filter(p=>p.ev===eid), top=Math.max(...ps.map(p=>p.lvl));
+    return `<li class="${top===3?"g":""}" style="--ec:var(${e.c})">${trophyHTML(eid)}
+    <div><div class="e">${esc(e.name)} · ${esc(span(e))}</div>${ps.map(p=>`<div class="x${p.lvl>=2?" win":""}">${esc(p.text)}</div>`).join("")}</div></li>`}).join("")}</ul>`;
+}
+function otherSeasonsHTML(fid, alone){
+  return SEASONS.filter(x=>x!==S && x.films[fid]).map(x=>{ const o=seasonPath(x.id), p=(o.PATH[fid]||[]).slice().sort((a,b)=>o.EV[a.ev].i-o.EV[b.ev].i||b.lvl-a.lvl);
+    if(!p.length) return "";
+    return `<p class="label" style="margin-top:18px">${alone?"Path through season":"Also in season"} ${esc(x.title)} <button class="ss-chip" data-season="${x.id}" style="margin-left:6px">go</button></p><div class="pal-${x.id}">${tripHTML(p,o.EV)}</div>`; }).join("");
+}
+function openFilm(fid){
+  const f=film(fid), path=(PATH[fid]||[]).slice().sort((a,b)=>EV[a.ev].i-EV[b.ev].i||b.lvl-a.lvl);
+  document.getElementById("dlg-body").innerHTML=`<div class="dlg-top"><button class="close" id="dlg-close" aria-label="Close">×</button></div><div class="card"><div class="card-l">${poster(f,{lg:true})}</div>
+    <div><h3>${esc(f.ru)}</h3><p class="orig">${EN?(f.orig!==f.ru?esc(f.orig):""):esc(f.orig)+(f.en&&f.en!==f.orig?" · "+esc(f.en):"")}</p>
+      <p style="margin:8px 0 0">${esc(f.dir)}</p>
+      <div class="links">${f.kp?`<a href="https://www.kinopoisk.ru/film/${f.kp}/" target="_blank" rel="noopener">Kinopoisk ↗</a>`:`<a href="https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(f.orig)}" target="_blank" rel="noopener">Kinopoisk ↗</a>`}
+        <a href="https://letterboxd.com/search/films/${encodeURIComponent(f.en||f.orig)}/" target="_blank" rel="noopener">Letterboxd ↗</a>
+        <a id="imdb-link" data-f="${f.id}" href="${imdbHref(f)}" target="_blank" rel="noopener">IMDb ↗</a></div>
+      ${path.length||(!otherSeasonsHTML(fid)&&!crIndex()[fid])?`<p class="label" style="margin-top:16px">Path through season ${esc(S.title)}</p>${tripHTML(path,EV)}`:""}${otherSeasonsHTML(fid,!path.length)}
+      ${critInHTML(fid, !path.length && !otherSeasonsHTML(fid))}
+    </div></div>`;
+  document.getElementById("dlg-close").onclick=()=>dlg.close();
+  if(!IMDB[fid]) resolveImdb(fid).then(id=>{ const a=document.getElementById("imdb-link"); if(id && a && a.dataset.f===fid) a.href=imdbHref(film(fid)); });
+  paintAll(); paintTrophies();
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+  placeCritIn();
+  if(window.tvFilm) tvFilm(f);   // проектор: «Где смотреть»
+}
+/* если путь длинный и под постером пусто — блок списков переезжает под постер */
+function placeCritIn(){
+  const body=document.getElementById("dlg-body"), cis=[...body.querySelectorAll(".crit-in")], L=body.querySelector(".card-l"); if(!cis.length||!L) return;
+  if(innerWidth<=560) return;
+  const R=L.nextElementSibling, home=cis[0].parentNode, next=cis[cis.length-1].nextSibling;
+  cis.forEach(ci=>{ L.appendChild(ci); ci.classList.add("under"); });
+  const top=R.getBoundingClientRect().top, pH=L.querySelector(".poster").getBoundingClientRect().height,
+        rH=Math.max(0,...[...R.children].map(c=>c.getBoundingClientRect().bottom))-top;   // высота содержимого справа
+  if(rH < pH-40) cis.forEach(ci=>{ ci.classList.remove("under"); home.insertBefore(ci,next); });   // справа заметно короче постера — блок остаётся в конце
+}
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* ---- длинные списки критиков: кнопка «Все N» появляется, когда ряд начали листать ---- */
+document.addEventListener("scroll",e=>{ const r=e.target; if(!(r instanceof Element)||!r.matches(".crit .cat-row")) return;
+  const box=r.closest(".crit-rowbox"); if(!box) return;
+  box.classList.add("scrolling"); clearTimeout(box._t); box._t=setTimeout(()=>box.classList.remove("scrolling"),1800); },true);
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-expand]"); if(!b) return;
+  const box=b.closest(".crit-rowbox"), open=!box.classList.contains("open"); box.classList.toggle("open",open); b.setAttribute("aria-expanded",String(open));
+  const row=box.querySelector(".cat-row"); if(open) row.scrollLeft=0; else { box.classList.remove("scrolling"); box.closest(".cat").scrollIntoView({block:"nearest",behavior:"smooth"}); } });
+/* ---- клики ---- */
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-crjump]"); if(j){ const [season,li,fid]=j.dataset.crjump.split("|"); if(dlg.open) dlg.close(); openLists(season);
+    setTimeout(()=>{ const row=document.querySelector(`.cat[data-li="${li}"]`); if(!row) return; const d=row.closest("details"); if(d) d.open=true;
+      row.scrollIntoView({block:"center",behavior:"smooth"});
+      const card=row.querySelector(`.nom[data-open="${CSS.escape(fid)}"]`); if(!card) return; const r=card.closest(".cat-row");
+      if(card.offsetLeft+card.offsetWidth>r.scrollLeft+r.clientWidth) r.scrollTo({left:card.offsetLeft-12,behavior:"smooth"});
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); },120); return; }
+  const o=e.target.closest("[data-open]"); if(o){openFilm(o.dataset.open);return;}
+  const v=e.target.closest("[data-ev]");
+  if(v && v.dataset.ev && EV[v.dataset.ev]){ mode="events"; view=v.dataset.ev; render(); if(dlg.open) dlg.close();
+    if(!v.classList.contains("wnode")) document.querySelector(".wheel-box").scrollIntoView({block:"start"}); return; }
+  const cy=e.target.closest("[data-cry]"); if(cy){ if(dlg.open) dlg.close(); openLists(cy.dataset.cry); return; }
+  const lk=e.target.closest("[data-lists]"); if(lk){ e.preventDefault(); openLists((typeof CRITICS!=="undefined"&&CRITICS[0])?CRITICS[0].season:null); return; }
+  const m=e.target.closest("[data-mode]"); if(m){ mode=m.dataset.mode; if(mode==="events" && m.getAttribute("aria-pressed")==="true") view="overview"; render(); return; }
+  const ff=e.target.closest("[data-ff]"); if(ff){fstate.filter=ff.dataset.ff; render(); return;}
+  const tg=e.target.closest("[data-tg]"); if(tg){tgroup=tg.dataset.tg; render(); return;}
+  const ye=e.target.closest("[data-yev]"); if(ye){ yev=ye.dataset.yev; try{localStorage.setItem("season25-yev",yev)}catch(e){} render(); return; }
+  const tt=e.target.closest("[data-tt]"); if(tt){ttype=tt.dataset.tt; try{localStorage.setItem("season25-ttype",ttype)}catch(e){} render(); return;}
+  const fg=e.target.closest("[data-fg]"); if(fg){fgroup=fg.dataset.fg; render(); return;}
+});
+
+/* ===================== ФОТО: ПОСТЕРЫ ===================== */
+/* точные статьи английской Википедии (из ссылок на страницах событий) */
+/* ---- IMDb: точная страница фильма, если известен его номер (tt…), иначе поиск по названию ---- */
+const IMDB_KEY="season25-imdb";
+let IMDB={}; try{IMDB=JSON.parse(localStorage.getItem(IMDB_KEY)||"{}")}catch(e){}
+function imdbHref(f){ const id=IMDB[f.id];
+  return id ? `https://www.imdb.com/title/${id}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(f.en||f.orig)}&s=tt&ttype=ft`; }
+async function resolveImdb(fid){
+  // Викиданные: по номеру Кинопоиска (P2603) или по статье английской Википедии → номер IMDb (P345)
+  const f=film(fid), t=WIKI_T[fid], parts=[];
+  if(f.kp) parts.push(`{ ?item wdt:P2603 "${f.kp}" }`);
+  if(t) parts.push(`{ ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ${JSON.stringify(t)}@en }`);
+  if(!parts.length) return null;
+  try{ const j=await getJSON("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(`SELECT ?imdb WHERE { ${parts.join(" UNION ")} ?item wdt:P345 ?imdb } LIMIT 1`));
+    const id=j.results.bindings[0]?.imdb?.value; if(id && /^tt\d+$/.test(id)){ IMDB[fid]=id; store(IMDB_KEY,IMDB); return id; } }catch(e){}
+  return null;
+}
+const POSTER_KEY="season25-posters-v3"+(EN?"-en":"");
+/* переключатель языка: та же страница сайта (тот же #адрес) на другом языке */
+(function(){ const ru=document.getElementById("lang-ru"), en=document.getElementById("lang-en"); if(!ru||!en) return;
+  const p=location.pathname, base=EN ? p.replace(/en\/(index\.html)?$/,"") : p.replace(/[^/]*$/,"");
+  const set=()=>{ ru.href=base+location.hash; en.href=base+"en/"+location.hash; };
+  (EN?en:ru).setAttribute("aria-current","true"); set(); addEventListener("hashchange",set); })();
+let pcache={}; try{pcache=JSON.parse(localStorage.getItem(POSTER_KEY)||"{}")}catch(e){}
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const WAPI=(lang)=>`https://${lang}.wikipedia.org/w/api.php?format=json&origin=*&action=query&prop=pageimages|description&piprop=thumbnail&pithumbsize=500&pilicense=any&redirects=1`;
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ё/g,"е").replace(/[^a-z0-9а-я]+/g," ").trim();
+let netBlocked=false;
+async function getJSON(url){ const r=await fetch(url); if(!r.ok) throw new Error(r.status); return r.json(); }
+// пакетно: заголовки статей → миниатюры (до 50 за запрос)
+async function pageImages(lang, titles){
+  const out={};
+  for(let i=0;i<titles.length;i+=50){
+    const chunk=titles.slice(i,i+50);
+    const j=await getJSON(WAPI(lang)+"&titles="+encodeURIComponent(chunk.join("|")));
+    const map={}; (j.query?.normalized||[]).forEach(n=>map[n.to]=n.from); (j.query?.redirects||[]).forEach(r=>map[r.to]=map[r.from]||r.from);
+    Object.values(j.query?.pages||{}).forEach(p=>{ if(p.thumbnail){ const orig=map[p.title]||p.title; out[orig]={src:p.thumbnail.source,w:p.thumbnail.width,h:p.thumbnail.height,d:p.description||""}; out[p.title]=out[orig]; } });
+  }
+  return out;
+}
+function loadImg(src){ return new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; }); }
+const looksLikePoster=im=>im && im.naturalWidth>40 && im.naturalHeight>im.naturalWidth*1.15;
+function setPoster(fid,url){ pcache[fid]=url; store(POSTER_KEY,pcache); document.querySelectorAll(`.poster[data-f="${fid}"]`).forEach(el=>paintOne(el)); }
+function paintOne(el){
+  const u=pcache[el.dataset.f]; if(!u || el.querySelector("img")) return;
+  const img=document.createElement("img"); img.alt=""; img.loading="lazy";
+  img.onload=()=>el.classList.add("has-img"); img.onerror=()=>img.remove(); img.src=u; el.appendChild(img);
+}
+function paintAll(){ document.querySelectorAll(".poster[data-f]").forEach(paintOne); }
+async function searchWiki(f){
+  const tries=[["en",`${f.en||f.orig} ${(f.dir||"").split(",")[0]} film`,[norm(f.en),norm(f.orig)]],
+               ["ru",`${f.ru} film ${(f.dir||"").split(",")[0]}`,[norm(f.ru),norm(f.orig)]]];
+  for(const [lang,q,names] of tries){
+    const j=await getJSON(WAPI(lang)+"&generator=search&gsrlimit=5&gsrsearch="+encodeURIComponent(q));
+    const pages=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index);
+    const hit=pages.find(p=>p.thumbnail && p.thumbnail.height>p.thumbnail.width*1.15 && !/festival|award|filmography|фестивал|преми/i.test(p.title) && names.filter(Boolean).includes(norm(p.title.replace(/\(.*?\)/g,""))));
+    if(hit) return hit.thumbnail.source;
+  }
+  return "";
+}
+async function loadPosters(){
+  const all=Object.keys(PATH), status=document.getElementById("pstatus");
+  const todo=()=>all.filter(f=>!pcache[f]);
+  const show=(phase)=>{ status.textContent=`Posters: found ${all.length-todo().length} of ${all.length}${phase?" · "+phase:""}`; };
+  // 0. Заранее собранный файл posters.json (лежит рядом со страницей на GitHub Pages; собирается скриптом через TMDB)
+  if(location.protocol!=="file:") try{ const r=await fetch("posters.json",{cache:"no-cache"}); if(r.ok){ const pj=await r.json(); let n=0;
+    Object.entries(pj.films||{}).forEach(([fid,x])=>{ if(!FILMS[fid]) return; if(x.imdb && !IMDB[fid]) IMDB[fid]=x.imdb; const px=(EN&&x.posterEn)||x.poster; if(px){ pcache[fid]=px; n++; } });
+    store(IMDB_KEY,IMDB); store(POSTER_KEY,pcache);
+    if(n){ const c=document.getElementById("tmdb-credit"); if(c) c.hidden=false; } } }catch(e){}
+  show("searching Kinopoisk…"); paintAll();
+  // 1. Кинопоиск по номеру фильма
+  const q1=todo().filter(f=>film(f).kp); let okKP=0;
+  await Promise.all(Array.from({length:8},async()=>{ while(q1.length){ const fid=q1.shift();
+    const u=`https://kinopoiskapiunofficial.tech/images/posters/kp/${fid}.jpg`; const im=await loadImg(u);
+    if(looksLikePoster(im)){ okKP++; setPoster(fid,u); show("searching Kinopoisk…"); } } }));
+  // 2. Статьи Википедии: точные ссылки со страниц событий, затем «Название (2025 film)», «Название (film)», «Название»
+  show("searching Wikipedia…");
+  try{
+    const cand={}; todo().forEach(fid=>{ const f=film(fid), L=[]; if(WIKI_T[fid]) L.push([WIKI_T[fid],1]);
+      [...new Set([f.en,f.orig].filter(t=>t && /^[\x20-\x7E\u00C0-\u024F’'–]+$/.test(t)))].forEach(t=>{ L.push([t+` (${Y0} film)`,0],[t+` (${Y0-1} film)`,0],[t+" (film)",0],[t,0]); });
+      cand[fid]=L; });
+    const titles=[...new Set(Object.values(cand).flat().map(x=>x[0]))];
+    if(titles.length){ const imgs=await pageImages("en",titles);
+      Object.entries(cand).forEach(([fid,L])=>{ for(const [t,exact] of L){ const im=imgs[t]; if(!im || im.h<im.w*1.1) continue;
+        if(exact || (/film|documentary|movie/i.test(im.d) && /20\d\d/.test(im.d))){ setPoster(fid,im.src); break; } } }); }
+  }catch(e){ if(all.length===todo().length) netBlocked=true; }
+  // 3. Викиданные: номер Кинопоиска (свойство P2603) → статьи Википедии → постер из статьи
+  show("searching Wikidata…");
+  try{
+    const ids=todo().filter(f=>film(f).kp);
+    if(ids.length){
+      const sparql=`SELECT ?kp ?en ?ru WHERE { VALUES ?kp { ${ids.map(i=>`"${i}"`).join(" ")} } ?item wdt:P2603 ?kp .
+        OPTIONAL { ?en schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> } OPTIONAL { ?ru schema:about ?item ; schema:isPartOf <https://ru.wikipedia.org/> } }`;
+      const j=await getJSON("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(sparql));
+      const t=u=>decodeURIComponent(u.split("/wiki/")[1]||"").replace(/_/g," ");
+      const byLang={en:{},ru:{}};
+      j.results.bindings.forEach(b=>{ if(b.en) byLang.en[t(b.en.value)]=b.kp.value; if(b.ru) byLang.ru[t(b.ru.value)]=b.kp.value; });
+      for(const lang of ["en","ru"]){
+        const titles=Object.keys(byLang[lang]).filter(x=>!pcache[byLang[lang][x]]); if(!titles.length) continue;
+        const imgs=await pageImages(lang,titles);
+        titles.forEach(x=>{ const im=imgs[x]; if(im && im.h>im.w*1.1) setPoster(byLang[lang][x], im.src); });
+        show("searching Wikidata…");
+      }
+    }
+  }catch(e){}
+  // 4. Поиск по названию и режиссёру в английской и русской Википедии
+  if(!netBlocked){
+    const q3=todo();
+    await Promise.all(Array.from({length:4},async()=>{ while(q3.length){ const fid=q3.shift();
+      try{ const u=await searchWiki(film(fid)); if(u) setPoster(fid,u); }catch(e){} show("searching by title…"); } }));
+  }
+  const miss=todo();
+  if(netBlocked && miss.length===all.length){ status.textContent="Posters can't load here: this preview blocks external images. Download the file and open it in a browser."; return; }
+  show("");
+  const box=document.getElementById("missing");
+  if(miss.length){ box.hidden=false; box.querySelector("summary").textContent=`No posters found for ${miss.length} films — list`;
+    box.querySelector("ul").innerHTML=miss.map(fid=>{const f=film(fid);return `<li>${esc(f.ru)}${f.orig!==f.ru?` <span style="opacity:.7">(${esc(f.orig)})</span>`:""}</li>`}).join(""); }
+  else box.hidden=true;
+}
+function paintTrophies(){}
+
+/* ===================== СЕЗОНЫ: переключатель в заголовке ===================== */
+function seasonHeader(){
+  document.getElementById("season-title").textContent=S.title;
+    document.title="World Film Season "+S.title;
+  const k=SEASONS.indexOf(S);
+  document.getElementById("season-chips").innerHTML=SEASONS.map(x=>`<button class="ss-chip" data-season="${x.id}" aria-pressed="${x===S}">${esc(x.title)}${x.ongoing?`<small>ongoing</small>`:""}</button>`).join("");
+  document.querySelectorAll("[data-season-step]").forEach(b=>{ const j=k+ +b.dataset.seasonStep; b.disabled=j<0||j>=SEASONS.length; });
+}
+function switchSeason(id){
+  if(id===S.id) return;
+  useSeason(id);
+  try{ history.replaceState(null,"","#"+S.id); }catch(e){}
+  if(view!=="overview" && !EV[view]) view="overview";
+  cancelAnimationFrame(wanim); wanimOn=false; tweenOn=false; OFF=[];
+  const box=document.getElementById("showcase"); box.className="showcase"; box.innerHTML="";
+  buildWheel(); lastSlot=""; lastKind="";
+  seasonHeader(); render(); layoutWheel(); loadPosters();
+}
+/* смена сезона из шапки: всё гаснет с лёгким сдвигом в сторону листания и проявляется уже новым сезоном */
+const seasonEls=()=>[document.getElementById("season-title"), wscroll, document.getElementById("showcase"), document.getElementById("app")].filter(Boolean);
+function seasonFadeIn(dir){ seasonEls().forEach((el,i)=>softIn(el, 14*dir, 480+i*45)); }
+let seasonBusy=false;
+function seasonGo(id){
+  const k0=SEASONS.indexOf(S), k=SEASONS.findIndex(x=>x.id===id);
+  if(k<0 || k===k0 || seasonBusy || jumping) return;
+  if(reduceMotion){ switchSeason(id); return; }
+  const dir=Math.sign(k-k0); seasonBusy=true;
+  const outs=seasonEls().map(el=>el.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-10*dir}px)`}],{duration:200,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}));
+  outs[outs.length-1].onfinish=()=>{ switchSeason(id); outs.forEach(a=>a.cancel()); seasonFadeIn(dir); seasonBusy=false; };
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-season]"); if(c){ if(dlg.open) dlg.close(); seasonGo(c.dataset.season); return; }
+  const a=e.target.closest("[data-season-step]"); if(a){ const k=SEASONS.indexOf(S)+ +a.dataset.seasonStep; if(SEASONS[k]) seasonGo(SEASONS[k].id); }
+});
+/* «Как читать»: при первом визите открыто, дальше — как оставил посетитель */
+const howBtn=document.getElementById("howto-btn"), howBox=document.getElementById("howto");
+function setHowto(open,save){ howBox.hidden=!open; howBtn.setAttribute("aria-expanded",String(open)); if(open) document.getElementById("howto-legend").innerHTML=cubesLegend();
+  if(save) try{ localStorage.setItem("season25-howto",open?"1":"0"); }catch(e){} if(G) layoutWheel(); }
+howBtn.addEventListener("click",()=>{ howBtn.classList.remove("beacon"); setHowto(howBox.hidden,true); });
+/* подсказка у кубиков (и у любого элемента с data-tip) */
+const tipEl=document.createElement("div"); tipEl.className="tip"; tipEl.hidden=true; document.body.appendChild(tipEl);
+document.addEventListener("mouseover",e=>{ const t=e.target.closest&&e.target.closest("[data-tip]"); if(!t){ tipEl.hidden=true; return; }
+  tipEl.textContent=t.dataset.tip; tipEl.hidden=false; tipEl.classList.remove("on"); void tipEl.offsetWidth; tipEl.classList.add("on");
+  const r=t.getBoundingClientRect(), w=tipEl.offsetWidth, hh=tipEl.offsetHeight;
+  let x=r.left+r.width/2-w/2; x=Math.max(8,Math.min(innerWidth-w-8,x)); let y=r.top-hh-8; if(y<8) y=r.bottom+8;
+  tipEl.style.left=x+"px"; tipEl.style.top=y+"px"; });
+addEventListener("scroll",()=>{ tipEl.hidden=true; },{passive:true});
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const o=e.target.closest&&e.target.closest(".lnk[data-open]"); if(o) openFilm(o.dataset.open); } });
+window.addEventListener("hashchange",()=>{ const [h,ev]=decodeURIComponent(location.hash.slice(1)).split("/");
+  if(SEASONS.some(x=>x.id===h)) switchSeason(h);
+  if(ev && EV[ev]){ mode="events"; view=ev; render(); document.getElementById("showcase")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+  if(h==="spiski" && typeof CRITICS!=="undefined"){ const c=CRITICS.find(v=>String(v.year)===ev)||CRITICS[0]; openLists(c.season); } });
+
+/* ===================== ЗАПУСК ===================== */
+seasonHeader(); buildWheel(); render(); layoutWheel();
+{ let h=null; try{ h=localStorage.getItem("season25-howto"); }catch(e){} setHowto(h==="1", false); if(h===null) howBtn.classList.add("beacon"); }   // по умолчанию скрыто; кто ни разу не открывал — кнопка мягко пульсирует
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(layoutWheel);
+loadPosters();
+
+
+/* ===================== ЦЕЛИ МЕТРИКИ ===================== */
+function goal(name, params){ try{ if(window.ym) ym(114178241,"reachGoal",name,params||{}); }catch(e){} }
+{ const _openFilm=openFilm; openFilm=function(fid){ _openFilm.apply(this,arguments); goal("film_open",{film:fid,season:S.id}); }; }
+document.addEventListener("click",e=>{
+  const a=e.target.closest("#dlg-body .links a"); if(a){ const h=a.href; goal(h.includes("kinopoisk")?"out_kinopoisk":h.includes("letterboxd")?"out_letterboxd":"out_imdb"); }
+  const m=e.target.closest("[data-mode]"); if(m) goal("mode_"+m.dataset.mode);
+  const ss=e.target.closest("[data-season]"); if(ss) goal("season_switch",{season:ss.dataset.season});
+},true);
+
+/* ===================== ПЛАВАЮЩАЯ ШАПКА ТАБЛИЦ ===================== */
+function floatHeads(){
+  document.querySelectorAll(".thf").forEach(x=>x.remove());
+  document.querySelectorAll(".tbl-wrap").forEach(wrap=>{
+    const table=wrap.querySelector("table"), thead=table&&table.tHead; if(!thead) return;
+    const box=document.createElement("div"); box.className="thf"; box.setAttribute("aria-hidden","true");
+    const t=document.createElement("table"); t.className=table.className; t.appendChild(thead.cloneNode(true)); box.appendChild(t);
+    document.body.appendChild(box);
+    const src=[...thead.rows[0].cells], dst=[...t.tHead.rows[0].cells];
+    const size=()=>{ const r=wrap.getBoundingClientRect(); box.style.left=r.left+"px"; box.style.width=r.width+"px";
+      t.style.width=table.getBoundingClientRect().width+"px";
+      src.forEach((c,i)=>{ const w=c.getBoundingClientRect().width+"px"; dst[i].style.width=w; dst[i].style.minWidth=w; dst[i].style.maxWidth=w; }); };
+    const place=()=>{ if(!box.isConnected) return;
+      const r=wrap.getBoundingClientRect(), hh=thead.getBoundingClientRect().height;
+      box.classList.toggle("on", r.top+hh<0 && r.bottom>hh*2);
+      t.style.transform=`translateX(${-wrap.scrollLeft}px)`; dst[0].style.left=wrap.scrollLeft+"px"; };
+    size(); place();
+    wrap.addEventListener("scroll",place,{passive:true});
+    box._place=place; box._size=size;
+  });
+}
+addEventListener("scroll",()=>document.querySelectorAll(".thf").forEach(b=>b._place&&b._place()),{passive:true});
+addEventListener("resize",()=>document.querySelectorAll(".thf").forEach(b=>{b._size();b._place();}));
+{ const _render=render; render=function(){ _render.apply(this,arguments); floatHeads(); syncHash(); }; }
+
+/* ===================== ОТЗЫВ =====================
+   Сообщения уходят через Web3Forms (web3forms.com) на почту автора. Ключ публичный по устройству сервиса:
+   он только разрешает отправку на привязанный к нему адрес. */
+const FEEDBACK_KEY="6acf105c-1d5b-4312-895e-fec1c92f84a8";
+(function(){
+  const dlg=document.getElementById("fb"), form=document.getElementById("fb-form"), st=document.getElementById("fb-st");
+  const open=()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); setTimeout(()=>form.message&&form.message.focus(),30); };
+  const close=()=>{ dlg.close?dlg.close():dlg.removeAttribute("open"); };
+  const fbBtn=document.getElementById("fb-btn");
+  if(!FEEDBACK_KEY){ fbBtn.hidden=true; return; }   // кнопка появится, когда будет ключ
+  fbBtn.addEventListener("click",open);
+  document.getElementById("fb-close").addEventListener("click",close);
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) close(); });
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const btn=form.querySelector("button[type=submit]"), msg=form.message.value.trim();
+    if(!msg) return;
+    if(form.botcheck.checked){ close(); return; }
+    btn.disabled=true; st.className="st"; st.textContent="Sending…";
+    const where=[document.title, location.hash||""].join(" ").trim();
+    try{
+      if(!FEEDBACK_KEY) throw new Error("nokey");
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+        body:JSON.stringify({access_key:FEEDBACK_KEY,subject:"Feedback from kinosezon.org (EN)",from_name:"World Film Season",message:msg,
+          email:form.email.value.trim()||undefined,replyto:form.email.value.trim()||undefined,page:where,screen:innerWidth+"×"+innerHeight})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success===false) throw new Error(j.message||r.status);
+      form.parentElement.insertAdjacentHTML("beforeend",`<div class="fb-done"><h3>Thank you!</h3><p>Message sent.</p></div>`);
+      form.hidden=true; form.reset(); goal("feedback_sent");
+      setTimeout(()=>{ close(); form.hidden=false; const d=dlg.querySelector(".fb-done"); d&&d.remove(); st.textContent=""; },2200);
+    }catch(err){
+      st.className="st err"; st.textContent="Couldn't send. Please try again a bit later.";
+    }finally{ btn.disabled=false; }
+  });
+})();
+</script>

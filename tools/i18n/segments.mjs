@@ -25,6 +25,7 @@ export function translate(src,dict,missing){
     res+=src.slice(last,s.start);
     const t=dict[s.core];
     if(t==null){ missing&&missing.add(s.core); res+=src.slice(s.start,s.end); }
+    else if(t.startsWith("⌫")) res+=t.slice(1)+s.post;   // ⌫ — убрать пробел перед фрагментом (порядок слов в английском другой)
     else res+=s.pre+t+s.post;
     last=s.end;
   }
