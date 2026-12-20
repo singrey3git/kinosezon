@@ -2115,6 +2115,13 @@
    "ru": "Заговор в Каире",
    "kp": "4746564"
   },
+  "4747465": {
+   "poster": "https://image.tmdb.org/t/p/w500/heUFt4fihd8BRxpAXa8g8azBOAk.jpg",
+   "imdb": "tt11540726",
+   "tmdb": 872497,
+   "ru": "Воскрешение",
+   "kp": "4747465"
+  },
   "4747621": {
    "poster": "https://image.tmdb.org/t/p/w500/nG77HhmGWeLGx5yV1pbV9ouZ05K.jpg",
    "imdb": "tt14205026",
@@ -18792,14 +18799,386 @@
    "tmdb": 749107,
    "kp": "4529445"
   },
-  "4747465": {
-   "poster": "https://image.tmdb.org/t/p/w500/heUFt4fihd8BRxpAXa8g8azBOAk.jpg",
-   "imdb": "tt11540726",
-   "tmdb": 872497,
-   "ru": "Воскрешение",
-   "kp": "4747465"
+  "cr_eami": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_bolshiezmeiullikale": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_skazka": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_licoricepizza": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_xingzhehechu": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_ekspress": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_kimi": {
+   "poster": "https://image.tmdb.org/t/p/w500/9go9cUIixEUrgnGH15eyPyBDhSP.jpg",
+   "imdb": "tt14128670",
+   "tmdb": 800510,
+   "ru": "Кими",
+   "kp": "4396484"
+  },
+  "cr_expeditioncontent": {
+   "poster": "https://image.tmdb.org/t/p/w500/dN3JteWF6CuoBbNbhBH9K31Zoin.jpg",
+   "imdb": "tt13988952",
+   "tmdb": 672042
+  },
+  "cr_mrbachmannandhisclas": {
+   "poster": "https://image.tmdb.org/t/p/w500/iPrdkxwHhRxOBvJcMLOhT3y304G.jpg",
+   "imdb": "tt14035048",
+   "tmdb": 795812,
+   "ru": "Герр Бахман и его класс",
+   "kp": "4374431"
+  },
+  "cr_downwiththeking": {
+   "poster": "https://image.tmdb.org/t/p/w500/qYtRs89ddKFQinH9e6CSFvXfRnz.jpg",
+   "imdb": "tt13834078",
+   "tmdb": 838889,
+   "kp": "4517082"
+  },
+  "cr_ilbuco": {
+   "poster": "https://image.tmdb.org/t/p/w500/v0OadCgPsikbDp4jERQp3xypQmu.jpg",
+   "imdb": "tt11012320",
+   "tmdb": 660708,
+   "ru": "Дыра",
+   "kp": "1312151"
+  },
+  "cr_petitemaman": {
+   "poster": "https://image.tmdb.org/t/p/w500/yqTPQp8d2yofMaxpceLxvOk3Yf0.jpg",
+   "imdb": "tt13204490",
+   "tmdb": 749004,
+   "ru": "Маленькая мама",
+   "kp": "1435980"
+  },
+  "cr_apollo1012aspaceagec": {
+   "poster": "https://image.tmdb.org/t/p/w500/ms3qa9LH9kosaGCSe22NJ7fDPv9.jpg",
+   "imdb": "tt7978758",
+   "tmdb": 664996,
+   "ru": "Аполлон-10½: Приключение космического века",
+   "kp": "1114648"
+  },
+  "cr_rigetexodus": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_bowlingsaturne": {
+   "poster": "https://image.tmdb.org/t/p/w500/lyIqihYpiIXLSPYwGEvg0ImnTHK.jpg",
+   "imdb": "tt15012246",
+   "tmdb": 848950,
+   "ru": "Боулинг Сатурн",
+   "kp": "4510992"
+  },
+  "cr_wheeloffortuneandfan": {
+   "poster": "https://image.tmdb.org/t/p/w500/rtuYKYJCgKJuJrPPpRJF5dmTaUu.jpg",
+   "imdb": "tt14034966",
+   "tmdb": 795811,
+   "ru": "Случайность и догадка",
+   "kp": "4362628"
+  },
+  "cr_whosstoppingus": {
+   "poster": "https://image.tmdb.org/t/p/w500/y5SVBbafu5izFpfxC65SGLlCfrt.jpg",
+   "imdb": "tt15398166",
+   "tmdb": 531921,
+   "ru": "Кто нас остановит",
+   "kp": "4630425"
+  },
+  "cr_introduction": {
+   "poster": "https://image.tmdb.org/t/p/w500/iD4vpBIgAchmmvJ3vfAnuDqIAxd.jpg",
+   "imdb": "tt14035108",
+   "tmdb": 795797,
+   "ru": "Вступление",
+   "kp": "4362627"
+  },
+  "cr_nope": {
+   "poster": "https://image.tmdb.org/t/p/w500/5JFuYcTBiKaKXKG9pboDFbAfhuX.jpg",
+   "imdb": "tt10954984",
+   "tmdb": 762504,
+   "ru": "Нет",
+   "kp": "1447137"
+  },
+  "cr_prey": {
+   "poster": "https://image.tmdb.org/t/p/w500/3spSYER1gUmhFzfFaDHaGxhAaLD.jpg",
+   "imdb": "tt11866324",
+   "tmdb": 766507,
+   "ru": "Добыча",
+   "kp": "4324674"
+  },
+  "cr_jackassforever": {
+   "poster": "https://image.tmdb.org/t/p/w500/47icSOASD3CzK2iPXWV9JQ1pe1x.jpg",
+   "imdb": "tt11466222",
+   "tmdb": 656663,
+   "ru": "Чудаки навсегда",
+   "kp": "1359074"
+  },
+  "cr_x": {
+   "poster": "https://image.tmdb.org/t/p/w500/pTm3SMG5ol9Q0CnGVloNAvkksjZ.jpg",
+   "imdb": "tt13560574",
+   "tmdb": 760104,
+   "ru": "Икс",
+   "kp": "4382899"
+  },
+  "cr_wereallgoingtothewor": {
+   "poster": "https://image.tmdb.org/t/p/w500/fXn4Nz1WCTEmzAFvwgEZoPHvptR.jpg",
+   "imdb": "tt13648224",
+   "tmdb": 776501,
+   "ru": "Мы все идём на всемирную выставку",
+   "kp": "4295889"
+  },
+  "cr_theplains": {
+   "poster": "https://image.tmdb.org/t/p/w500/n2kPOEavnqKxic1I5R8d9B6GuQ3.jpg",
+   "imdb": "tt15567198",
+   "tmdb": 893837
+  },
+  "cr_hittheroad": {
+   "poster": "https://image.tmdb.org/t/p/w500/lmZIuttHocThKhETWQxDyOndTNq.jpg",
+   "imdb": "tt14812782",
+   "tmdb": 838154,
+   "kp": "4477699"
+  },
+  "cr_memoria": {
+   "poster": "https://image.tmdb.org/t/p/w500/lBzNzKYSYZxs83032EzCj552QKx.jpg",
+   "imdb": "tt8399288",
+   "tmdb": 511819,
+   "ru": "Память",
+   "kp": "1139584"
+  },
+  "cr_parallelmothers": {
+   "poster": "https://image.tmdb.org/t/p/w500/gyvDQBMTpsvMzmL9xYafZ90USPH.jpg",
+   "imdb": "tt12618926",
+   "tmdb": 766798,
+   "ru": "Параллельные матери",
+   "kp": "1390810"
+  },
+  "cr_aroomofmyown": {
+   "poster": "https://image.tmdb.org/t/p/w500/pe2IOpKReAeGnb17mNXW51OT4jy.jpg",
+   "imdb": "tt20877264",
+   "tmdb": 993249
+  },
+  "cr_flee": {
+   "poster": "https://image.tmdb.org/t/p/w500/6UIjw6SlMZmRCRCqzdzAAcMfHV8.jpg",
+   "imdb": "tt8430054",
+   "tmdb": 680813,
+   "ru": "Бегство",
+   "kp": "1387210"
+  },
+  "cr_barbarian": {
+   "poster": "https://image.tmdb.org/t/p/w500/isePSMeCSShJrTcfDgRN7CM37BO.jpg",
+   "imdb": "tt15791034",
+   "tmdb": 913290,
+   "ru": "Варвар",
+   "kp": "4749790"
+  },
+  "cr_playground": {
+   "poster": "https://image.tmdb.org/t/p/w500/2i0tkWIuNsyUx43FvMkPWkA6vCS.jpg",
+   "imdb": "tt11087960",
+   "tmdb": 785209,
+   "ru": "Невидимый мир",
+   "kp": "1313323"
+  },
+  "cr_mass": {
+   "poster": "https://image.tmdb.org/t/p/w500/5eR9jXSHtemutR1EUwWxZA8oe4O.jpg",
+   "imdb": "tt11389748",
+   "tmdb": 423333,
+   "ru": "Исповедь",
+   "kp": "1330409"
+  },
+  "cr_thenorthman": {
+   "poster": "https://image.tmdb.org/t/p/w500/9kAGiq6s6X5877rkCggFfdDPfQ7.jpg",
+   "imdb": "tt11138512",
+   "tmdb": 639933,
+   "ru": "Варяг",
+   "kp": "1313198"
+  },
+  "cr_theinnocents": {
+   "poster": "https://image.tmdb.org/t/p/w500/m4TbLVmSmhKMFCKCPp5Nb94yBvh.jpg",
+   "imdb": "tt4028464",
+   "tmdb": 660942,
+   "ru": "Паранормальные",
+   "kp": "1001513"
+  },
+  "cr_cow": {
+   "poster": "https://image.tmdb.org/t/p/w500/faszRX0wSzGqjIzDXt79H9ibsXa.jpg",
+   "imdb": "tt11548822",
+   "tmdb": 661348,
+   "ru": "Корова",
+   "kp": "1384419"
+  },
+  "cr_thesouvenirpartii": {
+   "poster": "https://image.tmdb.org/t/p/w500/nlwaEKarLMNS84tMIxNcsXG1sKc.jpg",
+   "imdb": "tt6992978",
+   "tmdb": 473021,
+   "ru": "Сувенир: Часть 2",
+   "kp": "1046055"
+  },
+  "cr_linguithesacredbonds": {
+   "poster": "https://image.tmdb.org/t/p/w500/vDhYoTDSTCHMajwVmSnrRlkeRwb.jpg",
+   "imdb": "tt13846546",
+   "tmdb": 820693,
+   "ru": "Священные узы",
+   "kp": "4476041"
+  },
+  "cr_abanquet": {
+   "poster": "https://image.tmdb.org/t/p/w500/8RPaJGS4VljFOTm5gaPQnqcDYBc.jpg",
+   "imdb": "tt11400902",
+   "tmdb": 775400,
+   "ru": "Опасная вечеринка",
+   "kp": "1398122"
+  },
+  "cr_benediction": {
+   "poster": "https://image.tmdb.org/t/p/w500/6xFg70VkMeHZqaDAY6qeQgAIqny.jpg",
+   "imdb": "tt6852178",
+   "tmdb": 399178,
+   "ru": "Благословение",
+   "kp": "1358329"
+  },
+  "cr_smallbody": {
+   "poster": "https://image.tmdb.org/t/p/w500/i5ifhHu7TBvG0oTMfJ4wA4h9r2m.jpg",
+   "imdb": "tt13926310",
+   "tmdb": 837745,
+   "kp": "4728462"
+  },
+  "cr_prayersforthestolen": {
+   "poster": "https://image.tmdb.org/t/p/w500/uIzHQXSxD8u0iCnIxwhDHDxvWo.jpg",
+   "imdb": "tt10366574",
+   "tmdb": 670981,
+   "ru": "Молитвы об украденных",
+   "kp": "1274193"
+  },
+  "cr_greatfreedom": {
+   "poster": "https://image.tmdb.org/t/p/w500/eWjjZBLlL1Re1wAyGFfX0e6ET19.jpg",
+   "imdb": "tt14775784",
+   "tmdb": 835975,
+   "ru": "Великая свобода",
+   "kp": "4476048"
+  },
+  "cr_everythingwentfine": {
+   "poster": "https://image.tmdb.org/t/p/w500/3hHUQEBRG3f4YPU6VLpOX6bi4DM.jpg",
+   "imdb": "tt12847812",
+   "tmdb": 735726,
+   "ru": "Всё прошло хорошо",
+   "kp": "1403122"
+  },
+  "cr_we": {
+   "poster": "https://image.tmdb.org/t/p/w500/g2itFUoR6QaRaO1G7lmTuXF85Em.jpg",
+   "imdb": "tt14038600",
+   "tmdb": 795760,
+   "ru": "Мы",
+   "kp": "4382277"
+  },
+  "cr_compartmentno6": {
+   "poster": "https://image.tmdb.org/t/p/w500/3RJDvZuYXjXTkAJgJIZyETEajsF.jpg",
+   "imdb": "tt10262648",
+   "tmdb": 588182,
+   "ru": "Купе номер 6",
+   "kp": "1346514"
+  },
+  "cr_onoda10000nightsinth": {
+   "poster": "https://image.tmdb.org/t/p/w500/5I2aAcgoYYWDOF9hjQWLYtUlajW.jpg",
+   "imdb": "tt9844938",
+   "tmdb": 695089,
+   "ru": "Онода, 10 000 ночей в джунглях",
+   "kp": "1246633"
+  },
+  "cr_thegravediggerswife": {
+   "poster": "https://image.tmdb.org/t/p/w500/bSxFfALrJzWkGmay0Yut6HJQReQ.jpg",
+   "imdb": "tt4440842",
+   "tmdb": 587668,
+   "ru": "Жена могильщика",
+   "kp": "1374610"
+  },
+  "cr_doctorstrangeinthemu": {
+   "poster": "https://image.tmdb.org/t/p/w500/sfeDNbQgEgzgM81cbPnRss6Acs4.jpg",
+   "imdb": "tt9419884",
+   "tmdb": 453395,
+   "ru": "Доктор Стрэндж: В мультивселенной безумия",
+   "kp": "1219909"
+  },
+  "cr_saturdayfiction": {
+   "poster": "https://image.tmdb.org/t/p/w500/mIoOzU9iTi0EbtLxcT35UN1PkSE.jpg",
+   "imdb": "tt8499638",
+   "tmdb": 497834,
+   "ru": "Субботний роман",
+   "kp": "1161250"
+  },
+  "cr_officialcompetition": {
+   "poster": "https://image.tmdb.org/t/p/w500/63MOmIbPRnTerB8EkvKMAR0PCVb.jpg",
+   "imdb": "tt11700260",
+   "tmdb": 668640,
+   "ru": "Главная роль",
+   "kp": "1344821"
+  },
+  "cr_infrontofyourface": {
+   "poster": "https://image.tmdb.org/t/p/w500/jsRFhmRr8SQIMBvZNoUzZQHK4kc.jpg",
+   "imdb": "tt14776918",
+   "tmdb": 820517,
+   "ru": "Прямо перед тобой",
+   "kp": "4470906"
+  },
+  "cr_vortex": {
+   "poster": "https://image.tmdb.org/t/p/w500/kKy4pMq9eVU8RedAYkPnRQndwHV.jpg",
+   "imdb": "tt14821150",
+   "tmdb": 807070,
+   "ru": "Вихрь",
+   "kp": "4476408"
+  },
+  "cr_thetsuguadiaries": {
+   "poster": "https://image.tmdb.org/t/p/w500/9GaqxTfFCoTlH53d0iIzlyD79Yp.jpg",
+   "imdb": "tt14812778",
+   "tmdb": 838146,
+   "ru": "Дневники Цугуа",
+   "kp": "4481422"
+  },
+  "cr_nitram": {
+   "poster": "https://image.tmdb.org/t/p/w500/tQxzYN0Bs52kXxBhWBAywqKJrG.jpg",
+   "imdb": "tt13694628",
+   "tmdb": 797457,
+   "ru": "Нитрам",
+   "kp": "4383036"
+  },
+  "cr_paris13thdistrict": {
+   "poster": "https://image.tmdb.org/t/p/w500/QT3m1MhpRFdHzxlQ6AEtMOhQpB.jpg",
+   "imdb": "tt12708658",
+   "tmdb": 746131,
+   "ru": "Париж, 13-й округ",
+   "kp": "1409882"
+  },
+  "cr_ahedsknee": {
+   "poster": "https://image.tmdb.org/t/p/w500/w47jcw8ddtDNieq49ZaxwNxxGlp.jpg",
+   "imdb": "tt12494638",
+   "tmdb": 662029,
+   "ru": "Колено Ахед",
+   "kp": "1393178"
+  },
+  "cr_clytaemnestra": {
+   "poster": "https://image.tmdb.org/t/p/w500/hXtJX5wF8UYalvj5tZPYUG2YA7I.jpg",
+   "imdb": "tt15555264",
+   "tmdb": 844510
+  },
+  "cr_anewoldplay": {
+   "poster": "https://image.tmdb.org/t/p/w500/ivgTZN0h563KGvqcCDGSqfeQH1E.jpg",
+   "imdb": "tt14864160",
+   "tmdb": 513305
   }
  },
- "generated": "2026-12-20T17:16:21.281Z",
+ "generated": "2026-12-20T17:27:54.064Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
