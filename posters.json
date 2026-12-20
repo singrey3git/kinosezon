@@ -18791,8 +18791,15 @@
    "imdb": "tt10376800",
    "tmdb": 749107,
    "kp": "4529445"
+  },
+  "s22_resurrection": {
+   "poster": "https://image.tmdb.org/t/p/w500/heUFt4fihd8BRxpAXa8g8azBOAk.jpg",
+   "imdb": "tt11540726",
+   "tmdb": 872497,
+   "ru": "Воскрешение",
+   "kp": "4747465"
   }
  },
- "generated": "2026-12-20T16:36:38.329Z",
+ "generated": "2026-12-20T17:16:21.281Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
