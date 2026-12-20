@@ -14594,8 +14594,78 @@
    "poster": "https://image.tmdb.org/t/p/w500/exTMtjkZnta04sXpBxv8WgfnP9V.jpg",
    "imdb": "tt26593365",
    "tmdb": 1081708
+  },
+  "cr_erniegehrmechanicalm": {
+   "poster": null,
+   "imdb": null,
+   "tmdb": null
+  },
+  "cr_theremarkablelifeofi": {
+   "poster": "https://image.tmdb.org/t/p/w500/1FkHH0g2CFPvREqwQy74vJyEnnY.jpg",
+   "imdb": "tt19811010",
+   "tmdb": 1167027
+  },
+  "cr_trap": {
+   "poster": "https://image.tmdb.org/t/p/w500/3VmHv2WVdDFpD8xtoV2wfjtS5rl.jpg",
+   "imdb": "tt26753003",
+   "tmdb": 1032823
+  },
+  "cr_civilwar": {
+   "poster": "https://image.tmdb.org/t/p/w500/6xwsk0pBLs429CgzNf7fboCb7jN.jpg",
+   "imdb": "tt17279496",
+   "tmdb": 929590
+  },
+  "cr_hundredsofbeavers": {
+   "poster": "https://image.tmdb.org/t/p/w500/fjpuxdMkc5EwFqqkmYGWLa8Uqb9.jpg",
+   "imdb": "tt12818328",
+   "tmdb": 1019939
+  },
+  "cr_redrooms": {
+   "poster": "https://image.tmdb.org/t/p/w500/31RycIPmgFONHlWLtChqjRVgTN0.jpg",
+   "imdb": "tt22207786",
+   "tmdb": 912480
+  },
+  "cr_longlegs": {
+   "poster": "https://image.tmdb.org/t/p/w500/6XGyQd3VEczqgh8hMWRxQ10Jgzs.jpg",
+   "imdb": "tt23468450",
+   "tmdb": 1226578
+  },
+  "cr_baltimore": {
+   "poster": "https://image.tmdb.org/t/p/w500/zc4OGser91lxN1sOVJimOjSPtD6.jpg",
+   "imdb": "tt28661069",
+   "tmdb": 1171296
+  },
+  "cr_theresstilltomorrow": {
+   "poster": "https://image.tmdb.org/t/p/w500/vWmS9RscIy6U1Q07rp1MHIqa0Qr.jpg",
+   "imdb": "tt21800162",
+   "tmdb": 1026227
+  },
+  "cr_asuddenglimpsetodeep": {
+   "poster": "https://image.tmdb.org/t/p/w500/uUZThr8dhgi0tsWfZaP3hF8TiUZ.jpg",
+   "imdb": "tt32477916",
+   "tmdb": 1296856
+  },
+  "cr_immaculate": {
+   "poster": "https://image.tmdb.org/t/p/w500/vXtzPSnvPOVEsQYJ6VwZXcRZB4j.jpg",
+   "imdb": "tt23137390",
+   "tmdb": 1041613
+  },
+  "cr_thepeoplesjoker": {
+   "poster": "https://image.tmdb.org/t/p/w500/80yak1h7YcNpMOsfSbThfwKYKK4.jpg",
+   "imdb": "tt21651430",
+   "tmdb": 808482
+  },
+  "cr_rebelridge": {
+   "poster": "https://image.tmdb.org/t/p/w500/8rnSpfoXiizlIGFEIRed7h8inrP.jpg",
+   "imdb": "tt11301886",
+   "tmdb": 646097
+  },
+  "cr_thecommandantsshadow": {
+   "poster": "https://image.tmdb.org/t/p/w500/tSrYAggl17tsY8rOakfZQurneNP.jpg",
+   "imdb": "tt32020404",
+   "tmdb": 1277783
   }
  },
- "generated": "2026-12-17T12:35:09.927Z",
+ "generated": "2026-12-20T13:44:40.300Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)"
 }
