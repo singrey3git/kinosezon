@@ -122,6 +122,7 @@ h1 .kicker{display:block;font:600 clamp(12px,1.4vw,14px)/1.2 var(--f-mono);lette
   border-radius:6px;display:grid;place-items:center;color:var(--fg);z-index:2;text-decoration:none;transition:box-shadow .2s}
 .cnode:hover,.cnode:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg);outline:none}
 .cnode.soon{opacity:.55;border-style:dashed}
+a.cnode{touch-action:none;cursor:grab}a.cnode.dragging{cursor:grabbing;z-index:5}
 .wnode.soon{opacity:.55;border-style:dashed}
 .tile .soon-card{aspect-ratio:2/3;border-radius:4px;border:2px dashed color-mix(in srgb,var(--ec) 60%,var(--line));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted)}
 .tile .soon-card .trophy{width:48%;height:auto;aspect-ratio:3/4;border-radius:8px;opacity:.75}
@@ -881,17 +882,23 @@ function seasonJump(dir){
 const MON_GEN={"января":0,"февраля":1,"марта":2,"апреля":3,"мая":4,"июня":5,"июля":6,"августа":7,"сентября":8,"октября":9,"ноября":10,"декабря":11};
 const critOfY0=()=>(typeof CRITICS!=="undefined"?CRITICS:[]).find(y=>y.year===Y0);
 function critDays(){ const Y=critOfY0(); if(!Y) return [];
-  return Y.lists.map(L=>{ const m=/^(\d{1,2}) (\S+) (\d{4})/.exec(L.date||""); return m&&MON_GEN[m[2]]!=null ? Date.UTC(+m[3],MON_GEN[m[2]],+m[1],12) : null; }).filter(Boolean); }
+  const pts=Y.lists.map(L=>{ const m=/^(\d{1,2}) (\S+) (\d{4})/.exec(L.date||""); return {t:m&&MON_GEN[m[2]]!=null ? Date.UTC(+m[3],MON_GEN[m[2]],+m[1],12) : null, exact:!!m}; });
+  const loose=pts.filter(p=>!p.t); loose.forEach((p,k)=>{ p.t=Date.UTC(Y0,11,1)+(k+0.5)/loose.length*31*864e5; });   // дата не известна — раскладываем по декабрю
+  return pts; }
 function critNodeHTML(){
   const Y=critOfY0(), icon=`<svg viewBox="0 0 24 24" width="52%" height="52%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`;
   const lab=`<span class="wlabel">Списки критиков<small>${Y?plural(Y.lists.length,"список","списка","списков"):"в декабре "+Y0}</small></span>`;
-  return Y ? `<a class="cnode" href="#spiski/${Y.year}" aria-label="Лучшие фильмы ${Y.year} года: списки критиков">${icon}${lab}</a>`
+  return Y ? `<a class="cnode" draggable="false" href="#spiski/${Y.year}" aria-label="Лучшие фильмы ${Y.year} года: списки критиков">${icon}${lab}</a>`
            : `<span class="cnode soon" title="Списки ${Y0} года появятся в декабре">${icon}${lab}</span>`;
+}
+function critGeo(m){
+  const g=G, u=uOf(Date.UTC(Y0,11,16)), l=local(u,m), rp=g.ringPt(u), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
+  const lift=g.ns*1.35, ring=[rp[0]+ux*lift, rp[1]+uy*lift], line=[g.lineX(u), g.ay-lift-8], o=OFF.crit||[0,0];
+  return {x:lerp(ring[0],line[0],l)+o[0], y:lerp(ring[1],line[1],l)+o[1], ux, uy, l};
 }
 function placeCritNode(m){
   const n=wheel.querySelector(".cnode"); if(!n||!G) return;
-  const g=G, u=uOf(Date.UTC(Y0,11,15)), l=local(u,m), rp=g.ringPt(u), r=Math.hypot(rp[0]-g.cx,rp[1]-g.cy)||1, ux=(rp[0]-g.cx)/r, uy=(rp[1]-g.cy)/r;
-  const ring=rp, line=g.linePt(u), x=lerp(ring[0],line[0],l), y=lerp(ring[1],line[1],l);
+  const g=G, {x,y,ux,uy,l}=critGeo(m);
   n.style.left=x+"px"; n.style.top=y+"px";
   const lab=n.querySelector(".wlabel"), lw=lab.offsetWidth||70, lh=lab.offsetHeight||26;
   const dr=g.ns/2+7+(Math.abs(ux)*lw+Math.abs(uy)*lh)/2, dl=g.ns/2+7+lh/2;
@@ -904,6 +911,7 @@ function buildWheel(){
     EVENTS.map(e=>`<button class="wnode k-${e.kind}${e.upcoming&&!(e.cats&&e.cats.length)?" soon":""}" data-ev="${e.id}" style="--ec:var(${e.c})" aria-label="${esc(e.full)}, ${span(e)}">
       ${trophyHTML(e.id)}<span class="wlabel">${esc(e.name)}<small>${esc(e.start===e.end?fmtDay(D(e.start)):fmtDay(D(e.start))+"–"+fmtDay(D(e.end)))}</small></span></button>`).join("") + critNodeHTML();
   hookSeasonHot();
+  { const cn=wheel.querySelector("a.cnode"); if(cn) enableDrag(cn,"crit"); }
   wheel.querySelectorAll(".wnode").forEach((n,i)=>{
     enableDrag(n,i);
     n.addEventListener("mouseenter",()=>setCenter(n.dataset.ev));
@@ -974,7 +982,7 @@ function geom(){
   g.hw=u=>(2+(u/UMAX)*12.5)*k;                 // полуширина ленты: тонко в начале, широко в конце
   g.ringPt=u=>{const a=scrA(u)*Math.PI/180, r=g.rad(u); return [g.cx+r*Math.sin(a), g.cy-r*Math.cos(a)];};
   /* линия: месяцы без событий короче, декабрь (критики) и премиальные месяцы — длиннее */
-  const MWT=[1,1,.4,.4,1,.4,.4,.8,1,.45,.55,1.4,1.8,1.9,1.4], MB=[...Array(16)].map((_,k)=>k<15?uOf(mStart(k)):UMAX), MC=[0];
+  const MWT=[.9,.9,.3,.3,.9,.3,.3,.7,.9,.35,.4,1.4,2.2,2.3,1.75], MB=[...Array(16)].map((_,k)=>k<15?uOf(mStart(k)):UMAX), MC=[0];
   MWT.forEach((w,k)=>MC.push(MC[k]+w));
   g.warp=u=>{ const k=u<MB[1]?0:u>=MB[14]?14:MB.findIndex((b,j)=>u>=b&&u<MB[j+1]); return (MC[k]+MWT[k]*(u-MB[k])/(MB[k+1]-MB[k]))/MC[15]; };
   g.lineX=u=>g.padX+g.warp(u)*(g.Wl-2*g.padX);
@@ -1070,7 +1078,11 @@ function drawFrame(m){
       const [lx,ly]=hotPos(GHOST), dy=ringish?(GHOST<0?-30:-34):-34;
       s+=`<text x="${f1(lx)}" y="${f1(ly+dy)}" text-anchor="${ringish?"middle":(GHOST<0?"start":"end")}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--fg)" opacity=".8">${GHOST<0?"← ":""}${T}${GHOST>0?" →":""}</text>`;
     } }
-  critDays().forEach(t=>{ const u=uOf(t); if(u<0||u>UMAX) return; const [x,y]=P(u,m); s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="var(--fg)" fill-opacity=".7"/>`; });
+  { const cd=critDays(); if(cd.length){ const c=critGeo(m); let dots="";
+    cd.forEach(p=>{ const u=uOf(p.t); if(u<0||u>UMAX) return; const [x,y]=P(u,m);
+      s+=`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(c.x)}" y2="${f1(c.y)}" stroke="var(--fg)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2"/>`;
+      dots+=p.exact?`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.8" fill="var(--fg)"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.2"/>`; });
+    s+=dots; } }
   document.getElementById("wspiral").innerHTML=s;
   placeCritNode(m);
   // значки событий и подписи
