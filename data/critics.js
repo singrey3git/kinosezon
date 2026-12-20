@@ -6,10 +6,34 @@ var CRITICS=[
    { group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:96, logoH:21, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"", pending:"Список выйдет в конце декабря",
      src:"https://meduza.io", srcName:"Meduza",
      films:[]},
-   { group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"Афиша Daily", logo:"img/logos-media/afisha.webp", logoW:104, logoH:16, photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"", pending:"Опрос критиков «Афиши» выйдет в конце декабря",
-     src:"https://daily.afisha.ru/cinema/", srcName:"Афиша Daily",
-     films:[]},
-   { cols:[3,0,1,4,6,8,9,5,7,2,10], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Манола Даргис", photo:"img/critics/dargis.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+   { cols:[6,0,3,7,4,1,8,9,5,10,2,11], group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"телеграм-канал", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"декабрь 2026", ranked:false,
+     note:"Пока — из её телеграм-канала; опрос «Афиши» ещё не вышел. Без мест; два последних — бонус, документальные",
+     src:"https://t.me/ZinaidaPronchenko/2391", srcName:"телеграм-канал «Зинаида Пронченко»",
+     films:[
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","Club Kid","","Jordan Firstman"],
+
+      ["","Mr. Nelson, Did You Kill People?","Nelson-san, anata wa hito o koroshimashita ka?","Shinya Tsukamoto"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Fjord","","Cristian Mungiu"],
+
+      ["","Woman Unknown","Kvinde ukendt","May el-Toukhy"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","Minotaur","","Andrey Zvyagintsev"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","Boorman and the Devil","","David Kittredge"]]},
+   { cols:[2,3,0,4,5,7,9,6,8,1,10], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Манола Даргис", photo:"img/critics/dargis.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/manohla-dargis-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
      films:[
       ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
@@ -33,7 +57,7 @@ var CRITICS=[
       ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
 
       ["","Artificial","","Luca Guadagnino"]]},
-   { cols:[7,0,2,5,4,1,3,6,8,9], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Алисса Уилкинсон", photo:"img/critics/wilkinson.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+   { cols:[7,3,1,6,4,0,2,5,8,9], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Алисса Уилкинсон", photo:"img/critics/wilkinson.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/alissa-wilkinson-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
      films:[
       ["","Remake","","Ross McElwee"],
@@ -55,7 +79,7 @@ var CRITICS=[
       ["","The History of Concrete","","John Wilson"],
 
       ["","Blue Heron","","Sophy Romvari"]]},
-   { cols:[5,3,1,4,0,2,6,7,8,9], kind:"outlet", group:"Именные списки", critic:"Time", logo:"img/logos-media/time.webp", logoW:80, logoH:25, person:"Стефани Закарек", photo:"img/critics/zacharek.webp", who:"кинокритик", date:"3 декабря 2026", ranked:true,
+   { cols:[7,2,0,4,1,3,5,6,8,9], kind:"outlet", group:"Именные списки", critic:"Time", logo:"img/logos-media/time.webp", logoW:80, logoH:25, person:"Стефани Закарек", photo:"img/critics/zacharek.webp", who:"кинокритик", date:"3 декабря 2026", ranked:true,
      src:"https://time.com/article/2026/12/03/the-10-best-movies-of-2026/", srcName:"time.com",
      films:[
       ["","Paper Tiger","","James Gray"],
@@ -77,7 +101,7 @@ var CRITICS=[
       ["","Young Mothers","Jeunes mères","Jean-Pierre Dardenne, Luc Dardenne"],
 
       ["","Making Marie Antoinette","","Eleanor Coppola"]]},
-   { cols:[2,3,0,6,8,9,1,5,4,7], kind:"outlet", group:"Сводные опросы критиков", critic:"IndieWire", logo:"img/logos-media/indiewire.webp", logoW:100, logoH:20, who:"опрос 94 критиков", date:"14 декабря 2026", ranked:true,
+   { cols:[1,2,3,5,6,9,0,7,4,8], kind:"outlet", group:"Сводные опросы критиков", critic:"IndieWire", logo:"img/logos-media/indiewire.webp", logoW:100, logoH:20, who:"опрос 94 критиков", date:"14 декабря 2026", ranked:true,
      src:"https://www.indiewire.com/features/best-of/best-movies-of-2026-critics-poll-best-films-performances-1235235627/", srcName:"indiewire.com",
      films:[
       ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
@@ -99,7 +123,7 @@ var CRITICS=[
       ["","Tender Loving Care","","Mike Leigh"],
 
       ["","NAZA","","Yuval Abraham, Rachel Szor"]]},
-   { cols:[1,2,4,3,5,6,0,7,8,9], kind:"outlet", group:"Издания", critic:"Cahiers du cinéma", logo:"img/logos-media/cahiers.webp", logoW:79, logoH:25, logoBg:"#f8da13", who:"редакция журнала", date:"27 ноября 2026", ranked:true,
+   { cols:[0,1,4,2,5,6,3,7,8,9], kind:"outlet", group:"Издания", critic:"Cahiers du cinéma", logo:"img/logos-media/cahiers.webp", logoW:79, logoH:25, logoBg:"#f8da13", who:"редакция журнала", date:"27 ноября 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/cahiers-du-cinema-top-10-films-of-2026", srcName:"Year-End Lists",
      films:[
       ["","A Man of His Time","Notre salut","Emmanuel Marre"],
@@ -325,9 +349,108 @@ var CRITICS=[
       ["","The Diary of a Chambermaid","","Radu Jude"],
 
       ["","Rose","","Markus Schleinzer"]]},
-   { kind:"outlet", group:"Издания", critic:"The Guardian", logo:"img/logos-media/guardian.webp", logoW:78, logoH:26, logoBg:"#1c2c62", who:"кинокритики газеты, британский прокат 2026 года", date:"", pending:"Британский список вышел (№1 — «Минотавр»), полный текст пока не нашёлся в открытом доступе",
-     src:"https://kiosknews.app/article/9f54b727cd79dd97", srcName:"The Guardian",
-     films:[]},
+   { kind:"outlet", group:"Издания", critic:"The Guardian", logo:"img/logos-media/guardian.webp", logoW:78, logoH:26, logoBg:"#1c2c62", who:"кинокритики газеты, британский прокат 2026 года", date:"декабрь 2026", ranked:true,
+     src:"https://www.aol.com/articles/50-best-films-2026-uk-073150000.html", srcName:"перепечатка списка (оригинал — theguardian.com)",
+     films:[
+      ["","Minotaur","","Andrey Zvyagintsev"],
+
+      ["","The Invite","","Olivia Wilde"],
+
+      ["","Two Prosecutors","","Sergei Loznitsa"],
+
+      ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
+
+      ["","Possible Love","","Lee Chang-dong"],
+
+      ["","The Secret Agent","O Agente Secreto","Kleber Mendonça Filho"],
+
+      ["","Eagles of the Republic","","Tarik Saleh"],
+
+      ["","NAZA","","Yuval Abraham, Rachel Szor"],
+
+      ["","Blue Heron","","Sophy Romvari"],
+
+      ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
+
+      ["","The Stranger","L'Étranger","François Ozon"],
+
+      ["","I See Buildings Fall Like Lightning","","Clio Barnard"],
+
+      ["","Twinless","","James Sweeney"],
+
+      ["","La Gradiva","","Marine Atlan"],
+
+      ["","Boorman and the Devil","","David Kittredge"],
+
+      ["","Pompei: Below the Clouds","Pompei. Sotto le nuvole","Gianfranco Rosi"],
+
+      ["","Ish","","Imran Perretta"],
+
+      ["","All of a Sudden","Soudain","Ryusuke Hamaguchi"],
+
+      ["","The Voice of Hind Rajab","","Kaouther Ben Hania"],
+
+      ["","Hen","","György Pálfi"],
+
+      ["","Rose","","Markus Schleinzer"],
+
+      ["","Fatherland","","Paweł Pawlikowski"],
+
+      ["","No Other Choice","Eojjeol suga eopda","Park Chan-wook"],
+
+      ["","If I Had Legs I'd Kick You","","Mary Bronstein"],
+
+      ["","My Father's Shadow","","Akinola Davies Jr."],
+
+      ["","Queen at Sea","","Lance Hammer"],
+
+      ["","Wild Horse Nine","","Martin McDonagh"],
+
+      ["","Ray Gunn","","Brad Bird"],
+
+      ["","Extra Geography","","Molly Manning Walker"],
+
+      ["","Romería","","Carla Simón"],
+
+      ["","La Grazia","","Paolo Sorrentino"],
+
+      ["","Resident Evil","","Zach Cregger"],
+
+      ["","The Odyssey","","Christopher Nolan"],
+
+      ["","28 Years Later: The Bone Temple","","Nia DaCosta"],
+
+      ["","Wildwood","","Travis Knight"],
+
+      ["","Leviticus","","Adrian Chiarella"],
+
+      ["","Landmarks","Nuestra tierra","Lucrecia Martel"],
+
+      ["","Godzilla Minus Zero","","Takashi Yamazaki"],
+
+      ["","La bola negra","","Javier Calvo, Javier Ambrossi"],
+
+      ["","Is God Is","","Aleshea Harris"],
+
+      ["","The Christophers","","Steven Soderbergh"],
+
+      ["","Shaun the Sheep: The Beast of Mossy Bottom","","Steve Cox, Matthew Walker"],
+
+      ["","Tuner","","Daniel Roher"],
+
+      ["","Miroirs No. 3","","Christian Petzold"],
+
+      ["","Sound of Falling","In die Sonne schauen","Mascha Schilinski"],
+
+      ["","Rose of Nevada","","Mark Jenkin"],
+
+      ["","The Sheep Detectives","","Kyle Balda"],
+
+      ["","Teenage Sex and Death at Camp Miasma","","Jane Schoenbrun"],
+
+      ["","Hamlet","","Aneil Karia"],
+
+      ["","Man on the Run","","Morgan Neville"]]},
    { kind:"outlet", group:"Издания", critic:"BBC Culture", logo:"img/logos-media/bbc.webp", logoW:90, logoH:22, logoBg:"#c00001", who:"Николас Барбер и Кэрин Джеймс", date:"12 декабря 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/bbc-culture-the-26-best-films-of-2026", srcName:"Year-End Lists (оригинал — bbc.com)",
      films:[
