@@ -1650,7 +1650,7 @@ function renderLists(){
         <a class="crit-src" href="${esc(L.src)}" target="_blank" rel="noopener" title="Источник: ${esc(L.srcName)}, ${esc(L.date)}">${esc(L.who)}</a>
         ${L.quote?`<span><i>${esc(L.quote)}</i></span>`:""}${L.note?`<span>${esc(L.note)}</span>`:""}<span class="crit-more">${L.pending?"скоро":plural(F[li].length,"фильм","фильма","фильмов")}</span></div>
       ${L.pending?`<div class="crit-rowbox"><p class="crit-pending">${esc(L.pending)}</p></div>`:`<div class="crit-rowbox"><div class="cat-row"><div class="cat-in many${sl.length>10?" long":""}"${sl.length>10?` style="--n:${sl.length}"`:""}>
-        ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]) f.ru=r[0];   // название — как у критика, иначе как на сайте
+        ${sl.map(x=>{ if(!x) return `<span class="slot-empty"></span>`; const {r,fid}=x, f={...film(fid)}; if(r[0]&&!EN) f.ru=r[0];   // название — как у критика, иначе как на сайте
           return `<button class="nom" data-open="${fid}">${poster(f)}${homeStrip(fid)}<span class="t">${esc(f.ru)}</span><span class="who">${esc(r[3]||f.dir)}</span></button>`; }).join("")}
       </div></div>${sl.length>10?`<button class="crit-expand" data-expand aria-expanded="false"><span class="ce-more">Все ${sl.length}</span><span class="ce-less">Свернуть</span></button>`:""}</div>`}</div></div>`; };
   /* группы рядов: «Именные списки», «Издания», «Сводные опросы» — сворачиваются по заголовку */
