@@ -194,10 +194,13 @@
          : `<p class="tvw-warn">Связи с приложениями нет: на проекторе старая версия «Киносезона» (${esc(ua)}). Удалите приложение и поставьте заново из Downloader: kinosezon.org/tv.apk</p>`) +
       (B && !modernApp ? `<p class="tvw-warn">Для автоматического поиска нужно установить новую версию приложения.</p>` : "") +
       (modernApp && !accessibilityOn ? `<p class="tvw-warn">Автопоиск пока выключен. Один раз разрешите «Киносезону» управление экраном.</p><button data-tvw-settings>Включить автопоиск</button>` : "") +
-      list.map((s, si) => `<div class="tvw-row${!s.installed ? " off" : ""}"><b>${esc(s.name)}</b>` +
-        (!s.installed ? `<span class="tvw-no">не установлено</span>` :
-          `<button data-tvw="${si}|S"${accessibilityOn ? "" : " disabled"}>найти</button>` +
-          `<button data-tvw="${si}|L">просто открыть</button>`) + `</div>`).join("") +
+      `<div class="tvw-services">` +
+      list.map((s, si) => `<button class="tvw-service${!s.installed ? " off" : ""}" data-tvw="${si}"` +
+        `${s.installed && accessibilityOn ? "" : " disabled"}` +
+        ` aria-label="Найти «${esc(title)}» в ${esc(s.name)}">${esc(s.name)}` +
+        (!s.installed ? `<small>не установлено</small>` : "") +
+        `</button>`).join("") +
+      `</div>` +
       `<p class="tvw-st" aria-live="polite">${accessibilityOn ? "Выберите приложение." : "После включения автопоиска вернитесь в «Киносезон»."}</p>`;
     const anchor = body.querySelector(".links");
     (anchor ? anchor.parentNode.insertBefore(box, anchor.nextSibling) : body.appendChild(box));
@@ -210,11 +213,11 @@
         return;
       }
       const b = e.target.closest("[data-tvw]"); if (!b) return;
-      const [si, ti] = b.dataset.tvw.split("|"), s = list[+si], st = box.querySelector(".tvw-st");
+      const s = list[+b.dataset.tvw], st = box.querySelector(".tvw-st");
       if (!B) { st.textContent = "Кнопки работают только в приложении на проекторе."; return; }
-      const res = ti === "L" ? B.launch(s.pkg) : (modernApp ? B.search(s.pkg, title) : "old-app");
+      const res = modernApp ? B.search(s.pkg, title) : "old-app";
       const text = {
-        ok: ti === "L" ? "приложение открыто" : "приложение открывается; поиск и название будут введены автоматически",
+        ok: "приложение открывается; поиск и название будут введены автоматически",
         "not-installed": "приложение не установлено",
         "accessibility-off": "сначала включите автопоиск",
         "old-app": "нужно установить новую версию «Киносезона»",
