@@ -82,6 +82,26 @@
     return a && a !== doc.body && scope().contains(a) && a.matches(SEL) && visible(a) ? a : null;
   }
 
+  /* линия сезона: влево/вправо — по событиям в порядке времени, вверх/вниз — уйти с линии */
+  const LINE_NODES = ".wheel .wnode, .wheel .cnode";
+  function onLine(el) { return scope() === doc.body && el.matches(LINE_NODES); }
+  function lineMove(cur, dir) {
+    if (dir === "left" || dir === "right") {
+      const nodes = [...doc.querySelectorAll(LINE_NODES)].filter(visible)
+        .sort((x, y) => x.getBoundingClientRect().left - y.getBoundingClientRect().left);
+      const i = nodes.indexOf(cur), nx = nodes[i + (dir === "right" ? 1 : -1)];
+      if (nx) go(nx);
+      return;
+    }
+    const box = doc.querySelector(".wheel-box").getBoundingClientRect(), cx = cur.getBoundingClientRect().left;
+    const out = focusables().filter(el => !el.closest(".wheel-box")).map(el => [el, el.getBoundingClientRect()]);
+    const cand = dir === "up" ? out.filter(([, r]) => r.bottom <= box.top + 2).sort((a, b) => b[1].bottom - a[1].bottom || Math.abs(a[1].left - cx) - Math.abs(b[1].left - cx))
+                              : out.filter(([, r]) => r.top >= box.bottom - 2).sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left);
+    if (dir === "up") { const row = cand.filter(([, r]) => cand.length && Math.abs(r.bottom - cand[0][1].bottom) < 12); go((row.sort((a, b) => Math.abs(a[1].left + a[1].width / 2 - cx) - Math.abs(b[1].left + b[1].width / 2 - cx))[0] || [])[0]); }
+    else if (cand.length) go(cand[0][0]);
+    else doc.scrollingElement.scrollBy({ top: innerHeight * 0.5, behavior: "smooth" });
+  }
+
   /* «Назад»: закрыть окно → вернуться из списков → отдать приложению (оно выйдет или пойдёт назад) */
   window.tvBack = function () {
     const d = [...doc.querySelectorAll("dialog[open]")].pop();
@@ -107,6 +127,7 @@
       e.preventDefault();
       const cur = current();
       if (!cur) { go(firstInView()); return; }
+      if (onLine(cur)) { lineMove(cur, dir); return; }
       const nx = pick(cur, dir);
       if (nx) go(nx);
       else if (dir === "up") { (scope() === doc.body ? doc.scrollingElement : scope()).scrollBy({ top: -innerHeight * 0.5, behavior: "smooth" }); }

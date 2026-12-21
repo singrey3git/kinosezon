@@ -30,3 +30,6 @@ html.tv .tvw-warn{margin:0 0 10px;padding:10px 12px;border-radius:8px;background
 html.tv .tvw-ok{margin:0 0 8px;font-size:12px;color:#2e8b57}
 html.tv .tvw-st{font-size:15px!important;color:var(--fg)!important;font-weight:500}
 html.tv .tvw-st.err{color:#c0392b!important}
+html.tv .wheel-bar .seg{display:none!important}          /* на проекторе календарь всегда линия, без кольца */
+html.tv .wheel .cnode:focus{outline:none!important}
+html.tv .wheel .cnode:focus .ctri{filter:drop-shadow(0 0 0 var(--accent)) drop-shadow(0 0 6px var(--accent))}
