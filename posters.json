@@ -5586,8 +5586,8 @@
    "poster": null,
    "imdb": "tt27604407",
    "tmdb": 1121064,
-   "posterEn": null,
-   "enT": "Norwegian Offspring"
+   "enT": "Norwegian Offspring",
+   "posterEn": null
   },
   "5313199": {
    "poster": "https://image.tmdb.org/t/p/w500/afDqfDoG02kDEvdLYxQZX58VlHM.jpg",
@@ -8022,8 +8022,8 @@
    "poster": null,
    "imdb": null,
    "tmdb": 1125499,
-   "posterEn": null,
-   "enT": "The Book of Water"
+   "enT": "The Book of Water",
+   "posterEn": null
   },
   "8067383": {
    "poster": "https://image.tmdb.org/t/p/w500/4EbiJTqpKCM4Cmj7Xpsji38mW9A.jpg",
@@ -12481,8 +12481,8 @@
    "imdb": "tt0102415",
    "tmdb": 332983,
    "kp": "18756",
-   "posterEn": null,
-   "enT": "Masala"
+   "enT": "Masala",
+   "posterEn": null
   },
   "t24_notesofacrocod": {
    "poster": "https://image.tmdb.org/t/p/w500/aK7wtXIpcFCX0qiRf3mkSMECrIZ.jpg",
@@ -13221,8 +13221,8 @@
    "poster": null,
    "imdb": null,
    "tmdb": 1428626,
-   "posterEn": null,
-   "enT": "Soaps"
+   "enT": "Soaps",
+   "posterEn": null
   },
   "sd_ochi": {
    "poster": "https://image.tmdb.org/t/p/w500/tKIRObB9Gwq0fnCDjapdz9zAmJz.jpg",
@@ -14340,8 +14340,8 @@
    "poster": null,
    "imdb": null,
    "tmdb": 1650739,
-   "posterEn": null,
-   "enT": "Keti Bendi Aliya"
+   "enT": "Keti Bendi Aliya",
+   "posterEn": null
   },
   "cl_magirama": {
    "poster": "https://image.tmdb.org/t/p/w500/fyN9B3Gj9QPT2f78L2t5dBOLUqn.jpg",
@@ -14947,8 +14947,8 @@
    "poster": null,
    "imdb": "tt3109094",
    "tmdb": 1529839,
-   "posterEn": null,
-   "enT": "Dai nostri inviati. La Rai racconta la Mostra del Cinema di Venezia 1990-2000"
+   "enT": "Dai nostri inviati. La Rai racconta la Mostra del Cinema di Venezia 1990-2000",
+   "posterEn": null
   },
   "vn_qaddafi": {
    "poster": null,
@@ -18951,8 +18951,8 @@
    "poster": null,
    "imdb": "tt43704178",
    "tmdb": 1736501,
-   "posterEn": null,
-   "enT": "La Moula"
+   "enT": "La Moula",
+   "posterEn": null
   },
   "v26_thecityoftheli": {
    "poster": "https://image.tmdb.org/t/p/w500/opBholBwfUmPISED5muouubQPq3.jpg",
@@ -19566,8 +19566,8 @@
    "poster": null,
    "imdb": "tt38873956",
    "tmdb": 1575461,
-   "posterEn": null,
-   "enT": "Evil Genius"
+   "enT": "Evil Genius",
+   "posterEn": null
   },
   "t26_salvation": {
    "poster": "https://image.tmdb.org/t/p/w500/1cu2jp2zha4ggjCPkJZzHWceEtV.jpg",
@@ -19702,8 +19702,8 @@
    "poster": null,
    "imdb": null,
    "tmdb": 1765395,
-   "posterEn": null,
-   "enT": "Fight Kid"
+   "enT": "Fight Kid",
+   "posterEn": null
   },
   "t26_growthofthesoi": {
    "poster": "https://image.tmdb.org/t/p/w500/8btJhn2JyzPIIhUFlHEm9mD8iWy.jpg",
@@ -20043,8 +20043,8 @@
    "poster": null,
    "imdb": "tt43745570",
    "tmdb": 1563760,
-   "posterEn": null,
-   "enT": "How We Stand"
+   "enT": "How We Stand",
+   "posterEn": null
   },
   "t26_thelostchildre": {
    "poster": "https://image.tmdb.org/t/p/w500/fP4wT6s88p2rQNaO7GQO1kJ9ySR.jpg",
@@ -20288,8 +20288,8 @@
    "poster": null,
    "imdb": "tt43747902",
    "tmdb": 1324042,
-   "posterEn": null,
-   "enT": "The Final Act"
+   "enT": "The Final Act",
+   "posterEn": null
   },
   "t26_rescue": {
    "poster": "https://image.tmdb.org/t/p/w500/9jSeVqK8SmQ8ji1xl5vefeOSbPN.jpg",
@@ -21959,8 +21959,8 @@
    "poster": null,
    "imdb": "tt12578228",
    "tmdb": 1116709,
-   "posterEn": null,
-   "enT": "Midnight Skin"
+   "enT": "Midnight Skin",
+   "posterEn": null
   },
   "c23_contempt": {
    "poster": "https://image.tmdb.org/t/p/w500/8kumX8hMjSB39TGx41vEnLrGS78.jpg",
@@ -26296,6 +26296,5795 @@
    "enT": "Shaun the Sheep: The Beast of Mossy Bottom"
   }
  },
- "generated": "2026-12-20T23:44:14.067Z",
- "source": "TMDB (постеры), Викиданные (номера IMDb)"
+ "generated": "2026-12-21T00:00:49.988Z",
+ "source": "TMDB (постеры), Викиданные (номера IMDb)",
+ "people": {
+  "Александр Пэйн": {
+   "wd": [
+    [
+     "Q313566",
+     "Alexander Payne",
+     282,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Андреа Арнольд": {
+   "wd": [
+    [
+     "Q457493",
+     "Andrea Arnold",
+     175,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Аличе Рорвахер": {
+   "wd": [
+    [
+     "Q510194",
+     "Alice Rohrwacher",
+     124,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Алексей Федорченко": {
+   "wd": [
+    [
+     "Q1381665",
+     "Aleksei Fedorchenko",
+     70,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Александр Роднянский": {
+   "wd": [
+    [
+     "Q1433134",
+     "Alexander Rodnyansky",
+     96,
+     "screenwriter"
+    ],
+    [
+     "Q111517201",
+     "Alexander Rodnyansky",
+     0,
+     "university teacher"
+    ]
+   ]
+  },
+  "Ален Гироди": {
+   "wd": [
+    [
+     "Q2829890",
+     "Alain Guiraudie",
+     66,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Анупарна Рой": {
+   "wd": [
+    [
+     "Q136145070",
+     "Anuparna Roy",
+     12,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ангела Шанелек": {
+   "wd": [
+    [
+     "Q84409",
+     "Angela Schanelec",
+     184,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Андрей Звягинцев": {
+   "wd": [
+    [
+     "Q122425",
+     "Andrey Zvyagintsev",
+     212,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Адам Сэндлер": {
+   "wd": [
+    [
+     "Q132952",
+     "Adam Sandler",
+     1395,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Аки Каурисмяки": {
+   "wd": [
+    [
+     "Q276186",
+     "Aki Kaurismäki",
+     472,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Андрес Файель": {
+   "wd": [
+    [
+     "Q53412",
+     "Andres Veiel",
+     77,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Александр Сокуров": {
+   "wd": [
+    [
+     "Q55172",
+     "Alexander Sokurov",
+     384,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Аманда Сейфрид": {
+   "wd": [
+    [
+     "Q189226",
+     "Amanda Seyfried",
+     696,
+     "actor"
+    ]
+   ]
+  },
+  "Аманда Сайфред": {
+   "wd": [
+    [
+     "Q189226",
+     "Amanda Seyfried",
+     696,
+     "actor"
+    ]
+   ]
+  },
+  "Аннетт Бенинг": {
+   "wd": [
+    [
+     "Q190602",
+     "Annette Bening",
+     365,
+     "actor"
+    ]
+   ]
+  },
+  "Америка Феррера": {
+   "wd": [
+    [
+     "Q219402",
+     "America Ferrera",
+     558,
+     "actor"
+    ]
+   ]
+  },
+  "Анджела Бассетт": {
+   "wd": [
+    [
+     "Q232120",
+     "Angela Bassett",
+     759,
+     "actor"
+    ]
+   ]
+  },
+  "Андреа Райсборо": {
+   "wd": [
+    [
+     "Q289545",
+     "Andrea Riseborough",
+     152,
+     "actor"
+    ]
+   ]
+  },
+  "Александр Деспла": {
+   "wd": [
+    [
+     "Q313362",
+     "Alexandre Desplat",
+     408,
+     "actor"
+    ]
+   ]
+  },
+  "Антон Долин": {
+   "wd": [
+    [
+     "Q588942",
+     "Anton Dolin",
+     72,
+     "actor"
+    ],
+    [
+     "Q4164894",
+     "Anton Vladimirovich Dolin",
+     45,
+     "editor-in-chief"
+    ]
+   ]
+  },
+  "Ана де Армас": {
+   "wd": [
+    [
+     "Q698173",
+     "Ana de Armas",
+     136,
+     "actor"
+    ]
+   ]
+  },
+  "Альбрехт Шух": {
+   "wd": [
+    [
+     "Q1796693",
+     "Albrecht Schuch",
+     30,
+     "actor"
+    ]
+   ]
+  },
+  "Адам Драйвер": {
+   "wd": [
+    [
+     "Q4678990",
+     "Adam Driver",
+     244,
+     "actor"
+    ]
+   ]
+  },
+  "Анна Калдер-Маршалл": {
+   "wd": [
+    [
+     "Q4766895",
+     "Anna Calder-Marshall",
+     32,
+     "actor"
+    ]
+   ]
+  },
+  "Айзек Ван": {
+   "wd": [
+    [
+     "Q66779640",
+     "Izaac Wang",
+     5,
+     "actor"
+    ]
+   ]
+  },
+  "Алекса Суинтон": {
+   "wd": [
+    [
+     "Q110068583",
+     "Alexa Swinton",
+     8,
+     "actor"
+    ]
+   ]
+  },
+  "Анна Хинтс": {
+   "wd": [
+    [
+     "Q122642538",
+     "Anna Hints",
+     18,
+     "documentary filmmaker"
+    ]
+   ]
+  },
+  "Алан Сильвестри": {
+   "wd": [
+    [
+     "Q313537",
+     "Alan Silvestri",
+     312,
+     "composer"
+    ]
+   ]
+  },
+  "Адриана Пас": {
+   "wd": [
+    [
+     "Q27449437",
+     "Adriana Paz",
+     54,
+     "stage actor"
+    ]
+   ]
+  },
+  "Аманда Маршалл": {
+   "wd": [
+    [
+     "Q266834",
+     "Amanda Marshall",
+     51,
+     "singer"
+    ]
+   ]
+  },
+  "Валери Донзелли": {
+   "wd": [
+    [
+     "Q130092",
+     "Valérie Donzelli",
+     125,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Бенисио Дель Торо": {
+   "wd": [
+    [
+     "Q193668",
+     "Benicio del Toro",
+     444,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Брэдли Купер": {
+   "wd": [
+    [
+     "Q205707",
+     "Bradley Cooper",
+     1080,
+     "screenwriter"
+    ],
+    [
+     "Q4954898",
+     "Bradley Cooper",
+     18,
+     "politician"
+    ]
+   ]
+  },
+  "Брендан Глисон": {
+   "wd": [
+    [
+     "Q206659",
+     "Brendan Gleeson",
+     342,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Баз Лурман": {
+   "wd": [
+    [
+     "Q250545",
+     "Baz Luhrmann",
+     368,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Барбра Стрейзанд": {
+   "wd": [
+    [
+     "Q4636",
+     "Barbra Streisand",
+     1443,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Гас Ван Сент": {
+   "wd": [
+    [
+     "Q25186",
+     "Gus Van Sant",
+     472,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Вернер Херцог": {
+   "wd": [
+    [
+     "Q44131",
+     "Werner Herzog",
+     1248,
+     "screenwriter"
+    ],
+    [
+     "Q2561482",
+     "Werner Herzog",
+     1,
+     "alpine skier"
+    ]
+   ]
+  },
+  "Венсан Линдон": {
+   "wd": [
+    [
+     "Q557272",
+     "Vincent Lindon",
+     195,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Брайан К. Вон": {
+   "wd": [
+    [
+     "Q849628",
+     "Brian K. Vaughan",
+     76,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Брэди Корбет": {
+   "wd": [
+    [
+     "Q897115",
+     "Brady Corbet",
+     312,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Вагнер Моура": {
+   "wd": [
+    [
+     "Q922503",
+     "Wagner Moura",
+     245,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Виржини Эфира": {
+   "wd": [
+    [
+     "Q3560737",
+     "Virginie Efira",
+     222,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Гарри Лайтон": {
+   "wd": [
+    [
+     "Q76055111",
+     "Harry Lighton",
+     16,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Баффи Сент-Мари": {
+   "wd": [
+    [
+     "Q467027",
+     "Buffy Sainte-Marie",
+     385,
+     "actor"
+    ]
+   ]
+  },
+  "Вики Крипс": {
+   "wd": [
+    [
+     "Q2522116",
+     "Vicky Krieps",
+     175,
+     "actor"
+    ]
+   ]
+  },
+  "Вера Джемма": {
+   "wd": [
+    [
+     "Q10389770",
+     "Vera Gemma",
+     36,
+     "actor"
+    ]
+   ]
+  },
+  "Аня Тейлор-Джой": {
+   "wd": [
+    [
+     "Q20882479",
+     "Anya Taylor-Joy",
+     402,
+     "actor"
+    ]
+   ]
+  },
+  "Ариана Гринблатт": {
+   "wd": [
+    [
+     "Q23928895",
+     "Ariana Greenblatt",
+     32,
+     "actor"
+    ]
+   ]
+  },
+  "Белла Рамзи": {
+   "wd": [
+    [
+     "Q24891605",
+     "Bella Ramsey",
+     141,
+     "actor"
+    ]
+   ]
+  },
+  "Брайан Тайри Генри": {
+   "wd": [
+    [
+     "Q26924801",
+     "Brian Tyree Henry",
+     111,
+     "actor"
+    ]
+   ]
+  },
+  "Вивиан Опара": {
+   "wd": [
+    [
+     "Q28501062",
+     "Vivian Oparah",
+     6,
+     "actor"
+    ]
+   ]
+  },
+  "Барри Кеоган": {
+   "wd": [
+    [
+     "Q28542230",
+     "Barry Keoghan",
+     132,
+     "actor"
+    ]
+   ]
+  },
+  "Бенедетта Поркароли": {
+   "wd": [
+    [
+     "Q59732871",
+     "Benedetta Porcaroli",
+     40,
+     "actor"
+    ]
+   ]
+  },
+  "Арчи Мадекве": {
+   "wd": [
+    [
+     "Q61740675",
+     "Archie Madekwe",
+     64,
+     "actor"
+    ]
+   ]
+  },
+  "Ванесса Чебан": {
+   "wd": [
+    [
+     "Q142389369",
+     "Vanessa Ceban",
+     0,
+     "actor"
+    ]
+   ]
+  },
+  "Ариана Гранде": {
+   "wd": [
+    [
+     "Q151892",
+     "Ariana Grande",
+     1305,
+     "actor"
+    ]
+   ]
+  },
+  "Брендан Фрейзер": {
+   "wd": [
+    [
+     "Q193555",
+     "Brendan Fraser",
+     420,
+     "actor"
+    ]
+   ]
+  },
+  "Билл Найи": {
+   "wd": [
+    [
+     "Q207179",
+     "Bill Nighy",
+     318,
+     "actor"
+    ]
+   ]
+  },
+  "Гай Пирс": {
+   "wd": [
+    [
+     "Q223745",
+     "Guy Pearce",
+     305,
+     "actor"
+    ]
+   ]
+  },
+  "Виола Дэвис": {
+   "wd": [
+    [
+     "Q229181",
+     "Viola Davis",
+     415,
+     "actor"
+    ],
+    [
+     "Q7933011",
+     "Viola Desmond",
+     80,
+     "civil rights advocate"
+    ]
+   ]
+  },
+  "Брэд Питт": {
+   "wd": [
+    [
+     "Q35332",
+     "Brad Pitt",
+     1043,
+     "actor"
+    ],
+    [
+     "Q373912",
+     "Brad Pitt",
+     9,
+     "boxer"
+    ]
+   ]
+  },
+  "Германия": {
+   "wd": [
+    [
+     "Q135909319",
+     "Odeal",
+     1,
+     "singer"
+    ]
+   ]
+  },
+  "Бенджамин Ри": {
+   "wd": [
+    [
+     "Q16172849",
+     "Benjamin Ree",
+     6,
+     "documentary filmmaker"
+    ]
+   ]
+  },
+  "Бернард Телси": {
+   "wd": [
+    [
+     "Q16193891",
+     "Bernard Telsey",
+     2,
+     "casting director"
+    ]
+   ]
+  },
+  "Джим Джармуш": {
+   "wd": [
+    [
+     "Q191755",
+     "Jim Jarmusch",
+     520,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Гильермо дель Торо": {
+   "wd": [
+    [
+     "Q219124",
+     "Guillermo del Toro",
+     836,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джесси Айзенберг": {
+   "wd": [
+    [
+     "Q219512",
+     "Jesse Eisenberg",
+     690,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Дев Патель": {
+   "wd": [
+    [
+     "Q245075",
+     "Dev Patel",
+     408,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джафар Панахи": {
+   "wd": [
+    [
+     "Q31637",
+     "Jafar Panahi",
+     378,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джеймс Кэмерон": {
+   "wd": [
+    [
+     "Q42574",
+     "James Cameron",
+     1800,
+     "screenwriter"
+    ],
+    [
+     "Q10305062",
+     "James Cameron",
+     10,
+     "writer"
+    ],
+    [
+     "Q12791925",
+     "James Cameron",
+     1,
+     "military personnel"
+    ],
+    [
+     "Q16066061",
+     "James Cameron",
+     2,
+     "military personnel"
+    ],
+    [
+     "Q3160968",
+     "James Cameron",
+     28,
+     "missionary"
+    ],
+    [
+     "Q6130915",
+     "James Cameron",
+     12,
+     "television presenter"
+    ]
+   ]
+  },
+  "Джеймс Мэнголд": {
+   "wd": [
+    [
+     "Q433893",
+     "James Mangold",
+     343,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джеффри Райт": {
+   "wd": [
+    [
+     "Q507519",
+     "Geoffrey Wright",
+     33,
+     "screenwriter"
+    ],
+    [
+     "Q343059",
+     "Jeffrey Wright",
+     245,
+     "actor"
+    ]
+   ]
+  },
+  "Дени Вильнёв": {
+   "wd": [
+    [
+     "Q548823",
+     "Denis Villeneuve",
+     132,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джереми Аллен Уайт": {
+   "wd": [
+    [
+     "Q1411012",
+     "Jeremy Allen White",
+     164,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Глен Пауэлл": {
+   "wd": [
+    [
+     "Q5567967",
+     "Glen Powell",
+     351,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Деа Кулумбегашвили": {
+   "wd": [
+    [
+     "Q96942531",
+     "Dea Kulumbegashvili",
+     33,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джадд Хирш": {
+   "wd": [
+    [
+     "Q365023",
+     "Judd Hirsch",
+     144,
+     "actor"
+    ]
+   ]
+  },
+  "Джесси Племонс": {
+   "wd": [
+    [
+     "Q1138674",
+     "Jesse Plemons",
+     215,
+     "actor"
+    ]
+   ]
+  },
+  "Давайн Джой Рэндольф": {
+   "wd": [
+    [
+     "Q5243751",
+     "Da'Vine Joy Randolph",
+     120,
+     "actor"
+    ]
+   ]
+  },
+  "Джесси Бакли": {
+   "wd": [
+    [
+     "Q6187642",
+     "Jessie Buckley",
+     162,
+     "actor"
+    ]
+   ]
+  },
+  "Джереми Стронг": {
+   "wd": [
+    [
+     "Q15854232",
+     "Jeremy Strong",
+     195,
+     "actor"
+    ],
+    [
+     "Q209873",
+     "Jeremy Strong",
+     12,
+     "writer"
+    ]
+   ]
+  },
+  "Даниэль Брукс": {
+   "wd": [
+    [
+     "Q16727679",
+     "Danielle Brooks",
+     34,
+     "actor"
+    ]
+   ]
+  },
+  "Даниэль Дедуайлер": {
+   "wd": [
+    [
+     "Q23058828",
+     "Danielle Deadwyler",
+     57,
+     "actor"
+    ]
+   ]
+  },
+  "Джаррел Джером": {
+   "wd": [
+    [
+     "Q27442165",
+     "Jharrel Jerome",
+     96,
+     "actor"
+    ]
+   ]
+  },
+  "Джейкоб Элорди": {
+   "wd": [
+    [
+     "Q53909401",
+     "Jacob Elordi",
+     144,
+     "actor"
+    ]
+   ]
+  },
+  "Джереми Поуп": {
+   "wd": [
+    [
+     "Q63401663",
+     "Jeremy Pope",
+     72,
+     "actor"
+    ],
+    [
+     "Q15457412",
+     "Jeremy Pope",
+     12,
+     "lawyer"
+    ]
+   ]
+  },
+  "Джейми Ли Кёртис": {
+   "wd": [
+    [
+     "Q106997",
+     "Jamie Lee Curtis",
+     567,
+     "photographer"
+    ]
+   ]
+  },
+  "Дженнифер Лоуренс": {
+   "wd": [
+    [
+     "Q189490",
+     "Jennifer Lawrence",
+     861,
+     "actor"
+    ]
+   ]
+  },
+  "Делрой Линдо": {
+   "wd": [
+    [
+     "Q362559",
+     "Delroy Lindo",
+     144,
+     "actor"
+    ]
+   ]
+  },
+  "Грета Гервиг": {
+   "wd": [
+    [
+     "Q271967",
+     "Greta Gerwig",
+     476,
+     "writer"
+    ]
+   ]
+  },
+  "Дан Лаустсен": {
+   "wd": [
+    [
+     "Q328489",
+     "Dan Laustsen",
+     20,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Джерскин Фендрикс": {
+   "wd": [
+    [
+     "Q120896583",
+     "Jerskin Fendrix",
+     36,
+     "composer"
+    ]
+   ]
+  },
+  "Деми Мур": {
+   "wd": [
+    [
+     "Q43044",
+     "Demi Moore",
+     1582,
+     "television producer"
+    ]
+   ]
+  },
+  "Дариус Хонджи": {
+   "wd": [
+    [
+     "Q951018",
+     "Darius Khondji",
+     46,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Дамиано Фемферт": {
+   "wd": [
+    [
+     "Q87909542",
+     "Damiano Femfert",
+     2,
+     "author"
+    ]
+   ]
+  },
+  "Джек Фиск": {
+   "wd": [
+    [
+     "Q3805579",
+     "Jack Fisk",
+     51,
+     "film director"
+    ]
+   ]
+  },
+  "Джастин Чанг": {
+   "wd": [
+    [
+     "Q30687995",
+     "Justin Chang",
+     16,
+     "journalist"
+    ]
+   ]
+  },
+  "Дженнифер Лэйм": {
+   "wd": [
+    [
+     "Q64541563",
+     "Jennifer Lame",
+     17,
+     "film editor"
+    ]
+   ]
+  },
+  "Джек Данфи": {
+   "wd": [
+    [
+     "Q75755709",
+     "Jack Dunfee",
+     0,
+     ""
+    ]
+   ]
+  },
+  "Джордж Клуни": {
+   "wd": [
+    [
+     "Q23844",
+     "George Clooney",
+     1397,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джордж Лукас": {
+   "wd": [
+    [
+     "Q38222",
+     "George Lucas",
+     1755,
+     "screenwriter"
+    ],
+    [
+     "Q21997034",
+     "George Lucas",
+     1,
+     "Australian rules football player"
+    ],
+    [
+     "Q22006386",
+     "George Lucas",
+     1,
+     "Australian rules football player"
+    ]
+   ]
+  },
+  "Дэвид Кроненберг": {
+   "wd": [
+    [
+     "Q55422",
+     "David Cronenberg",
+     840,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Жан-Пьер Дарденн": {
+   "wd": [
+    [
+     "Q13455488",
+     "Jean-Pierre Dardenne",
+     42,
+     "screenwriter"
+    ],
+    [
+     "Q3169169",
+     "Jean-Pierre Dardenne",
+     8,
+     "judge"
+    ]
+   ]
+  },
+  "Жюстин Трие": {
+   "wd": [
+    [
+     "Q15069938",
+     "Justine Triet",
+     180,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Дэмьен Шазелл": {
+   "wd": [
+    [
+     "Q18350026",
+     "Damien Chazelle",
+     270,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Дэвид Боренштейн": {
+   "wd": [
+    [
+     "Q43236233",
+     "David Borenstein",
+     30,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Доми Ши": {
+   "wd": [
+    [
+     "Q55070915",
+     "Domee Shi",
+     150,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Жаклин Ленцу": {
+   "wd": [
+    [
+     "Q107093561",
+     "Jacqueline Lentzou",
+     6,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джулианна Мур": {
+   "wd": [
+    [
+     "Q80405",
+     "Julianne Moore",
+     1177,
+     "actor"
+    ]
+   ]
+  },
+  "Джон Траволта": {
+   "wd": [
+    [
+     "Q80938",
+     "John Travolta",
+     1404,
+     "actor"
+    ]
+   ]
+  },
+  "Джон Малкович": {
+   "wd": [
+    [
+     "Q172261",
+     "John Malkovich",
+     693,
+     "actor"
+    ]
+   ]
+  },
+  "Жанель Монэ": {
+   "wd": [
+    [
+     "Q234356",
+     "Janelle Monáe",
+     510,
+     "actor"
+    ]
+   ]
+  },
+  "Дэниэл Крэйг": {
+   "wd": [
+    [
+     "Q4547",
+     "Daniel Craig",
+     630,
+     "actor"
+    ]
+   ]
+  },
+  "Дэниел Крейг": {
+   "wd": [
+    [
+     "Q4547",
+     "Daniel Craig",
+     630,
+     "actor"
+    ]
+   ]
+  },
+  "Джулия Робертс": {
+   "wd": [
+    [
+     "Q40523",
+     "Julia Roberts",
+     931,
+     "actor"
+    ],
+    [
+     "Q6306692",
+     "Julia Roberts",
+     8,
+     "association football player"
+    ],
+    [
+     "Q6306690",
+     "Julia Roberts",
+     2,
+     "dancer"
+    ]
+   ]
+  },
+  "Джоди Фостер": {
+   "wd": [
+    [
+     "Q41351",
+     "Jodie Foster",
+     1190,
+     "actor"
+    ]
+   ]
+  },
+  "Джон Туртурро": {
+   "wd": [
+    [
+     "Q244234",
+     "John Turturro",
+     696,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джон Легуизамо": {
+   "wd": [
+    [
+     "Q295233",
+     "John Leguizamo",
+     980,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джулиан Шнабель": {
+   "wd": [
+    [
+     "Q345379",
+     "Julian Schnabel",
+     390,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джоэл Эдгертон": {
+   "wd": [
+    [
+     "Q381768",
+     "Joel Edgerton",
+     280,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Жак Одиар": {
+   "wd": [
+    [
+     "Q382389",
+     "Jacques Audiard",
+     250,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Дон Херцфельдт": {
+   "wd": [
+    [
+     "Q594400",
+     "Don Hertzfeldt",
+     171,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Доминик Молль": {
+   "wd": [
+    [
+     "Q722352",
+     "Dominik Moll",
+     84,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Дрю Годдард": {
+   "wd": [
+    [
+     "Q922368",
+     "Drew Goddard",
+     162,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джонатан Глейзер": {
+   "wd": [
+    [
+     "Q1703182",
+     "Jonathan Glazer",
+     132,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Жиль Маршан": {
+   "wd": [
+    [
+     "Q3106385",
+     "Gilles Marchand",
+     60,
+     "screenwriter"
+    ],
+    [
+     "Q28497025",
+     "Gilles Marchand",
+     16,
+     "writer"
+    ]
+   ]
+  },
+  "Джина Принс-Байтвуд": {
+   "wd": [
+    [
+     "Q3106705",
+     "Gina Prince-Bythewood",
+     63,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Джонатан Бейли": {
+   "wd": [
+    [
+     "Q6272488",
+     "Jonathan Bailey",
+     144,
+     "actor"
+    ],
+    [
+     "Q29110469",
+     "Jonathan Bailey",
+     0,
+     "actor"
+    ]
+   ]
+  },
+  "Ева Виктор": {
+   "wd": [
+    [
+     "Q77359137",
+     "Eva Victor",
+     256,
+     "actor"
+    ]
+   ]
+  },
+  "Диего Кальва": {
+   "wd": [
+    [
+     "Q95817312",
+     "Diego Calva",
+     38,
+     "actor"
+    ]
+   ]
+  },
+  "Доминик Сесса": {
+   "wd": [
+    [
+     "Q123486087",
+     "Dominic Sessa",
+     34,
+     "actor"
+    ]
+   ]
+  },
+  "Джонни Гринвуд": {
+   "wd": [
+    [
+     "Q286410",
+     "Jonny Greenwood",
+     420,
+     "actor"
+    ]
+   ]
+  },
+  "Дилан О’Брайен": {
+   "wd": [
+    [
+     "Q714458",
+     "Dylan O'Brien",
+     220,
+     "actor"
+    ]
+   ]
+  },
+  "Донна Лэнгли": {
+   "wd": [
+    [
+     "Q20858047",
+     "Donna Langley",
+     8,
+     "businessperson"
+    ]
+   ]
+  },
+  "Дэниел Лопатин": {
+   "wd": [
+    [
+     "Q286346",
+     "Oneohtrix Point Never",
+     72,
+     "composer"
+    ]
+   ]
+  },
+  "Дуэйн Джонсон": {
+   "wd": [
+    [
+     "Q5310349",
+     "Duane Johnson",
+     3,
+     "painter"
+    ]
+   ]
+  },
+  "Жаклин Уэст": {
+   "wd": [
+    [
+     "Q6120224",
+     "Jacqueline West",
+     20,
+     "costume designer"
+    ]
+   ]
+  },
+  "Жаклин Дюрран": {
+   "wd": [
+    [
+     "Q455749",
+     "Jacqueline Durran",
+     16,
+     "costume designer"
+    ]
+   ]
+  },
+  "Джо Уокер": {
+   "wd": [
+    [
+     "Q28360735",
+     "Joseph Walker",
+     1,
+     "film actor"
+    ]
+   ]
+  },
+  "Захариас Кунук": {
+   "wd": [
+    [
+     "Q139509",
+     "Zacharias Kunuk",
+     180,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кейт Хадсон": {
+   "wd": [
+    [
+     "Q169946",
+     "Kate Hudson",
+     704,
+     "screenwriter"
+    ],
+    [
+     "Q6375550",
+     "Kate Hudson",
+     4,
+     "editor"
+    ]
+   ]
+  },
+  "Изабелла Росселлини": {
+   "wd": [
+    [
+     "Q203840",
+     "Isabella Rossellini",
+     536,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ильдико Эньеди": {
+   "wd": [
+    [
+     "Q273962",
+     "Ildikó Enyedi",
+     136,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Келли Райхардт": {
+   "wd": [
+    [
+     "Q436861",
+     "Kelly Reichardt",
+     104,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Итан Хоук": {
+   "wd": [
+    [
+     "Q484615",
+     "Ethan Hawke",
+     820,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Йоргос Лантимос": {
+   "wd": [
+    [
+     "Q975410",
+     "Yorgos Lanthimos",
+     329,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кирилл Серебренников": {
+   "wd": [
+    [
+     "Q1974774",
+     "Kirill Serebrennikov",
+     216,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Карла Симон": {
+   "wd": [
+    [
+     "Q31158071",
+     "Carla Simón",
+     72,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Карри Баркер": {
+   "wd": [
+    [
+     "Q136345455",
+     "Curry Barker",
+     144,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кейт О’Флинн": {
+   "wd": [
+    [
+     "Q23713460",
+     "Kate O'Flynn",
+     30,
+     "actor"
+    ]
+   ]
+  },
+  "Кейт Бланшетт": {
+   "wd": [
+    [
+     "Q80966",
+     "Cate Blanchett",
+     1072,
+     "actor"
+    ]
+   ]
+  },
+  "Изабель Юппер": {
+   "wd": [
+    [
+     "Q106365",
+     "Isabelle Huppert",
+     288,
+     "actor"
+    ]
+   ]
+  },
+  "Зои Салдана": {
+   "wd": [
+    [
+     "Q190162",
+     "Zoe Saldaña",
+     648,
+     "actor"
+    ]
+   ]
+  },
+  "Кейт Уинслет": {
+   "wd": [
+    [
+     "Q202765",
+     "Kate Winslet",
+     1206,
+     "actor"
+    ]
+   ]
+  },
+  "Ким Новак": {
+   "wd": [
+    [
+     "Q212879",
+     "Kim Novak",
+     183,
+     "actor"
+    ]
+   ]
+  },
+  "Камий": {
+   "wd": [
+    [
+     "Q242914",
+     "Camille",
+     182,
+     "actor"
+    ]
+   ]
+  },
+  "Керри Кондон": {
+   "wd": [
+    [
+     "Q257625",
+     "Kerry Condon",
+     114,
+     "actor"
+    ]
+   ]
+  },
+  "Индия": {
+   "wd": [
+    [
+     "Q274592",
+     "India",
+     80,
+     "actor"
+    ]
+   ]
+  },
+  "Киран Калкин": {
+   "wd": [
+    [
+     "Q313204",
+     "Kieran Culkin",
+     200,
+     "actor"
+    ]
+   ]
+  },
+  "Идрис Эльба": {
+   "wd": [
+    [
+     "Q342604",
+     "Idris Elba",
+     1290,
+     "actor"
+    ]
+   ]
+  },
+  "Карла София Гаскон": {
+   "wd": [
+    [
+     "Q5750470",
+     "Karla Sofía Gascón",
+     180,
+     "animator"
+    ]
+   ]
+  },
+  "Кассандра Кулукундис": {
+   "wd": [
+    [
+     "Q137855674",
+     "Cassandra Kulukundis",
+     14,
+     "casting director"
+    ]
+   ]
+  },
+  "Катрин Денёв": {
+   "wd": [
+    [
+     "Q106418",
+     "Catherine Deneuve",
+     475,
+     "singer"
+    ]
+   ]
+  },
+  "Зендея": {
+   "wd": [
+    [
+     "Q189489",
+     "Zendaya",
+     424,
+     "singer"
+    ]
+   ]
+  },
+  "Зинаида Пронченко": {
+   "wd": [
+    [
+     "Q98103127",
+     "Zinaida Pronchenko",
+     35,
+     "journalist"
+    ]
+   ]
+  },
+  "Инга Ибсдоттер Лиллеос": {
+   "wd": [
+    [
+     "Q28152938",
+     "Inga Ibsdotter Lilleaas",
+     88,
+     "stage actor"
+    ]
+   ]
+  },
+  "Илья Хржановский": {
+   "wd": [
+    [
+     "Q4501358",
+     "Ilya Khrzhanovsky",
+     80,
+     "film director"
+    ]
+   ]
+  },
+  "Калеб Дешанель": {
+   "wd": [
+    [
+     "Q49020",
+     "Caleb Deschanel",
+     84,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Канада": {
+   "wd": [
+    [
+     "Q29049",
+     "Kanada",
+     53,
+     "philosopher"
+    ]
+   ]
+  },
+  "Лотар Ламберт": {
+   "wd": [
+    [
+     "Q99662",
+     "Lothar Lambert",
+     80,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ларс фон Триер": {
+   "wd": [
+    [
+     "Q133730",
+     "Lars von Trier",
+     415,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кэтрин О’Хара": {
+   "wd": [
+    [
+     "Q233365",
+     "Catherine O'Hara",
+     792,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Клер Дени": {
+   "wd": [
+    [
+     "Q238315",
+     "Claire Denis",
+     246,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ли Чхан Дон": {
+   "wd": [
+    [
+     "Q239656",
+     "Lee Chang-dong",
+     186,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кристи Пую": {
+   "wd": [
+    [
+     "Q1140264",
+     "Cristi Puiu",
+     69,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Лука Гуаданьино": {
+   "wd": [
+    [
+     "Q1335528",
+     "Luca Guadagnino",
+     176,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Лайла Штилер": {
+   "wd": [
+    [
+     "Q1593480",
+     "Laila Stieler",
+     10,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Клинт Иствуд": {
+   "wd": [
+    [
+     "Q43203",
+     "Clint Eastwood",
+     2055,
+     "screenwriter"
+    ],
+    [
+     "Q2979323",
+     "Clint Eastwood",
+     4,
+     "singer"
+    ]
+   ]
+  },
+  "Лилиана Кавани": {
+   "wd": [
+    [
+     "Q55442",
+     "Liliana Cavani",
+     135,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Кристофер Шарп": {
+   "wd": [
+    [
+     "Q5113228",
+     "Christopher Sharp",
+     2,
+     "judge"
+    ],
+    [
+     "Q5113229",
+     "Christopher Sharp",
+     5,
+     "cricketer"
+    ]
+   ]
+  },
+  "Люк Дарденн": {
+   "wd": [
+    [
+     "Q3361624",
+     "Luc Dardenne",
+     35,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Клебер Мендонса Филью": {
+   "wd": [
+    [
+     "Q14940022",
+     "Kleber Mendonça Filho",
+     110,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Корали Фаржа": {
+   "wd": [
+    [
+     "Q60837652",
+     "Coralie Fargeat",
+     136,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Линус Сандгрен": {
+   "wd": [
+    [
+     "Q6092676",
+     "Linus Sandgren",
+     40,
+     "photographer"
+    ]
+   ]
+  },
+  "Лаура Басуки": {
+   "wd": [
+    [
+     "Q4259893",
+     "Laura Basuki",
+     76,
+     "actor"
+    ]
+   ]
+  },
+  "Колман Доминго": {
+   "wd": [
+    [
+     "Q5147723",
+     "Colman Domingo",
+     306,
+     "actor"
+    ]
+   ]
+  },
+  "Лили Гладстон": {
+   "wd": [
+    [
+     "Q27450671",
+     "Lily Gladstone",
+     36,
+     "actor"
+    ]
+   ]
+  },
+  "Лале Марзбан": {
+   "wd": [
+    [
+     "Q63804803",
+     "Laleh Marzban",
+     7,
+     "actor"
+    ]
+   ]
+  },
+  "Кларенс Маклин": {
+   "wd": [
+    [
+     "Q128803316",
+     "Clarence Maclin",
+     9,
+     "actor"
+    ]
+   ]
+  },
+  "Кэри Кристофер": {
+   "wd": [
+    [
+     "Q135456033",
+     "Cary Christopher",
+     9,
+     "actor"
+    ]
+   ]
+  },
+  "Корд Джефферсон": {
+   "wd": [
+    [
+     "Q100146356",
+     "Cord Jefferson",
+     44,
+     "writer"
+    ]
+   ]
+  },
+  "Колин Фаррелл": {
+   "wd": [
+    [
+     "Q172035",
+     "Colin Farrell",
+     539,
+     "actor"
+    ],
+    [
+     "Q2982593",
+     "Colin Farrell",
+     3,
+     "actor"
+    ],
+    [
+     "Q5145080",
+     "Colin Farrell",
+     2,
+     "rugby union player"
+    ],
+    [
+     "Q11691305",
+     "Colin Farrell",
+     6,
+     "rower"
+    ]
+   ]
+  },
+  "Кэри Маллиган": {
+   "wd": [
+    [
+     "Q219655",
+     "Carey Mulligan",
+     490,
+     "actor"
+    ]
+   ]
+  },
+  "Клэр Фой": {
+   "wd": [
+    [
+     "Q258999",
+     "Claire Foy",
+     280,
+     "actor"
+    ]
+   ]
+  },
+  "Лесли Мэнвилл": {
+   "wd": [
+    [
+     "Q444410",
+     "Lesley Manville",
+     160,
+     "actor"
+    ]
+   ]
+  },
+  "Кодзи Якусё": {
+   "wd": [
+    [
+     "Q975146",
+     "Kōji Yakusho",
+     23,
+     "actor"
+    ]
+   ]
+  },
+  "Клеман Дюколь": {
+   "wd": [
+    [
+     "Q15266140",
+     "Clément Ducol",
+     24,
+     "composer"
+    ]
+   ]
+  },
+  "Лукаш Жаль": {
+   "wd": [
+    [
+     "Q18679081",
+     "Łukasz Żal",
+     28,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Кристофер Нолан": {
+   "wd": [
+    [
+     "Q224912",
+     "Christopher Nolan",
+     20,
+     "writer"
+    ]
+   ]
+  },
+  "Кэрин Джеймс": {
+   "wd": [
+    [
+     "Q1046243",
+     "Caryn James",
+     35,
+     "writer"
+    ]
+   ]
+  },
+  "Луна Ведлер": {
+   "wd": [
+    [
+     "Q42109747",
+     "Luna Wedler",
+     18,
+     "film actor"
+    ]
+   ]
+  },
+  "Кирк Бакстер": {
+   "wd": [
+    [
+     "Q537808",
+     "Kirk Baxter",
+     13,
+     "film editor"
+    ]
+   ]
+  },
+  "Мигел Гомеш": {
+   "wd": [
+    [
+     "Q1890376",
+     "Miguel Gomes",
+     100,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Мигел Гомиш": {
+   "wd": [
+    [
+     "Q1890376",
+     "Miguel Gomes",
+     100,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Молли Мэннинг Уокер": {
+   "wd": [
+    [
+     "Q27056521",
+     "Molly Manning Walker",
+     24,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Маша Шилински": {
+   "wd": [
+    [
+     "Q67270667",
+     "Mascha Schilinski",
+     30,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Михаил Локшин": {
+   "wd": [
+    [
+     "Q109113462",
+     "Michael Lockshin",
+     16,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Марк Густафсон": {
+   "wd": [
+    [
+     "Q116764227",
+     "Mark Gustafson",
+     21,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Маттиас Гласнер": {
+   "wd": [
+    [
+     "Q100325",
+     "Matthias Glasner",
+     66,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Майк Ли": {
+   "wd": [
+    [
+     "Q315756",
+     "Mike Leigh",
+     360,
+     "screenwriter"
+    ],
+    [
+     "Q6847648",
+     "Mike Lee",
+     2,
+     "politician"
+    ],
+    [
+     "Q627098",
+     "Mike Lee",
+     245,
+     "politician"
+    ],
+    [
+     "Q17711789",
+     "Mike Leigh",
+     2,
+     "sailor"
+    ],
+    [
+     "Q21064126",
+     "Mike Lee",
+     2,
+     "songwriter"
+    ],
+    [
+     "Q6847653",
+     "Mike Lee",
+     4,
+     "ice hockey player"
+    ],
+    [
+     "Q6847650",
+     "Mike Lee",
+     3,
+     "baseball player"
+    ],
+    [
+     "Q6847651",
+     "Mike Lee",
+     3,
+     "boxer"
+    ],
+    [
+     "Q6847652",
+     "Mike Lee",
+     1,
+     "rodeo rider"
+    ]
+   ]
+  },
+  "Мартин Макдонах": {
+   "wd": [
+    [
+     "Q372394",
+     "Martin McDonagh",
+     240,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Мартин Макдона": {
+   "wd": [
+    [
+     "Q372394",
+     "Martin McDonagh",
+     240,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Маттео Гарроне": {
+   "wd": [
+    [
+     "Q940107",
+     "Matteo Garrone",
+     90,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Мартин Скорсезе": {
+   "wd": [
+    [
+     "Q41148",
+     "Martin Scorsese",
+     1482,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Марго Робби": {
+   "wd": [
+    [
+     "Q1924847",
+     "Margot Robbie",
+     564,
+     "actor"
+    ]
+   ]
+  },
+  "Майкл Б. Джордан": {
+   "wd": [
+    [
+     "Q3308007",
+     "Michael B. Jordan",
+     488,
+     "actor"
+    ]
+   ]
+  },
+  "Матильда Арсель": {
+   "wd": [
+    [
+     "Q12326417",
+     "Mathilde Arcel Fock",
+     11,
+     "actor"
+    ]
+   ]
+  },
+  "Маргарет Куолли": {
+   "wd": [
+    [
+     "Q17380672",
+     "Margaret Qualley",
+     348,
+     "actor"
+    ]
+   ]
+  },
+  "Мерве Диздар": {
+   "wd": [
+    [
+     "Q26234867",
+     "Merve Dizdar",
+     22,
+     "actor"
+    ]
+   ]
+  },
+  "Моника Барбаро": {
+   "wd": [
+    [
+     "Q26703036",
+     "Monica Barbaro",
+     114,
+     "actor"
+    ]
+   ]
+  },
+  "Майки Мэдисон": {
+   "wd": [
+    [
+     "Q26923245",
+     "Mikey Madison",
+     260,
+     "actor"
+    ]
+   ]
+  },
+  "Малу Хебизи": {
+   "wd": [
+    [
+     "Q132716862",
+     "Malou Khebizi",
+     5,
+     "actor"
+    ]
+   ]
+  },
+  "Майлз Кейтон": {
+   "wd": [
+    [
+     "Q134016247",
+     "Miles Caton",
+     32,
+     "actor"
+    ]
+   ]
+  },
+  "Майкл Дуглас": {
+   "wd": [
+    [
+     "Q119798",
+     "Michael Douglas",
+     495,
+     "actor"
+    ],
+    [
+     "Q6829931",
+     "Michael Douglas",
+     4,
+     "politician"
+    ],
+    [
+     "Q358096",
+     "Michael Douglas",
+     16,
+     "skeleton racer"
+    ]
+   ]
+  },
+  "Майкл Бауман": {
+   "wd": [
+    [
+     "Q121367",
+     "Bommi Baumann",
+     24,
+     "actor"
+    ],
+    [
+     "Q1443375",
+     "Michael Baumann",
+     2,
+     "writer"
+    ],
+    [
+     "Q110393717",
+     "Michael Bauman",
+     4,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Мишель Уильямс": {
+   "wd": [
+    [
+     "Q156796",
+     "Michelle Williams",
+     420,
+     "actor"
+    ],
+    [
+     "Q229153",
+     "Michelle Williams",
+     432,
+     "actor"
+    ]
+   ]
+  },
+  "Мишель Йео": {
+   "wd": [
+    [
+     "Q214289",
+     "Michelle Yeoh",
+     410,
+     "actor"
+    ]
+   ]
+  },
+  "Майкл Уорд": {
+   "wd": [
+    [
+     "Q1029016",
+     "Michael Ward",
+     15,
+     "actor"
+    ],
+    [
+     "Q106541702",
+     "Michael “Mudcat” Ward",
+     10,
+     "writer"
+    ],
+    [
+     "Q3308573",
+     "Michael Ward",
+     8,
+     "economist"
+    ],
+    [
+     "Q1929721",
+     "Michael Ward",
+     14,
+     "surgeon"
+    ],
+    [
+     "Q17985056",
+     "Michael Ward",
+     1,
+     "presbyter"
+    ],
+    [
+     "Q15990340",
+     "Michael Ward",
+     4,
+     "theologian"
+    ],
+    [
+     "Q84315205",
+     "Micheal Ward",
+     26,
+     "film actor"
+    ],
+    [
+     "Q6835214",
+     "Michael Ward",
+     4,
+     "cricketer"
+    ]
+   ]
+  },
+  "Макс Рихтер": {
+   "wd": [
+    [
+     "Q714325",
+     "Max Richter",
+     93,
+     "composer"
+    ],
+    [
+     "Q1913290",
+     "Max Richter",
+     3,
+     "politician"
+    ],
+    [
+     "Q1167564",
+     "Max Richter",
+     4,
+     "politician"
+    ],
+    [
+     "Q1682724",
+     "Max Richter",
+     1,
+     "jurist"
+    ],
+    [
+     "Q1525926",
+     "Max Richter",
+     3,
+     "geologist"
+    ],
+    [
+     "Q6071311",
+     "Max Richter",
+     1,
+     "scientific illustrator"
+    ]
+   ]
+  },
+  "Мика Леви": {
+   "wd": [
+    [
+     "Q926078",
+     "Mica Levi",
+     126,
+     "composer"
+    ]
+   ]
+  },
+  "Мартин Гшлахт": {
+   "wd": [
+    [
+     "Q88299",
+     "Martin Gschlacht",
+     12,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Мантас Кведаравичюс": {
+   "wd": [
+    [
+     "Q24705047",
+     "Mantas Kvedaravičius",
+     147,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Манола Даргис": {
+   "wd": [
+    [
+     "Q441327",
+     "Manohla Dargis",
+     32,
+     "journalist"
+    ]
+   ]
+  },
+  "Марина Эр Горбач": {
+   "wd": [
+    [
+     "Q110811441",
+     "Maryna Er Gorbach",
+     45,
+     "film director"
+    ]
+   ]
+  },
+  "Майк Хилл": {
+   "wd": [
+    [
+     "Q484948",
+     "Mike Hill",
+     11,
+     "film editor"
+    ]
+   ]
+  },
+  "Майкл П. Шоувер": {
+   "wd": [
+    [
+     "Q89785815",
+     "Michael P. Shawver",
+     6,
+     "film editor"
+    ]
+   ]
+  },
+  "Мэтт Деймон": {
+   "wd": [
+    [
+     "Q175535",
+     "Matt Damon",
+     920,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Питер Джексон": {
+   "wd": [
+    [
+     "Q4465",
+     "Peter Jackson",
+     707,
+     "screenwriter"
+    ],
+    [
+     "Q3376667",
+     "Peter Jackson",
+     30,
+     "photographer"
+    ],
+    [
+     "Q4160117",
+     "Peter Jackson",
+     22,
+     "historian"
+    ],
+    [
+     "Q7174916",
+     "Peter Jackson",
+     8,
+     "association football player"
+    ],
+    [
+     "Q711997",
+     "Peter Jackson",
+     11,
+     "boxer"
+    ],
+    [
+     "Q7174915",
+     "Peter Jackson",
+     4,
+     "cricketer"
+    ],
+    [
+     "Q3376668",
+     "Peter Jackson",
+     3,
+     "rugby union player"
+    ]
+   ]
+  },
+  "Пол Томас Андерсон": {
+   "wd": [
+    [
+     "Q25132",
+     "Paul Thomas Anderson",
+     522,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Николас Кейдж": {
+   "wd": [
+    [
+     "Q42869",
+     "Nicolas Cage",
+     1452,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Педро Альмодовар": {
+   "wd": [
+    [
+     "Q55171",
+     "Pedro Almodóvar",
+     864,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Питер Уир": {
+   "wd": [
+    [
+     "Q55424",
+     "Peter Weir",
+     156,
+     "screenwriter"
+    ],
+    [
+     "Q7177639",
+     "Peter Weir",
+     6,
+     "association football player"
+    ],
+    [
+     "Q7177640",
+     "Peter Weir",
+     8,
+     "politician"
+    ]
+   ]
+  },
+  "Пак Чхан Ук": {
+   "wd": [
+    [
+     "Q315484",
+     "Park Chan-wook",
+     250,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Пол Дано": {
+   "wd": [
+    [
+     "Q343616",
+     "Paul Dano",
+     200,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Пол Шредер": {
+   "wd": [
+    [
+     "Q363989",
+     "Paul Schrader",
+     144,
+     "screenwriter"
+    ],
+    [
+     "Q103512",
+     "Paul Schroeder",
+     2,
+     "politician"
+    ]
+   ]
+  },
+  "Питер Маллан": {
+   "wd": [
+    [
+     "Q430804",
+     "Peter Mullan",
+     203,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Мохаммад Расулоф": {
+   "wd": [
+    [
+     "Q981853",
+     "Mohammad Rasoulof",
+     160,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Павел Павликовский": {
+   "wd": [
+    [
+     "Q1377022",
+     "Paweł Pawlikowski",
+     176,
+     "screenwriter"
+    ],
+    [
+     "Q90273533",
+     "Paweł Pawlikowski",
+     0,
+     "researcher"
+    ]
+   ]
+  },
+  "Пас Энсина": {
+   "wd": [
+    [
+     "Q3373728",
+     "Paz Encina",
+     30,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Надав Лапид": {
+   "wd": [
+    [
+     "Q7060835",
+     "Nadav Lapid",
+     150,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Паял Кападиа": {
+   "wd": [
+    [
+     "Q107803283",
+     "Payal Kapadia",
+     69,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Мстислав Чернов": {
+   "wd": [
+    [
+     "Q79059219",
+     "Mstyslav Chernov",
+     225,
+     "film director"
+    ]
+   ]
+  },
+  "Нельсон Карло де Лос Сантос Ариас": {
+   "wd": [
+    [
+     "Q114912451",
+     "Nelson Carlo de Los Santos Arias",
+     5,
+     "film director"
+    ]
+   ]
+  },
+  "Патрисия Аркетт": {
+   "wd": [
+    [
+     "Q215976",
+     "Patricia Arquette",
+     70,
+     "actor"
+    ]
+   ]
+  },
+  "Питер Сарсгаард": {
+   "wd": [
+    [
+     "Q315099",
+     "Peter Sarsgaard",
+     172,
+     "actor"
+    ]
+   ]
+  },
+  "Оскар Айзек": {
+   "wd": [
+    [
+     "Q336788",
+     "Oscar Isaac",
+     427,
+     "actor"
+    ]
+   ]
+  },
+  "Остин Батлер": {
+   "wd": [
+    [
+     "Q469954",
+     "Austin Butler",
+     280,
+     "actor"
+    ]
+   ]
+  },
+  "Оливия Колман": {
+   "wd": [
+    [
+     "Q7088045",
+     "Olivia Colman",
+     350,
+     "actor"
+    ]
+   ]
+  },
+  "Нико Паркер": {
+   "wd": [
+    [
+     "Q62902417",
+     "Nico Parker",
+     28,
+     "actor"
+    ]
+   ]
+  },
+  "Пол Мескал": {
+   "wd": [
+    [
+     "Q73367368",
+     "Paul Mescal",
+     110,
+     "actor"
+    ]
+   ]
+  },
+  "Памела Андерсон": {
+   "wd": [
+    [
+     "Q83325",
+     "Pamela Anderson",
+     1417,
+     "actor"
+    ]
+   ]
+  },
+  "Оливия Уайлд": {
+   "wd": [
+    [
+     "Q200355",
+     "Olivia Wilde",
+     711,
+     "actor"
+    ]
+   ]
+  },
+  "Пол Джаматти": {
+   "wd": [
+    [
+     "Q208649",
+     "Paul Giamatti",
+     413,
+     "actor"
+    ]
+   ]
+  },
+  "Николь Кидман": {
+   "wd": [
+    [
+     "Q37459",
+     "Nicole Kidman",
+     1350,
+     "actor"
+    ]
+   ]
+  },
+  "Пенелопа Крус": {
+   "wd": [
+    [
+     "Q39666",
+     "Penélope Cruz",
+     960,
+     "actor"
+    ]
+   ]
+  },
+  "Пабло Ларраин": {
+   "wd": [
+    [
+     "Q1985090",
+     "Pablo Larraín",
+     210,
+     "photographer"
+    ]
+   ]
+  },
+  "Наоки Сато": {
+   "wd": [
+    [
+     "Q1351571",
+     "Naoki Satō",
+     26,
+     "composer"
+    ],
+    [
+     "Q11384266",
+     "Naoki Satō",
+     6,
+     "teacher"
+    ],
+    [
+     "Q11384268",
+     "Naoki Sato",
+     2,
+     "legal counselor"
+    ],
+    [
+     "Q11384269",
+     "Naoki Satō",
+     1,
+     "film producer"
+    ]
+   ]
+  },
+  "Нина Хосс": {
+   "wd": [
+    [
+     "Q61238",
+     "Nina Hoss",
+     180,
+     "singer"
+    ]
+   ]
+  },
+  "Нина Голд": {
+   "wd": [
+    [
+     "Q26704294",
+     "Nina Gold",
+     9,
+     "casting director"
+    ]
+   ]
+  },
+  "Оливье Бугге Кутте": {
+   "wd": [
+    [
+     "Q18912978",
+     "Olivier Bugge Coutté",
+     6,
+     "film director"
+    ]
+   ]
+  },
+  "Риккардо Скамарчо": {
+   "wd": [
+    [
+     "Q133787",
+     "Riccardo Scamarcio",
+     150,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Роберт Дауни-младший": {
+   "wd": [
+    [
+     "Q165219",
+     "Robert Downey Jr.",
+     1026,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Райан Гослинг": {
+   "wd": [
+    [
+     "Q193815",
+     "Ryan Gosling",
+     910,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Рубен Эстлунд": {
+   "wd": [
+    [
+     "Q211228",
+     "Ruben Östlund",
+     258,
+     "screenwriter"
+    ],
+    [
+     "Q18335384",
+     "Ruben Östlund",
+     1,
+     "engineer"
+    ]
+   ]
+  },
+  "Сара Полли": {
+   "wd": [
+    [
+     "Q234212",
+     "Sarah Polley",
+     288,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Саймон Рич": {
+   "wd": [
+    [
+     "Q262997",
+     "Simon Rich",
+     60,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Пон Чжун Хо": {
+   "wd": [
+    [
+     "Q495980",
+     "Bong Joon-ho",
+     335,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Рашида Джонс": {
+   "wd": [
+    [
+     "Q540608",
+     "Rashida Jones",
+     742,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ричард Линклейтер": {
+   "wd": [
+    [
+     "Q40035",
+     "Richard Linklater",
+     318,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Раду Жуде": {
+   "wd": [
+    [
+     "Q1248032",
+     "Radu Jude",
+     90,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ритхи Пань": {
+   "wd": [
+    [
+     "Q1683688",
+     "Rithy Panh",
+     100,
+     "screenwriter"
+    ]
+   ]
+  },
+  "С. С. Раджамули": {
+   "wd": [
+    [
+     "Q3521531",
+     "S. S. Rajamouli",
+     144,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Райнер Фриммель": {
+   "wd": [
+    [
+     "Q7284813",
+     "Rainer Frimmel",
+     35,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Рональд Бронштейн": {
+   "wd": [
+    [
+     "Q7364698",
+     "Ronald Bronstein",
+     70,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Райан Куглер": {
+   "wd": [
+    [
+     "Q7383978",
+     "Ryan Coogler",
+     225,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Рюсукэ Хамагути": {
+   "wd": [
+    [
+     "Q17220313",
+     "Ryusuke Hamaguchi",
+     54,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Роберто Минервини": {
+   "wd": [
+    [
+     "Q19887405",
+     "Roberto Minervini",
+     80,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Роберт Эггерс": {
+   "wd": [
+    [
+     "Q20826736",
+     "Robert Eggers",
+     148,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Рунгано Ниони": {
+   "wd": [
+    [
+     "Q38054072",
+     "Rungano Nyoni",
+     95,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Роуз Бирн": {
+   "wd": [
+    [
+     "Q228717",
+     "Rose Byrne",
+     228,
+     "actor"
+    ]
+   ]
+  },
+  "Розамунд Пайк": {
+   "wd": [
+    [
+     "Q230004",
+     "Rosamund Pike",
+     456,
+     "actor"
+    ]
+   ]
+  },
+  "Саманта Мортон": {
+   "wd": [
+    [
+     "Q230190",
+     "Samantha Morton",
+     192,
+     "actor"
+    ]
+   ]
+  },
+  "Сандра Хюллер": {
+   "wd": [
+    [
+     "Q70003",
+     "Sandra Hüller",
+     258,
+     "actor"
+    ]
+   ]
+  },
+  "Рэйф Файнс": {
+   "wd": [
+    [
+     "Q28493",
+     "Ralph Fiennes",
+     729,
+     "actor"
+    ]
+   ]
+  },
+  "Роберт Паттинсон": {
+   "wd": [
+    [
+     "Q36767",
+     "Robert Pattinson",
+     95,
+     "actor"
+    ]
+   ]
+  },
+  "Роберт Де Ниро": {
+   "wd": [
+    [
+     "Q36949",
+     "Robert De Niro",
+     1269,
+     "actor"
+    ],
+    [
+     "Q951321",
+     "Robert De Niro Sr.",
+     60,
+     "poet"
+    ]
+   ]
+  },
+  "Рамелл Росс": {
+   "wd": [
+    [
+     "Q51808923",
+     "RaMell Ross",
+     54,
+     "photographer"
+    ]
+   ]
+  },
+  "Райнер Ротер": {
+   "wd": [
+    [
+     "Q1548208",
+     "Rainer Rother",
+     6,
+     "actor"
+    ]
+   ]
+  },
+  "Роберт Арамайо": {
+   "wd": [
+    [
+     "Q21155102",
+     "Robert Aramayo",
+     27,
+     "actor"
+    ]
+   ]
+  },
+  "Ренате Реинсве": {
+   "wd": [
+    [
+     "Q28718257",
+     "Renate Reinsve",
+     44,
+     "actor"
+    ]
+   ]
+  },
+  "Ричард Броди": {
+   "wd": [
+    [
+     "Q3274693",
+     "Richard Brodie",
+     36,
+     "computer scientist"
+    ],
+    [
+     "Q7324360",
+     "Richard Brodie",
+     6,
+     "association football player"
+    ],
+    [
+     "Q7324358",
+     "Richard Brodie",
+     4,
+     "cricketer"
+    ]
+   ]
+  },
+  "Тильда Суинтон": {
+   "wd": [
+    [
+     "Q200534",
+     "Tilda Swinton",
+     576,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Стеллан Скарсгард": {
+   "wd": [
+    [
+     "Q208667",
+     "Stellan Skarsgård",
+     325,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Сет Роген": {
+   "wd": [
+    [
+     "Q220308",
+     "Seth Rogen",
+     708,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Сэм Мендес": {
+   "wd": [
+    [
+     "Q223233",
+     "Sam Mendes",
+     441,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Спайк Ли": {
+   "wd": [
+    [
+     "Q51566",
+     "Spike Lee",
+     612,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Тим Бёртон": {
+   "wd": [
+    [
+     "Q56008",
+     "Tim Burton",
+     864,
+     "screenwriter"
+    ],
+    [
+     "Q7803257",
+     "Tim Burton",
+     2,
+     "saxophonist"
+    ]
+   ]
+  },
+  "Сулейман Сиссе": {
+   "wd": [
+    [
+     "Q1248110",
+     "Souleymane Cissé",
+     120,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Скандар Копти": {
+   "wd": [
+    [
+     "Q1658241",
+     "Scandar Copti",
+     65,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Сергей Лозница": {
+   "wd": [
+    [
+     "Q2096927",
+     "Sergei Loznitsa",
+     185,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Тарик Салех": {
+   "wd": [
+    [
+     "Q6089350",
+     "Tarik Saleh",
+     160,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Стефан Демустье": {
+   "wd": [
+    [
+     "Q28494066",
+     "Stéphane Demoustier",
+     24,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Селин Сон": {
+   "wd": [
+    [
+     "Q116286260",
+     "Celine Song",
+     125,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Селена Гомес": {
+   "wd": [
+    [
+     "Q83287",
+     "Selena Gomez",
+     1958,
+     "actor"
+    ]
+   ]
+  },
+  "Сигурни Уивер": {
+   "wd": [
+    [
+     "Q102124",
+     "Sigourney Weaver",
+     492,
+     "actor"
+    ]
+   ]
+  },
+  "Сирша Ронан": {
+   "wd": [
+    [
+     "Q228603",
+     "Saoirse Ronan",
+     380,
+     "actor"
+    ]
+   ]
+  },
+  "Софи Оконедо": {
+   "wd": [
+    [
+     "Q238864",
+     "Sophie Okonedo",
+     136,
+     "actor"
+    ]
+   ]
+  },
+  "Тесса Томпсон": {
+   "wd": [
+    [
+     "Q271500",
+     "Tessa Thompson",
+     354,
+     "actor"
+    ]
+   ]
+  },
+  "Сэм Рокуэлл": {
+   "wd": [
+    [
+     "Q316446",
+     "Sam Rockwell",
+     455,
+     "actor"
+    ]
+   ]
+  },
+  "Себастиан Стэн": {
+   "wd": [
+    [
+     "Q455898",
+     "Sebastian Stan",
+     177,
+     "actor"
+    ]
+   ]
+  },
+  "Стивен Спилберг": {
+   "wd": [
+    [
+     "Q8877",
+     "Steven Spielberg",
+     2064,
+     "actor"
+    ]
+   ]
+  },
+  "Селин Сьямма": {
+   "wd": [
+    [
+     "Q461350",
+     "Céline Sciamma",
+     123,
+     "actor"
+    ]
+   ]
+  },
+  "Стерлинг К. Браун": {
+   "wd": [
+    [
+     "Q3295000",
+     "Sterling K. Brown",
+     190,
+     "actor"
+    ]
+   ]
+  },
+  "Тао Окамото": {
+   "wd": [
+    [
+     "Q4353280",
+     "Tao Okamoto",
+     88,
+     "actor"
+    ]
+   ]
+  },
+  "Тимоти Шаламе": {
+   "wd": [
+    [
+     "Q19877770",
+     "Timothée Chalamet",
+     87,
+     "actor"
+    ]
+   ]
+  },
+  "Синтия Эриво": {
+   "wd": [
+    [
+     "Q21592474",
+     "Cynthia Erivo",
+     300,
+     "actor"
+    ]
+   ]
+  },
+  "Тейлор Расселл": {
+   "wd": [
+    [
+     "Q26997598",
+     "Taylor Russell",
+     132,
+     "actor"
+    ]
+   ]
+  },
+  "Синь Чжилэй": {
+   "wd": [
+    [
+     "Q53066688",
+     "Xin Zhilei",
+     17,
+     "actor"
+    ]
+   ]
+  },
+  "Тео Ю": {
+   "wd": [
+    [
+     "Q69018456",
+     "Yoo Teo",
+     68,
+     "actor"
+    ]
+   ]
+  },
+  "Теа Эре": {
+   "wd": [
+    [
+     "Q112656104",
+     "Thea Ehre",
+     20,
+     "actor"
+    ]
+   ]
+  },
+  "София Отеро": {
+   "wd": [
+    [
+     "Q116909979",
+     "Sofía Otero",
+     17,
+     "actor"
+    ]
+   ]
+  },
+  "Ульрих Зайдль": {
+   "wd": [
+    [
+     "Q112182",
+     "Ulrich Seidl",
+     174,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хоакин Феникс": {
+   "wd": [
+    [
+     "Q185140",
+     "Joaquin Phoenix",
+     1380,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Уиллем Дефо": {
+   "wd": [
+    [
+     "Q188772",
+     "Willem Dafoe",
+     774,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Том Круз": {
+   "wd": [
+    [
+     "Q37079",
+     "Tom Cruise",
+     1290,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хаяо Миядзаки": {
+   "wd": [
+    [
+     "Q55400",
+     "Hayao Miyazaki",
+     1776,
+     "screenwriter"
+    ],
+    [
+     "Q11454632",
+     "Hayao Miyazaki",
+     2,
+     "baseball player"
+    ]
+   ]
+  },
+  "Филипп Гаррель": {
+   "wd": [
+    [
+     "Q433979",
+     "Philippe Garrel",
+     248,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Тодд Хейнс": {
+   "wd": [
+    [
+     "Q446580",
+     "Todd Haynes",
+     234,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Тони Сервилло": {
+   "wd": [
+    [
+     "Q603089",
+     "Toni Servillo",
+     175,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Тодд Филд": {
+   "wd": [
+    [
+     "Q670296",
+     "Todd Field",
+     182,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Цай Минлян": {
+   "wd": [
+    [
+     "Q698710",
+     "Tsai Ming-liang",
+     150,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хавьер Кальво": {
+   "wd": [
+    [
+     "Q2665604",
+     "Javier Calvo",
+     140,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хавьер Амбросси": {
+   "wd": [
+    [
+     "Q5927386",
+     "Javier Ambrossi",
+     126,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хлоя Чжао": {
+   "wd": [
+    [
+     "Q21078321",
+     "Chloé Zhao",
+     455,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Ханна Айнбиндер": {
+   "wd": [
+    [
+     "Q106873503",
+     "Hannah Einbinder",
+     66,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Хикари": {
+   "wd": [
+    [
+     "Q110403014",
+     "Hikari",
+     36,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Харрисон Форд": {
+   "wd": [
+    [
+     "Q81328",
+     "Harrison Ford",
+     819,
+     "actor"
+    ],
+    [
+     "Q2305010",
+     "Harrison Ford",
+     52,
+     "actor"
+    ]
+   ]
+  },
+  "Хью Джекман": {
+   "wd": [
+    [
+     "Q129591",
+     "Hugh Jackman",
+     1272,
+     "actor"
+    ]
+   ]
+  },
+  "Форест Уитакер": {
+   "wd": [
+    [
+     "Q182763",
+     "Forest Whitaker",
+     648,
+     "actor"
+    ]
+   ]
+  },
+  "Фантазия Баррино": {
+   "wd": [
+    [
+     "Q232288",
+     "Fantasia Barrino",
+     245,
+     "actor"
+    ]
+   ]
+  },
+  "Фелисити Джонс": {
+   "wd": [
+    [
+     "Q234447",
+     "Felicity Jones",
+     335,
+     "actor"
+    ],
+    [
+     "Q16232172",
+     "Felicity Jones",
+     3,
+     "blogger"
+    ]
+   ]
+  },
+  "Тони Люн Чу Вай": {
+   "wd": [
+    [
+     "Q319001",
+     "Tony Leung",
+     164,
+     "actor"
+    ]
+   ]
+  },
+  "Том Кортни": {
+   "wd": [
+    [
+     "Q329798",
+     "Tom Courtenay",
+     156,
+     "actor"
+    ],
+    [
+     "Q611481",
+     "Tom Courtney",
+     100,
+     "Olympic champion"
+    ]
+   ]
+  },
+  "Хелен Миррен": {
+   "wd": [
+    [
+     "Q349391",
+     "Helen Mirren",
+     624,
+     "actor"
+    ]
+   ]
+  },
+  "Фернанда Торрес": {
+   "wd": [
+    [
+     "Q465907",
+     "Fernanda Torres",
+     111,
+     "actor"
+    ]
+   ]
+  },
+  "Фрэнк Диллэйн": {
+   "wd": [
+    [
+     "Q943790",
+     "Frank Dillane",
+     128,
+     "actor"
+    ]
+   ]
+  },
+  "Ханс Циммер": {
+   "wd": [
+    [
+     "Q1344628",
+     "Hans Zimmer",
+     18,
+     "actor"
+    ],
+    [
+     "Q76364",
+     "Hans Zimmer",
+     552,
+     "composer"
+    ]
+   ]
+  },
+  "Хонг Чау": {
+   "wd": [
+    [
+     "Q38195662",
+     "Hong Chau",
+     99,
+     "actor"
+    ]
+   ]
+  },
+  "Чарльз Мелтон": {
+   "wd": [
+    [
+     "Q41796239",
+     "Charles Melton",
+     93,
+     "actor"
+    ]
+   ]
+  },
+  "Фрэнки Корио": {
+   "wd": [
+    [
+     "Q114979344",
+     "Frankie Corio",
+     9,
+     "child actor"
+    ]
+   ]
+  },
+  "Фиона Кромби": {
+   "wd": [
+    [
+     "Q61625558",
+     "Fiona Crombie",
+     8,
+     "costume designer"
+    ]
+   ]
+  },
+  "Хью Грант": {
+   "wd": [
+    [
+     "Q1634366",
+     "Hugh Grant",
+     20,
+     "entrepreneur"
+    ],
+    [
+     "Q163286",
+     "Hugh Grant",
+     255,
+     "film producer"
+    ]
+   ]
+  },
+  "Чан Ань Хунг": {
+   "wd": [
+    [
+     "Q557546",
+     "Trần Anh Hùng",
+     52,
+     "filmmaker"
+    ]
+   ]
+  },
+  "Федерика Ди Джакомо": {
+   "wd": [
+    [
+     "Q26884273",
+     "Federica Di Giacomo",
+     2,
+     "film director"
+    ]
+   ]
+  },
+  "Эдвард Нортон": {
+   "wd": [
+    [
+     "Q125904",
+     "Edward Norton",
+     990,
+     "screenwriter"
+    ],
+    [
+     "Q20880714",
+     "Edward Norton",
+     1,
+     "judge"
+    ],
+    [
+     "Q5344648",
+     "Edward Norton",
+     2,
+     "politician"
+    ],
+    [
+     "Q5344649",
+     "Edward Norton",
+     1,
+     "politician"
+    ]
+   ]
+  },
+  "Эмма Томпсон": {
+   "wd": [
+    [
+     "Q168724",
+     "Emma Thompson",
+     1092,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Эмили Блант": {
+   "wd": [
+    [
+     "Q193517",
+     "Emily Blunt",
+     475,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Шон Леви": {
+   "wd": [
+    [
+     "Q323076",
+     "Shawn Levy",
+     328,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Шон Пенн": {
+   "wd": [
+    [
+     "Q44221",
+     "Sean Penn",
+     1000,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Эдвард Бергер": {
+   "wd": [
+    [
+     "Q1291686",
+     "Edward Berger",
+     104,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Эндрю Хэй": {
+   "wd": [
+    [
+     "Q2846620",
+     "Andrew Haigh",
+     84,
+     "screenwriter"
+    ],
+    [
+     "Q17309122",
+     "Andrew Hay",
+     3,
+     "military officer"
+    ]
+   ]
+  },
+  "Юдзи Сакамото": {
+   "wd": [
+    [
+     "Q11200621",
+     "Yūji Sakamoto",
+     36,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Энрико Мария Артале": {
+   "wd": [
+    [
+     "Q16552119",
+     "Enrico Maria Artale",
+     12,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Эмануэль Пырву": {
+   "wd": [
+    [
+     "Q98804324",
+     "Emanuel Pârvu",
+     21,
+     "screenwriter"
+    ]
+   ]
+  },
+  "Чжао Тао": {
+   "wd": [
+    [
+     "Q82680",
+     "Zhao Tao",
+     23,
+     "actor"
+    ]
+   ]
+  },
+  "Эллен Бёрстин": {
+   "wd": [
+    [
+     "Q211144",
+     "Ellen Burstyn",
+     511,
+     "actor"
+    ]
+   ]
+  },
+  "Ченнинг Татум": {
+   "wd": [
+    [
+     "Q212064",
+     "Channing Tatum",
+     544,
+     "actor"
+    ]
+   ]
+  },
+  "Эмили Уотсон": {
+   "wd": [
+    [
+     "Q229535",
+     "Emily Watson",
+     228,
+     "actor"
+    ]
+   ]
+  },
+  "Эми Мэдиган": {
+   "wd": [
+    [
+     "Q235219",
+     "Amy Madigan",
+     315,
+     "actor"
+    ]
+   ]
+  },
+  "Энди Лау": {
+   "wd": [
+    [
+     "Q16766",
+     "Andy Lau",
+     506,
+     "actor"
+    ]
+   ]
+  },
+  "Эндрю Гарфилд": {
+   "wd": [
+    [
+     "Q23891",
+     "Andrew Garfield",
+     756,
+     "actor"
+    ]
+   ]
+  },
+  "Эдди Редмэйн": {
+   "wd": [
+    [
+     "Q28288",
+     "Eddie Redmayne",
+     395,
+     "actor"
+    ]
+   ]
+  },
+  "Энн Хэтэуэй": {
+   "wd": [
+    [
+     "Q36301",
+     "Anne Hathaway",
+     798,
+     "actor"
+    ]
+   ]
+  },
+  "Эммануэль Любецки": {
+   "wd": [
+    [
+     "Q704378",
+     "Emmanuel Lubezki",
+     175,
+     "photographer"
+    ]
+   ]
+  },
+  "Эми Адамс": {
+   "wd": [
+    [
+     "Q481832",
+     "Amy Adams",
+     882,
+     "actor"
+    ],
+    [
+     "Q4451142",
+     "Amy Adams",
+     12,
+     "lawyer"
+    ],
+    [
+     "Q4749062",
+     "Amy Adams",
+     0,
+     "singer"
+    ]
+   ]
+  },
+  "Эндрю Скотт": {
+   "wd": [
+    [
+     "Q507322",
+     "Andrew Scott",
+     172,
+     "actor"
+    ],
+    [
+     "Q21278911",
+     "Andrew Scott",
+     0,
+     "writer"
+    ],
+    [
+     "Q60733840",
+     "Andrew Scott",
+     2,
+     "economist"
+    ],
+    [
+     "Q2846725",
+     "Andrew Scott",
+     10,
+     "musician"
+    ],
+    [
+     "Q4758533",
+     "Andrew Scott",
+     6,
+     "jazz guitarist"
+    ],
+    [
+     "Q20713061",
+     "Andrew Scott",
+     1,
+     "golfer"
+    ],
+    [
+     "Q4758532",
+     "Andrew Scott",
+     1,
+     "Australian rules football player"
+    ]
+   ]
+  },
+  "Эбби Райдер Фортсон": {
+   "wd": [
+    [
+     "Q20740858",
+     "Abby Ryder Fortson",
+     52,
+     "actor"
+    ]
+   ]
+  },
+  "Юра Борисов": {
+   "wd": [
+    [
+     "Q24035944",
+     "Yura Borisov",
+     35,
+     "actor"
+    ]
+   ]
+  },
+  "Энтони Ипполито": {
+   "wd": [
+    [
+     "Q102974450",
+     "Anthony Ippolito",
+     21,
+     "actor"
+    ]
+   ]
+  },
+  "Чейз Инфинити": {
+   "wd": [
+    [
+     "Q125156936",
+     "Chase Infiniti",
+     27,
+     "actor"
+    ]
+   ]
+  },
+  "Чейз Джойнт": {
+   "wd": [
+    [
+     "Q24730343",
+     "Chase Joynt",
+     6,
+     "writer"
+    ]
+   ]
+  },
+  "Элен Лувар": {
+   "wd": [
+    [
+     "Q3896144",
+     "Hélène Louvart",
+     10,
+     "cinematographer"
+    ]
+   ]
+  },
+  "Эллен Миройник": {
+   "wd": [
+    [
+     "Q15919390",
+     "Ellen Mirojnick",
+     11,
+     "costume designer"
+    ]
+   ]
+  },
+  "Энди Юргенсен": {
+   "wd": [
+    [
+     "Q109942993",
+     "Andy Jurgensen",
+     5,
+     "film editor"
+    ]
+   ]
+  },
+  "Адам Локк-Нортон": {
+   "tmdb": []
+  },
+  "Абу Сангаре": {
+   "tmdb": []
+  },
+  "Австрия": {
+   "tmdb": []
+  },
+  "Адам Бесса": {
+   "tmdb": [
+    [
+     1886169,
+     "Adam Bessa",
+     "Acting"
+    ]
+   ]
+  },
+  "Адам Уиллис": {
+   "tmdb": []
+  },
+  "Акинола Дэвис-младший": {
+   "tmdb": []
+  },
+  "Адольфо Велосо": {
+   "tmdb": []
+  },
+  "Алайла Браун": {
+   "tmdb": []
+  },
+  "Алекс Лора Серкос": {
+   "tmdb": []
+  },
+  "Алекс Фрай": {
+   "tmdb": []
+  },
+  "Алехандро Г. Иньярриту": {
+   "tmdb": []
+  },
+  "Алиреза Гасеми": {
+   "tmdb": []
+  },
+  "Александру Белк": {
+   "tmdb": [
+    [
+     1566952,
+     "Alexandru Belc",
+     "Directing"
+    ]
+   ]
+  },
+  "Алисса Уилкинсон": {
+   "tmdb": []
+  },
+  "Алиша Уир": {
+   "tmdb": []
+  },
+  "Алиреза Хатами": {
+   "tmdb": [
+    [
+     1879789,
+     "Alireza Khatami",
+     "Directing"
+    ]
+   ]
+  },
+  "Альберто Гутьеррес": {
+   "tmdb": []
+  },
+  "Алессандра Лакорацца": {
+   "tmdb": []
+  },
+  "Альберто Конехеро": {
+   "tmdb": []
+  },
+  "Альберт Серра": {
+   "tmdb": [
+    [
+     932161,
+     "Albert Serra",
+     "Directing"
+    ]
+   ]
+  },
+  "Альма Пёйстя": {
+   "tmdb": []
+  },
+  "Андрей Алфёров": {
+   "tmdb": []
+  },
+  "Ана Лопес Кобос": {
+   "tmdb": []
+  },
+  "Анасуя Сенгупта": {
+   "tmdb": []
+  },
+  "Андрюс Блажевичюс": {
+   "tmdb": []
+  },
+  "Анджелина Джоли": {
+   "tmdb": [
+    [
+     11701,
+     "Angelina Jolie",
+     "Acting"
+    ]
+   ]
+  },
+  "Анна Фитч": {
+   "tmdb": []
+  },
+  "Ань Чу": {
+   "tmdb": []
+  },
+  "Апурва Гуру Чаран": {
+   "tmdb": []
+  },
+  "Анна Белоброва": {
+   "tmdb": [
+    [
+     4684180,
+     "Анна Белоброва",
+     "Writing"
+    ]
+   ]
+  },
+  "Ари Балузиан": {
+   "tmdb": []
+  },
+  "Аргентина": {
+   "tmdb": []
+  },
+  "Ариан Луи-Сеиз": {
+   "tmdb": []
+  },
+  "Асмае Эль Мудир": {
+   "tmdb": []
+  },
+  "Бенни Сэфди": {
+   "tmdb": []
+  },
+  "Бельгия": {
+   "tmdb": []
+  },
+  "Бразилия": {
+   "tmdb": []
+  },
+  "Араб": {
+   "tmdb": []
+  },
+  "Богдан Мурешану": {
+   "tmdb": []
+  },
+  "Брэд Беккер-Партон": {
+   "tmdb": []
+  },
+  "Брэдли Фиомона Дембиссет": {
+   "tmdb": []
+  },
+  "Брайан": {
+   "tmdb": []
+  },
+  "Брэйди Корбе": {
+   "tmdb": []
+  },
+  "Бэнкер Уайт": {
+   "tmdb": []
+  },
+  "Болгария": {
+   "tmdb": []
+  },
+  "Бэнкс Репета": {
+   "tmdb": []
+  },
+  "Вале Дэвис": {
+   "tmdb": []
+  },
+  "Валентен Кампань": {
+   "tmdb": []
+  },
+  "Виридиана Либерман": {
+   "tmdb": []
+  },
+  "Второй план": {
+   "tmdb": []
+  },
+  "Вунми Мосаку": {
+   "tmdb": [
+    [
+     134774,
+     "Wunmi Mosaku",
+     "Acting"
+    ]
+   ]
+  },
+  "Гильдия": {
+   "tmdb": []
+  },
+  "Гильермо Кальдерон": {
+   "tmdb": []
+  },
+  "Габриэл Домингес": {
+   "tmdb": []
+  },
+  "Гражданственность": {
+   "tmdb": []
+  },
+  "Грант Ги": {
+   "tmdb": []
+  },
+  "Габриэль Лабелль": {
+   "tmdb": []
+  },
+  "Грант Сингер": {
+   "tmdb": []
+  },
+  "Грейг Фрейзер": {
+   "tmdb": []
+  },
+  "Грис Хордана": {
+   "tmdb": []
+  },
+  "Грета Ли": {
+   "tmdb": [
+    [
+     1260481,
+     "Greta Lee",
+     "Acting"
+    ]
+   ]
+  },
+  "Гитаррикаделафуэнте": {
+   "tmdb": []
+  },
+  "Даниела Марин Наварро": {
+   "tmdb": []
+  },
+  "Даниэла Кирос": {
+   "tmdb": []
+  },
+  "Гэбриел ЛаБелль": {
+   "tmdb": [
+    [
+     1476330,
+     "Gabriel LaBelle",
+     "Acting"
+    ]
+   ]
+  },
+  "Даниэль Дэдвайлер": {
+   "tmdb": []
+  },
+  "Дебора Л. Скотт": {
+   "tmdb": []
+  },
+  "Деймон Албарн": {
+   "tmdb": []
+  },
+  "Гита Гандбир": {
+   "tmdb": [
+    [
+     1106893,
+     "Geeta Gandbhir",
+     "Directing"
+    ]
+   ]
+  },
+  "Дж. М. Харпер": {
+   "tmdb": []
+  },
+  "Дензел Вашингтон": {
+   "tmdb": [
+    [
+     5292,
+     "Denzel Washington",
+     "Acting"
+    ]
+   ]
+  },
+  "Джакомо Кови": {
+   "tmdb": []
+  },
+  "Джейкоби Джуп": {
+   "tmdb": []
+  },
+  "Дания": {
+   "tmdb": []
+  },
+  "Джейлин Холл": {
+   "tmdb": []
+  },
+  "Джейми Дак": {
+   "tmdb": []
+  },
+  "Дженнифер Вендитти": {
+   "tmdb": []
+  },
+  "Джесс Деванэй": {
+   "tmdb": []
+  },
+  "Джек Макиннес": {
+   "tmdb": []
+  },
+  "Джозеф Кубота Владыка": {
+   "tmdb": []
+  },
+  "Джордан Сэмюэл": {
+   "tmdb": []
+  },
+  "Джордан Фёрстман": {
+   "tmdb": []
+  },
+  "Джоэл Негрон": {
+   "tmdb": []
+  },
+  "Джулиан Брейв НойзКэт": {
+   "tmdb": []
+  },
+  "Джулиано Валди": {
+   "tmdb": []
+  },
+  "Джош Сэфди": {
+   "tmdb": []
+  },
+  "Долли де Леон": {
+   "tmdb": [
+    [
+     1513304,
+     "Dolly de Leon",
+     "Acting"
+    ]
+   ]
+  },
+  "Джон М. Чу": {
+   "tmdb": [
+    [
+     54507,
+     "Jon M. Chu",
+     "Directing"
+    ]
+   ]
+  },
+  "Дурга Чу-Боуз": {
+   "tmdb": []
+  },
+  "Дэниел Кван": {
+   "tmdb": []
+  },
+  "Дэниел Пембертон": {
+   "tmdb": []
+  },
+  "Дэниел Шайнерт": {
+   "tmdb": []
+  },
+  "Дэрил Маккормак": {
+   "tmdb": [
+    [
+     1829245,
+     "Daryl McCormack",
+     "Acting"
+    ]
+   ]
+  },
+  "Ди Смит": {
+   "tmdb": [
+    [
+     4698604,
+     "Di Smith",
+     "Acting"
+    ]
+   ]
+  },
+  "Женевьев Дюлюд-Де Сель": {
+   "tmdb": []
+  },
+  "Жослин Шапю": {
+   "tmdb": []
+  },
+  "Дон Лэнгфорд": {
+   "tmdb": []
+  },
+  "Жан-Пьер": {
+   "tmdb": []
+  },
+  "Зельда Самсон": {
+   "tmdb": []
+  },
+  "Зар Амир Эбрахими": {
+   "tmdb": []
+  },
+  "Зои Зиглер": {
+   "tmdb": []
+  },
+  "Именные списки": {
+   "tmdb": []
+  },
+  "Издания": {
+   "tmdb": []
+  },
+  "Инде Наваррет": {
+   "tmdb": []
+  },
+  "Ингвилль Колсет Хага": {
+   "tmdb": []
+  },
+  "Иммерсив": {
+   "tmdb": []
+  },
+  "Ирландия": {
+   "tmdb": []
+  },
+  "Испания": {
+   "tmdb": []
+  },
+  "Итаб Аззам": {
+   "tmdb": []
+  },
+  "Италия": {
+   "tmdb": []
+  },
+  "Йоаким Триер": {
+   "tmdb": []
+  },
+  "Йован Гинич": {
+   "tmdb": []
+  },
+  "К. Д. Давила": {
+   "tmdb": []
+  },
+  "Кадзу Хиро": {
+   "tmdb": []
+  },
+  "Дуглас Айбел": {
+   "tmdb": [
+    [
+     5669,
+     "Douglas Aibel",
+     "Production"
+    ]
+   ]
+  },
+  "Кала Лейн": {
+   "tmdb": []
+  },
+  "Калигари": {
+   "tmdb": []
+  },
+  "Кангдинг Рэй": {
+   "tmdb": []
+  },
+  "Кара Даррет": {
+   "tmdb": []
+  },
+  "Карла Гутьеррес": {
+   "tmdb": []
+  },
+  "Каран Кандхари": {
+   "tmdb": []
+  },
+  "Катрин Леже": {
+   "tmdb": []
+  },
+  "Кейли Спини": {
+   "tmdb": []
+  },
+  "Кантен Дюпьё": {
+   "tmdb": []
+  },
+  "Кейт Джин Холлоуэлл": {
+   "tmdb": []
+  },
+  "Ке Хюи Куан": {
+   "tmdb": [
+    [
+     690,
+     "Ke Huy Quan",
+     "Acting"
+    ]
+   ]
+  },
+  "Кейт Хоули": {
+   "tmdb": [
+    [
+     213644,
+     "Kate Hawley",
+     "Costume & Make-Up"
+    ]
+   ]
+  },
+  "Клаудио Миранда": {
+   "tmdb": [
+    [
+     51333,
+     "Claudio Miranda",
+     "Camera"
+    ]
+   ]
+  },
+  "Клаудия Варежан": {
+   "tmdb": []
+  },
+  "Кароу": {
+   "tmdb": []
+  },
+  "Клеу Диара": {
+   "tmdb": []
+  },
+  "Клиона Фьюри": {
+   "tmdb": []
+  },
+  "Китай": {
+   "tmdb": []
+  },
+  "Киллиан Мёрфи": {
+   "tmdb": [
+    [
+     2037,
+     "Cillian Murphy",
+     "Acting"
+    ]
+   ]
+  },
+  "Кэтрин Маллен Купферер": {
+   "tmdb": []
+  },
+  "Кристофер МакКуорри": {
+   "tmdb": [
+    [
+     9033,
+     "Christopher McQuarrie",
+     "Writing"
+    ]
+   ]
+  },
+  "Кэтлин Чалфант": {
+   "tmdb": []
+  },
+  "Латвия": {
+   "tmdb": []
+  },
+  "Лаура Самани": {
+   "tmdb": []
+  },
+  "Леа Ле Димна": {
+   "tmdb": []
+  },
+  "Лиз Сарджент": {
+   "tmdb": []
+  },
+  "Леонардо ДиКаприо": {
+   "tmdb": [
+    [
+     6193,
+     "Leonardo DiCaprio",
+     "Acting"
+    ]
+   ]
+  },
+  "Ли Бён-хон": {
+   "tmdb": []
+  },
+  "Лиза Селби": {
+   "tmdb": []
+  },
+  "Лилис Соарес": {
+   "tmdb": []
+  },
+  "Лио Мехиль": {
+   "tmdb": []
+  },
+  "Лорен Уотерс": {
+   "tmdb": []
+  },
+  "Лорен Эванс": {
+   "tmdb": []
+  },
+  "Львёнок": {
+   "tmdb": []
+  },
+  "Луна Кармун": {
+   "tmdb": []
+  },
+  "Лупита": {
+   "tmdb": []
+  },
+  "Лэнс Оппенхайм": {
+   "tmdb": []
+  },
+  "Любимец": {
+   "tmdb": []
+  },
+  "Люк Лорентцен": {
+   "tmdb": []
+  },
+  "Людвиг Йоранссон": {
+   "tmdb": [
+    [
+     928158,
+     "Ludwig Göransson",
+     "Sound"
+    ]
+   ]
+  },
+  "Майра Эрмосильо": {
+   "tmdb": []
+  },
+  "Макото Нагахиса": {
+   "tmdb": []
+  },
+  "Маргарита Роса де Франсиско": {
+   "tmdb": []
+  },
+  "Леа Сейду": {
+   "tmdb": [
+    [
+     121529,
+     "Léa Seydoux",
+     "Acting"
+    ]
+   ]
+  },
+  "Мариангель Вильегас": {
+   "tmdb": []
+  },
+  "Малгося Турзанска": {
+   "tmdb": []
+  },
+  "Люсиль Адзиалилович": {
+   "tmdb": []
+  },
+  "Марианн Жан-Батист": {
+   "tmdb": []
+  },
+  "Марианна Бреннанд": {
+   "tmdb": []
+  },
+  "Мария Апарисио": {
+   "tmdb": []
+  },
+  "Мария Кавтарадзе": {
+   "tmdb": []
+  },
+  "Марина Де Тавира": {
+   "tmdb": [
+    [
+     78883,
+     "Marina de Tavira",
+     "Acting"
+    ]
+   ]
+  },
+  "Марьям Кешаварз": {
+   "tmdb": []
+  },
+  "Марк Руффало": {
+   "tmdb": [
+    [
+     103,
+     "Mark Ruffalo",
+     "Acting"
+    ]
+   ]
+  },
+  "Маура Дельперо": {
+   "tmdb": []
+  },
+  "Маха Хадж": {
+   "tmdb": []
+  },
+  "Мейси Стелла": {
+   "tmdb": []
+  },
+  "Мастроянни": {
+   "tmdb": []
+  },
+  "Мейсон Ривз": {
+   "tmdb": []
+  },
+  "Мелтем Каптан": {
+   "tmdb": []
+  },
+  "Мари-Клементин Дюсабежамбо": {
+   "tmdb": []
+  },
+  "Маша Ко": {
+   "tmdb": []
+  },
+  "Мозес Бвайо": {
+   "tmdb": [
+    [
+     3637827,
+     "Moses Bwayo",
+     "Directing"
+    ]
+   ]
+  },
+  "Моник Шампань": {
+   "tmdb": []
+  },
+  "Мохсен Танабанде": {
+   "tmdb": []
+  },
+  "Мика Густафсон": {
+   "tmdb": []
+  },
+  "Мурило Хаузер": {
+   "tmdb": []
+  },
+  "Мэдлин Юна Войлс": {
+   "tmdb": []
+  },
+  "Мэй Киндред-Бутби": {
+   "tmdb": []
+  },
+  "Мэри Бронштейн": {
+   "tmdb": [
+    [
+     935669,
+     "Mary Bronstein",
+     "Directing"
+    ]
+   ]
+  },
+  "Мило Машадо-Гранер": {
+   "tmdb": []
+  },
+  "Надя Меллити": {
+   "tmdb": []
+  },
+  "Мэтт Дэймон": {
+   "tmdb": []
+  },
+  "Мэрил Стрип": {
+   "tmdb": [
+    [
+     5064,
+     "Meryl Streep",
+     "Acting"
+    ]
+   ]
+  },
+  "Неигровой": {
+   "tmdb": []
+  },
+  "Натан Филдер": {
+   "tmdb": []
+  },
+  "Натали Портман": {
+   "tmdb": [
+    [
+     524,
+     "Natalie Portman",
+     "Acting"
+    ]
+   ]
+  },
+  "Николас Барбер": {
+   "tmdb": []
+  },
+  "Нина Йе": {
+   "tmdb": []
+  },
+  "Новый голос": {
+   "tmdb": []
+  },
+  "О Чон-ми": {
+   "tmdb": []
+  },
+  "Мияко Беллицци": {
+   "tmdb": []
+  },
+  "Одесса Эзайон": {
+   "tmdb": [
+    [
+     1972166,
+     "Odessa A'zion",
+     "Acting"
+    ]
+   ]
+  },
+  "Онжаню Эллис-Тейлор": {
+   "tmdb": []
+  },
+  "Отэм Дуральд Аркапо": {
+   "tmdb": []
+  },
+  "Пазинетти": {
+   "tmdb": []
+  },
+  "Паркер Ларами": {
+   "tmdb": []
+  },
+  "Пак Чхан-ук": {
+   "tmdb": []
+  },
+  "Питер Гэмбл": {
+   "tmdb": []
+  },
+  "Норвегия": {
+   "tmdb": []
+  },
+  "Педро Паскаль": {
+   "tmdb": [
+    [
+     1253360,
+     "Pedro Pascal",
+     "Acting"
+    ]
+   ]
+  },
+  "Полуночные показы": {
+   "tmdb": []
+  },
+  "Поль Киршер": {
+   "tmdb": []
+  },
+  "Польша": {
+   "tmdb": []
+  },
+  "Поузи Стерлинг": {
+   "tmdb": []
+  },
+  "Продюсер": {
+   "tmdb": []
+  },
+  "Разнообразие": {
+   "tmdb": []
+  },
+  "Раул Рефри": {
+   "tmdb": []
+  },
+  "Постановка трюков": {
+   "tmdb": []
+  },
+  "Прити Панигахи": {
+   "tmdb": []
+  },
+  "Раха Амирфазли": {
+   "tmdb": []
+  },
+  "Ребекка Ллойд-Эванс": {
+   "tmdb": []
+  },
+  "Реджи Абсолом": {
+   "tmdb": []
+  },
+  "Реставрация": {
+   "tmdb": []
+  },
+  "Рид Давенпорт": {
+   "tmdb": []
+  },
+  "Рикардо Теодоро": {
+   "tmdb": []
+  },
+  "Прокат": {
+   "tmdb": []
+  },
+  "Рич Пеппиатт": {
+   "tmdb": []
+  },
+  "Роберт Арамайо; номинанты: Майлз Кейтон": {
+   "tmdb": []
+  },
+  "Роза Маршан": {
+   "tmdb": []
+  },
+  "Руанда": {
+   "tmdb": []
+  },
+  "Рашад Фретт": {
+   "tmdb": []
+  },
+  "Румыния": {
+   "tmdb": []
+  },
+  "Рут Э. Картер": {
+   "tmdb": []
+  },
+  "Саванна Лиф": {
+   "tmdb": []
+  },
+  "США": {
+   "tmdb": []
+  },
+  "Руслан Братов": {
+   "tmdb": [
+    [
+     1849022,
+     "Ruslan Bratov",
+     "Directing"
+    ]
+   ]
+  },
+  "Сандхья Сури": {
+   "tmdb": []
+  },
+  "Сарит Манг": {
+   "tmdb": []
+  },
+  "Сара Фридланд": {
+   "tmdb": []
+  },
+  "Саундтрек": {
+   "tmdb": []
+  },
+  "Селин Сонг": {
+   "tmdb": []
+  },
+  "Семейные показы": {
+   "tmdb": []
+  },
+  "Семейный показ": {
+   "tmdb": []
+  },
+  "Сейду Сарр": {
+   "tmdb": [
+    [
+     3626193,
+     "Seydou Sarr",
+     "Acting"
+    ]
+   ]
+  },
+  "Серандреи": {
+   "tmdb": []
+  },
+  "Сильвия Чан": {
+   "tmdb": []
+  },
+  "Свобода": {
+   "tmdb": []
+  },
+  "Синг Джей Ли": {
+   "tmdb": []
+  },
+  "Сирил Шойблин": {
+   "tmdb": []
+  },
+  "Симон Леренг Вильмонт": {
+   "tmdb": [
+    [
+     1972579,
+     "Simon Lereng Wilmont",
+     "Directing"
+    ]
+   ]
+  },
+  "Совена": {
+   "tmdb": []
+  },
+  "Софья Алауи": {
+   "tmdb": []
+  },
+  "Специальная дань": {
+   "tmdb": []
+  },
+  "Сон Кан-хо": {
+   "tmdb": [
+    [
+     20738,
+     "Song Kang-ho",
+     "Acting"
+    ]
+   ]
+  },
+  "Специальная награда": {
+   "tmdb": []
+  },
+  "Специальные трибьюты": {
+   "tmdb": []
+  },
+  "Список выйдет в конце декабря": {
+   "tmdb": []
+  },
+  "Специальные показы": {
+   "tmdb": []
+  },
+  "Стефани Сю": {
+   "tmdb": []
+  },
+  "Стефани Ан": {
+   "tmdb": []
+  },
+  "Стивен Миррионе": {
+   "tmdb": []
+  },
+  "Сэди Синк": {
+   "tmdb": [
+    [
+     1590797,
+     "Sadie Sink",
+     "Acting"
+    ]
+   ]
+  },
+  "Тамара Деверелл": {
+   "tmdb": []
+  },
+  "Стефани Закарек": {
+   "tmdb": []
+  },
+  "Су Ким": {
+   "tmdb": []
+  },
+  "Тарзан Нассер": {
+   "tmdb": []
+  },
+  "Татьяна Уэсо": {
+   "tmdb": []
+  },
+  "Тео Панагопулос": {
+   "tmdb": []
+  },
+  "Тереса Санчес": {
+   "tmdb": []
+  },
+  "Теодор Пеллерен": {
+   "tmdb": []
+  },
+  "Тиффани Литтл Кэнфилд": {
+   "tmdb": []
+  },
+  "Тицца Кови": {
+   "tmdb": []
+  },
+  "Томмазо Ландуччи": {
+   "tmdb": []
+  },
+  "Тони Каману": {
+   "tmdb": []
+  },
+  "Тияна Тейлор": {
+   "tmdb": [
+    [
+     964679,
+     "Teyana Taylor",
+     "Acting"
+    ]
+   ]
+  },
+  "Тэргэл Болд-Эрдэнэ": {
+   "tmdb": []
+  },
+  "Тунис": {
+   "tmdb": []
+  },
+  "ФИПРЕССИ": {
+   "tmdb": []
+  },
+  "Федерико Луис": {
+   "tmdb": []
+  },
+  "Фам Тхьен Ан": {
+   "tmdb": []
+  },
+  "Уилл Маккормак": {
+   "tmdb": [
+    [
+     78500,
+     "Will McCormack",
+     "Acting"
+    ]
+   ]
+  },
+  "Слоун": {
+   "tmdb": []
+  },
+  "Фернандо Гуццони": {
+   "tmdb": []
+  },
+  "Фиби Джейн Харт": {
+   "tmdb": []
+  },
+  "Флоренсия Мартин": {
+   "tmdb": []
+  },
+  "Франция": {
+   "tmdb": []
+  },
+  "Хайле Герима": {
+   "tmdb": []
+  },
+  "Хальвдан Ульман Тёндель": {
+   "tmdb": []
+  },
+  "Филиппины": {
+   "tmdb": []
+  },
+  "Хасан Хади": {
+   "tmdb": []
+  },
+  "Хафсия Херзи": {
+   "tmdb": []
+  },
+  "Франсин Мейслер": {
+   "tmdb": []
+  },
+  "Хо Мэн": {
+   "tmdb": []
+  },
+  "Хулиана Рохас": {
+   "tmdb": []
+  },
+  "Хойте ван Хойтема": {
+   "tmdb": []
+  },
+  "Чарли Шеклтон": {
+   "tmdb": []
+  },
+  "Читатели": {
+   "tmdb": []
+  },
+  "Франческо Гегги": {
+   "tmdb": []
+  },
+  "Чон До-ён": {
+   "tmdb": [
+    [
+     20737,
+     "Jeon Do-yeon",
+     "Acting"
+    ]
+   ]
+  },
+  "Швеция": {
+   "tmdb": []
+  },
+  "Шейн Вьё": {
+   "tmdb": []
+  },
+  "Шеннон Махина Горман": {
+   "tmdb": []
+  },
+  "Ширли Курата": {
+   "tmdb": []
+  },
+  "Шлоэ Робишо": {
+   "tmdb": []
+  },
+  "Шале": {
+   "tmdb": []
+  },
+  "Ханна Бичлер": {
+   "tmdb": []
+  },
+  "Э. О. Скотт": {
+   "tmdb": []
+  },
+  "Эверетт Бланк": {
+   "tmdb": []
+  },
+  "Эви Кауфман": {
+   "tmdb": []
+  },
+  "Эйтор Лорега": {
+   "tmdb": []
+  },
+  "Шон Бейкер": {
+   "tmdb": []
+  },
+  "Эдриан Броуди": {
+   "tmdb": [
+    [
+     3490,
+     "Adrien Brody",
+     "Acting"
+    ]
+   ]
+  },
+  "Экуменический": {
+   "tmdb": []
+  },
+  "Элис Фелтон": {
+   "tmdb": []
+  },
+  "Элла Глендининг": {
+   "tmdb": []
+  },
+  "Эллиотт Хеффернан": {
+   "tmdb": []
+  },
+  "Эммануэль Маккия": {
+   "tmdb": []
+  },
+  "Эль Фаннинг": {
+   "tmdb": [
+    [
+     18050,
+     "Elle Fanning",
+     "Acting"
+    ]
+   ]
+  },
+  "Эмили Кэсси": {
+   "tmdb": [
+    [
+     88934,
+     "Emily Kassie",
+     "Directing"
+    ]
+   ]
+  },
+  "Энтони Карлино": {
+   "tmdb": []
+  },
+  "Эрин Каспер": {
+   "tmdb": []
+  },
+  "Юбилейные показы": {
+   "tmdb": []
+  },
+  "Эмманюэль Марр": {
+   "tmdb": []
+  },
+  "Эмма Стоун": {
+   "tmdb": [
+    [
+     54693,
+     "Emma Stone",
+     "Acting"
+    ]
+   ]
+  },
+  "в том числе Майкл Джаккино": {
+   "tmdb": []
+  },
+  "Япония": {
+   "tmdb": []
+  },
+  "девять композиторов": {
+   "tmdb": []
+  },
+  "председатель жюри — Александр Пэйн": {
+   "tmdb": []
+  },
+  "председатель жюри — Венсан Линдон": {
+   "tmdb": []
+  },
+  "председатель жюри — Вим Вендерс": {
+   "tmdb": []
+  },
+  "председатель жюри — Грета Гервиг": {
+   "tmdb": []
+  },
+  "председатель жюри — Джулианна Мур": {
+   "tmdb": []
+  },
+  "председатель жюри — Дэмьен Шазелл": {
+   "tmdb": []
+  },
+  "председатель жюри — Жюльет Бинош": {
+   "tmdb": []
+  },
+  "ЮНЕСКО": {
+   "tmdb": []
+  },
+  "председатель жюри — Изабель Юппер": {
+   "tmdb": []
+  },
+  "председатель жюри — Кристен Стюарт": {
+   "tmdb": []
+  },
+  "председатель жюри — Лупита Нионго": {
+   "tmdb": []
+  },
+  "председатель жюри — М. Найт Шьямалан": {
+   "tmdb": []
+  },
+  "председатель жюри — Мэгги Джилленхол": {
+   "tmdb": []
+  },
+  "председатель жюри — Пак Чхан-ук": {
+   "tmdb": []
+  },
+  "председатель жюри — Рубен Эстлунд": {
+   "tmdb": []
+  },
+  "пёс Коди": {
+   "tmdb": []
+  },
+  "пёс Месси": {
+   "tmdb": []
+  },
+  "Южная Корея": {
+   "tmdb": []
+  },
+  "собаки Пипа": {
+   "tmdb": []
+  },
+  "председатель жюри — Тодд Хейнс": {
+   "tmdb": []
+  },
+  "пёс Панда": {
+   "tmdb": []
+  },
+  "собака Юри": {
+   "tmdb": []
+  }
+ }
 }
