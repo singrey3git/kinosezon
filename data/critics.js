@@ -3,10 +3,20 @@
    Раздел-черновик: kinosezon.org/#spiski */
 var CRITICS=[
  { year:2026, season:"2026-27", order:[0,1,2,3,4,11, 9,10,6, 7,8,5], lists:[
-   { group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:96, logoH:21, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"", pending:"Список выйдет в конце декабря",
-     src:"https://meduza.io", srcName:"Meduza",
-     films:[]},
-   { cols:[6,0,3,7,4,1,8,9,5,10,2,11], group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"телеграм-канал", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"декабрь 2026", ranked:false,
+   { cols:[4,3,2,8,5,7,9,1,6,0], group:"Именные списки", critic:"Антон Долин", person:"Антон Долин", outlet:"Meduza", logo:"img/logos-media/meduza.webp", logoW:96, logoH:21, photo:"img/critics/dolin.webp", who:"кинокритик, телеграм-канал «Антон Долин»", date:"26 декабря 2026", ranked:true,
+     src:"https://meduza.io/feature/2026/12/26/10-luchshih-filmov-2026-goda", srcName:"Meduza",
+     films:[
+      ["Минотавр","Minotaur","","Андрей Звягинцев"],
+      ["Градива","La Gradiva","","Марин Атлан"],
+      ["Вервульф","Werwulf","","Роберт Эггерс"],
+      ["Убаный еблюдок","Bucking Fastard","","Вернер Херцог"],
+      ["Одиссея","The Odyssey","","Кристофер Нолан"],
+      ["Женщина неизвестна","Kvinde ukendt","Woman Unknown","Май эль-Туки"],
+      ["Жозефина","Josephine","","Бет де Араужу"],
+      ["Надежда","Hopeu","Hope","На Хон Джин"],
+      ["Дикая лошадь номер девять","Wild Horse Nine","","Мартин Макдона"],
+      ["Фатерлянд","Fatherland","","Павел Павликовский"]]},
+   { cols:[6,0,8,9,3,2,10,7,5,4,1,11], group:"Именные списки", critic:"Зинаида Пронченко", person:"Зинаида Пронченко", outlet:"телеграм-канал", photo:"img/critics/pronchenko.webp", who:"кинокритик, телеграм-канал «Зинаида Пронченко»", date:"декабрь 2026", ranked:false,
      note:"Пока — из её телеграм-канала; опрос «Афиши» ещё не вышел. Без мест; два последних — бонус, документальные",
      src:"https://t.me/ZinaidaPronchenko/2391", srcName:"телеграм-канал «Зинаида Пронченко»",
      films:[
@@ -33,7 +43,7 @@ var CRITICS=[
       ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
 
       ["","Boorman and the Devil","","David Kittredge"]]},
-   { cols:[2,3,0,4,5,7,9,6,8,1,10], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Манола Даргис", photo:"img/critics/dargis.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+   { cols:[1,4,0,3,5,7,9,6,8,2,10], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Манола Даргис", photo:"img/critics/dargis.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/manohla-dargis-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
      films:[
       ["","Once Upon a Time in Harlem","","William Greaves, David Greaves"],
@@ -57,7 +67,7 @@ var CRITICS=[
       ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
 
       ["","Artificial","","Luca Guadagnino"]]},
-   { cols:[7,3,1,6,4,0,2,5,8,9], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Алисса Уилкинсон", photo:"img/critics/wilkinson.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
+   { cols:[7,4,2,6,3,0,1,5,8,9], kind:"outlet", group:"Именные списки", critic:"The New York Times", logo:"img/logos-media/nyt.webp", logoW:64, logoH:46, person:"Алисса Уилкинсон", photo:"img/critics/wilkinson.webp", who:"кинокритик", date:"2 декабря 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/alissa-wilkinson-best-movies-of-2026", srcName:"Year-End Lists (оригинал — nytimes.com, по подписке)",
      films:[
       ["","Remake","","Ross McElwee"],
@@ -79,7 +89,7 @@ var CRITICS=[
       ["","The History of Concrete","","John Wilson"],
 
       ["","Blue Heron","","Sophy Romvari"]]},
-   { cols:[7,2,0,4,1,3,5,6,8,9], kind:"outlet", group:"Именные списки", critic:"Time", logo:"img/logos-media/time.webp", logoW:80, logoH:25, person:"Стефани Закарек", photo:"img/critics/zacharek.webp", who:"кинокритик", date:"3 декабря 2026", ranked:true,
+   { cols:[7,1,0,3,2,4,5,6,8,9], kind:"outlet", group:"Именные списки", critic:"Time", logo:"img/logos-media/time.webp", logoW:80, logoH:25, person:"Стефани Закарек", photo:"img/critics/zacharek.webp", who:"кинокритик", date:"3 декабря 2026", ranked:true,
      src:"https://time.com/article/2026/12/03/the-10-best-movies-of-2026/", srcName:"time.com",
      films:[
       ["","Paper Tiger","","James Gray"],
@@ -101,7 +111,7 @@ var CRITICS=[
       ["","Young Mothers","Jeunes mères","Jean-Pierre Dardenne, Luc Dardenne"],
 
       ["","Making Marie Antoinette","","Eleanor Coppola"]]},
-   { cols:[1,2,3,5,6,9,0,7,4,8], kind:"outlet", group:"Сводные опросы критиков", critic:"IndieWire", logo:"img/logos-media/indiewire.webp", logoW:100, logoH:20, who:"опрос 94 критиков", date:"14 декабря 2026", ranked:true,
+   { cols:[2,1,4,5,6,9,0,7,3,8], kind:"outlet", group:"Сводные опросы критиков", critic:"IndieWire", logo:"img/logos-media/indiewire.webp", logoW:100, logoH:20, who:"опрос 94 критиков", date:"14 декабря 2026", ranked:true,
      src:"https://www.indiewire.com/features/best-of/best-movies-of-2026-critics-poll-best-films-performances-1235235627/", srcName:"indiewire.com",
      films:[
       ["","You Can See Everything","","Nathan Fielder, Lance Oppenheim"],
@@ -123,7 +133,7 @@ var CRITICS=[
       ["","Tender Loving Care","","Mike Leigh"],
 
       ["","NAZA","","Yuval Abraham, Rachel Szor"]]},
-   { cols:[0,1,4,2,5,6,3,7,8,9], kind:"outlet", group:"Издания", critic:"Cahiers du cinéma", logo:"img/logos-media/cahiers.webp", logoW:79, logoH:25, logoBg:"#f8da13", who:"редакция журнала", date:"27 ноября 2026", ranked:true,
+   { cols:[0,2,3,5,6,7,4,8,1,9], kind:"outlet", group:"Издания", critic:"Cahiers du cinéma", logo:"img/logos-media/cahiers.webp", logoW:79, logoH:25, logoBg:"#f8da13", who:"редакция журнала", date:"27 ноября 2026", ranked:true,
      src:"https://www.yearendlists.com/2026/cahiers-du-cinema-top-10-films-of-2026", srcName:"Year-End Lists",
      films:[
       ["","A Man of His Time","Notre salut","Emmanuel Marre"],
