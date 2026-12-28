@@ -5583,11 +5583,11 @@
    "enT": "Intrusion"
   },
   "5313194": {
-   "poster": null,
+   "poster": "https://image.tmdb.org/t/p/w500/6Dz0VQRL0BvpXQxWgKZVjBFVsAE.jpg",
    "imdb": "tt27604407",
    "tmdb": 1121064,
    "enT": "Norwegian Offspring",
-   "posterEn": null
+   "posterEn": "https://image.tmdb.org/t/p/w500/6Dz0VQRL0BvpXQxWgKZVjBFVsAE.jpg"
   },
   "5313199": {
    "poster": "https://image.tmdb.org/t/p/w500/afDqfDoG02kDEvdLYxQZX58VlHM.jpg",
@@ -20285,11 +20285,11 @@
    "enT": "The Ultra Runner"
   },
   "t26_thefinalact": {
-   "poster": null,
+   "poster": "https://image.tmdb.org/t/p/w500/oIum0uMR3D2LMKctsthJdGh7QXt.jpg",
    "imdb": "tt43747902",
    "tmdb": 1324042,
    "enT": "The Final Act",
-   "posterEn": null
+   "posterEn": "https://image.tmdb.org/t/p/w500/oIum0uMR3D2LMKctsthJdGh7QXt.jpg"
   },
   "t26_rescue": {
    "poster": "https://image.tmdb.org/t/p/w500/9jSeVqK8SmQ8ji1xl5vefeOSbPN.jpg",
@@ -26296,7 +26296,7 @@
    "enT": "Shaun the Sheep: The Beast of Mossy Bottom"
   }
  },
- "generated": "2026-12-21T12:58:27.178Z",
+ "generated": "2026-12-28T14:16:21.933Z",
  "source": "TMDB (постеры), Викиданные (номера IMDb)",
  "people": {
   "Александр Пэйн": {
